@@ -82,7 +82,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .iz-sahne * { transition: none !important; animation: none !important; } }
 /* sol menüde Hesap'ın altındaki çözümler: üçüncü düzeyde girinti dar */
-.menu .alt-menu .alt-menu .alt-menu { margin-left: -30px; padding-left: 2px; }
+.menu nav ul.alt-menu ul.alt-menu ul.alt-menu { margin-left: 10px !important; }
+.menu nav ul.alt-menu ul.alt-menu ul.alt-menu a { padding-left: 8px; padding-right: 0; }
 
 /* uzunluklu / kapasiteli şebeke (Bölüm 4) */
 .iz-sahne .hat { fill: none; stroke: var(--murekkep); stroke-width: 1.8; transition: stroke .4s, stroke-width .4s; }
