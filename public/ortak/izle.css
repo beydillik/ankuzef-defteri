@@ -82,4 +82,25 @@
 }
 @media (prefers-reduced-motion: reduce) { .iz-sahne * { transition: none !important; animation: none !important; } }
 /* sol menüde Hesap'ın altındaki çözümler: üçüncü düzeyde girinti dar */
-.menu .alt-menu .alt-menu .alt-menu { margin-left: 4px; padding-left: 4px; }
+.menu .alt-menu .alt-menu .alt-menu { margin-left: -30px; padding-left: 2px; }
+
+/* uzunluklu / kapasiteli şebeke (Bölüm 4) */
+.iz-sahne .hat { fill: none; stroke: var(--murekkep); stroke-width: 1.8; transition: stroke .4s, stroke-width .4s; }
+.iz-sahne .hale { fill: none; stroke: var(--fosfor); stroke-width: 13; stroke-linecap: round; opacity: 0; transition: opacity .4s; }
+.iz-sahne .bag, .iz-sahne .bag-yazi { transition: opacity .5s; }
+.iz-sahne .bag.aday .hale { opacity: .75; }
+.iz-sahne .bag.secili .hat { stroke: var(--vurgu); stroke-width: 5; }
+.iz-sahne .bag.kritik .hat { stroke: var(--yanlis); stroke-width: 6; }
+.iz-sahne .bag.akan .hat { stroke: var(--vurgu); stroke-width: 4; }
+.iz-sahne .bag.akan .ok-uc { fill: var(--vurgu); }
+.iz-sahne svg .uzunluk { paint-order: stroke; stroke: var(--yuzey); stroke-width: 6px; stroke-linejoin: round; font-size: 16px; }
+.iz-sahne .dugum circle { fill: var(--yuzey); stroke: var(--murekkep); stroke-width: 2; transition: fill .4s; }
+.iz-sahne .dugum text { font-weight: 700; transition: fill .4s; }
+.iz-sahne .dugum.kume circle { fill: var(--murekkep); } .iz-sahne .dugum.kume text { fill: var(--yuzey); }
+.iz-sahne .etiket-kare rect { fill: var(--fosfor); stroke: #1f2a44; stroke-width: 1.2; } .iz-sahne .etiket-kare text { fill: #1f2a44; font-weight: 700; font-size: 15px; }
+/* yolda ilerleyen nokta */
+.iz-sahne .gezen { fill: var(--fosfor); stroke: #1f2a44; stroke-width: 2; offset-rotate: 0deg; offset-distance: 100%; }
+.iz-sahne .gezen.var { animation: iz-gez 3.2s ease-in-out .3s both; }
+.iz-sahne .gezen.surekli.var { animation: iz-gez 2.2s linear infinite; }
+@keyframes iz-gez { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@supports not (offset-path: path("M0 0L1 1")) { .iz-sahne .gezen { display: none; } }

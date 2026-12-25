@@ -1,10 +1,10 @@
 """İzleyerek çöz testi: python3 -m http.server 8765 (public/ içinde) çalışırken
-python3 araclar/test/izle.py [çıktı_klasörü] [ders]
+python3 araclar/test/izle.py [çıktı_klasörü] [ders] [bölüm, ör. b4]
 Her çözümü baştan sona gezer: her soruda yanlış şıklar neden gösterir, doğru şık ilerletir; son kart, izlendi kaydı,
 geri/ileri, sahnedeki yazıların taşması ve üst üste binmesi, yatay taşma, konsol hatası. Masaüstü, telefon ve koyu temalar."""
 import sys, os
 from playwright.sync_api import sync_playwright
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/izle"; DERS = sys.argv[2] if len(sys.argv) > 2 else "isan"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/izle"; DERS = sys.argv[2] if len(sys.argv) > 2 else "isan"; BOLUM = sys.argv[3] if len(sys.argv) > 3 else ""
 os.makedirs(OUT, exist_ok=True); hata = []
 SAHTE = """(() => { window.__soylenen = []; const s = { getVoices: () => [{name:'Test', lang:'tr-TR'}], speak: (u) => { window.__soylenen.push(u.text); s.t = setTimeout(() => u.onend && u.onend(), 30); }, cancel: () => clearTimeout(s.t) };
 Object.defineProperty(window, 'speechSynthesis', { value: s, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; })()"""
@@ -21,7 +21,7 @@ with sync_playwright() as p:
         pg.route("**/fonts.g*/**", lambda r: r.abort()); pg.add_init_script(SAHTE)
         pg.add_init_script(f"localStorage.setItem('ankuzef:profil','\"Şengül\"');localStorage.setItem('ankuzef:Şengül:{DERS}:kapsam','\"final\"');localStorage.setItem('ankuzef:tema','\"{tema}\"')")
         pg.goto(f"http://localhost:8765/{DERS}/"); pg.wait_for_selector(".yol")
-        for f in pg.evaluate("IZLE.map(f => ({id: f.id, bolum: f.bolum, atolye: f.atolye, soruId: f.soruId, a: f.adimlar.map(a => a.sor ? {n: a.sor.sik.length, d: a.sor.dogru, neden: Object.keys(a.sor.neden || {}).length} : null)}))"):
+        for f in pg.evaluate("b => IZLE.filter(f => !b || f.bolum === b).map(f => ({id: f.id, bolum: f.bolum, atolye: f.atolye, soruId: f.soruId, a: f.adimlar.map(a => a.sor ? {n: a.sor.sik.length, d: a.sor.dogru, neden: Object.keys(a.sor.neden || {}).length} : null)}))", BOLUM):
             pg.evaluate("h => location.hash = h", f"#izle/{f['id']}"); pg.wait_for_selector(".iz-sahne svg")
             if f["atolye"] and not pg.evaluate("i => ATOLYE.some(g => g.id === i)", f["atolye"]): hata.append(f"{f['id']}: atölye yok")
             for i, a in enumerate(f["a"]):
@@ -50,7 +50,7 @@ with sync_playwright() as p:
                 pg.click("[data-git='0']"); pg.click("[data-oynat]"); ilk = next(i for i, a in enumerate(f["a"]) if a); pg.wait_for_timeout(800 * ilk + 1500)
                 simdi = pg.evaluate("[...document.querySelectorAll('[data-git]')].findIndex(x => x.hasAttribute('aria-current'))")
                 if simdi != ilk: hata.append(f"{f['id']}: oynatma {simdi}. adımda, beklenen {ilk}")
-        pg.evaluate("location.hash = '#b/b5/hesap'"); pg.wait_for_timeout(300); pg.screenshot(path=f"{OUT}/{ad}-liste.png", full_page=True)
+        pg.evaluate("location.hash = '#b/' + IZLE[0].bolum + '/hesap'"); pg.wait_for_timeout(300); pg.screenshot(path=f"{OUT}/{ad}-liste.png", full_page=True)
         if ad == "masa": open(f"{OUT}/okunus.txt", "w").write("\n".join(dict.fromkeys(pg.evaluate("IZLE.flatMap(f => f.adimlar.map(a => IZLE_MOTOR.okunus(a.s + (a.sor ? ' ' + a.sor.soru : ''))))"))))
         if konsol: hata.append(f"{ad} konsol: {konsol[:3]}")
         ctx.close()

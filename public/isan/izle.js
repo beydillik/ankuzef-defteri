@@ -1,5 +1,5 @@
 /* Veri ve İş Analitiği — İzleyerek çöz (elle yazılır; motor: ../ortak/izle.js, test: araclar/test/izle.py)
-   Bölüm 5: her sayısal soru türünden bir çözüm. Yöntem ve formüller kitaptaki gibi (B5 s. 9–28). */
+   Bölüm 4 ve 5: her sayısal soru türünden bir çözüm. Yöntem ve formüller kitaptaki gibi (B4 s. 6–38, B5 s. 9–28). */
 (() => {
   "use strict";
   const OK_UC = `<defs><marker id="izok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="ok-uc" d="M0 0L10 5L0 10z"/></marker><marker id="izokk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ok-uc" d="M0 0L10 5L0 10z"/></marker></defs>`;
@@ -73,7 +73,141 @@
     <g data-g="4-"><path class="cizgi" d="M200 204H${ax(14.12) + 2}" marker-end="url(#izok)"/><text class="orta" x="${ax(17.06)}" y="222">− 5,88</text><text class="sayi orta" x="${ax(14.12)}" y="171" data-g="4-" data-gec="500">14,12</text></g>
     <g data-g="5-"><path class="cizgi" d="M200 204H${ax(25.88) - 2}" marker-end="url(#izok)"/><text class="orta" x="${ax(22.94)}" y="222">+ 5,88</text><text class="sayi orta" x="${ax(25.88)}" y="171" data-g="5-" data-gec="500">25,88</text></g>`);
 
+  // =================== BÖLÜM 4 ===================
+  // Şebeke çizici: dugum {ad: [x, y, etiket yönü]}, kenar [[a, b, uzunluk | [[değer, adımlar, gecikme]...], sınıf aralıkları, {t: yazının yeri 0-1, ok: true}]]
+  function ag(dugum, kenar, o = {}) {
+    const R0 = 15, P = (a) => dugum[a];
+    const k = kenar.map(([a, b, w, s, x = {}]) => {
+      const [x1, y1] = P(a), [x2, y2] = P(b), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, t = x.t || 0.5;
+      const d = `M${(x1 + ux * R0).toFixed(1)} ${(y1 + uy * R0).toFixed(1)}L${(x2 - ux * (R0 + (x.ok ? 2 : 0))).toFixed(1)} ${(y2 - uy * (R0 + (x.ok ? 2 : 0))).toFixed(1)}`;
+      const tx = (x1 + (x2 - x1) * t).toFixed(1), ty = (y1 + (y2 - y1) * t + 5.5).toFixed(1);
+      const yaz = (Array.isArray(w) ? w : [[w, "0-"]]).map(([v, g, gec]) => `<text class="sayi orta uzunluk" x="${tx}" y="${ty}" data-g="${g}"${gec ? ` data-gec="${gec}"` : ""}>${v}</text>`).join("");
+      return [`<g class="bag"${s ? ` data-s="${s}"` : ""}><path class="hale" d="${d}"/><path class="hat" d="${d}"${x.ok ? ' marker-end="url(#izok)"' : ""}/></g>`, `<g class="bag-yazi"${s ? ` data-s="${s}"` : ""}>${yaz}</g>`];
+    });
+    const n = Object.entries(dugum).map(([a, [x, y]]) => `<g class="dugum"${(o.kume || {})[a] ? ` data-s="${o.kume[a]}:kume"` : ""}><circle cx="${x}" cy="${y}" r="${R0}"/><text class="orta" x="${x}" y="${y + 5}">${a}</text></g>`).join("");
+    const e = Object.entries(o.etiket || {}).map(([a, [v, g, gec, v2]]) => { const [x, y, yon] = P(a), Y = yon === "alt" ? y + 19 : y - 41; return `<g class="etiket-kare" data-g="${g}"${gec ? ` data-gec="${gec}"` : ""}><rect x="${x - 17}" y="${Y}" width="34" height="22"/><text class="orta" x="${x}" y="${Y + 16}">${v}</text></g>`; }).join("");
+    const gez = (o.gezen || []).map(([yol, g, sinif]) => `<circle class="gezen ${sinif || ""}" r="7" data-g="${g}" style="offset-path:path('M${yol.map((a) => P(a)[0] + " " + P(a)[1]).join("L")}')"/>`).join("");
+    return k.map((x) => x[0]).join("") + gez + k.map((x) => x[1]).join("") + n + e;
+  }
+
+  // ---------- 1. döngü sayısı ----------
+  const yuva = [0, 1, 2, 3].map((i) => 66 + i * 70);
+  const dongu = svg(176, "Merkezden merkeze dört durak: her durakta kalan seçenek sayısı", `
+    <path class="cizgi" d="M20 70H380"/>
+    <g class="dugum" data-s="0-:kume"><circle cx="22" cy="70" r="16"/><text class="orta" x="22" y="75">M</text></g><g class="dugum" data-s="0-:kume"><circle cx="378" cy="70" r="16"/><text class="orta" x="378" y="75">M</text></g>` +
+    yuva.map((x, i) => { const g = i === 0 ? "3-" : "4-", gec = i ? (i - 1) * 600 : 0; return `<g class="hucre" data-v="${i === 0 ? "3" : "4"}"><rect x="${x}" y="48" width="58" height="44" rx="6"/><text class="orta kucuk-y" x="${x + 29}" y="38">${i + 1}. durak</text></g><text class="orta" style="font-size:24px;font-weight:700" x="${x + 29}" y="78" data-g="${g}" data-gec="${gec}">${4 - i}</text><text class="orta kucuk-y" x="${x + 29}" y="110" data-g="${g}" data-gec="${gec}">seçenek</text>${i ? `<text class="sayi orta" x="${x - 6}" y="140" data-g="5-">×</text>` : ""}<text class="sayi orta" x="${x + 29}" y="140" data-g="5-">${4 - i}</text>`; }).join("") +
+    `<text class="orta kucuk-y" x="200" y="166" data-g="0-2">M: merkez · duraklar: 4 sipariş</text>`);
+
+  // ---------- 2. gezgin satıcı: 2025-26 Final S4 ----------
+  const GS = { M: [46, 112], "Ş1": [200, 26], "Ş2": [354, 112], "Ş3": [200, 198] };
+  const gezgin = svg(226, "Merkez ve üç şubenin birbirine uzaklıkları", ag(GS, [
+    ["M", "Ş1", 3, "2,3,4:secili;7-:kritik"], ["M", "Ş2", 5, "3,4,5:secili;7-:kritik", { t: 0.3 }], ["M", "Ş3", 6, "2,5:secili;7-:silik"],
+    ["Ş1", "Ş2", 4, "2,5:secili;7-:silik"], ["Ş1", "Ş3", 2, "3,4,5:secili;7-:kritik", { t: 0.3 }], ["Ş2", "Ş3", 1, "2,3,4:secili;7-:kritik"]],
+    { gezen: [[["M", "Ş1", "Ş2", "Ş3", "M"], "2"], [["M", "Ş1", "Ş3", "Ş2", "M"], "3,4,7-"], [["M", "Ş2", "Ş1", "Ş3", "M"], "5"]], kume: { M: "0-" } }));
+
+  // ---------- 3. en kısa yol: 2025-26 Final S2 ----------
+  const EK = { 1: [30, 132, "alt"], 2: [122, 62, "ust"], 3: [122, 210, "alt"], 4: [222, 52, "ust"], 5: [218, 162, "alt"], 6: [306, 88, "ust"], 7: [370, 176, "alt"] };
+  const enkisa = svg(254, "Yedi şehir ve aralarındaki yollar", ag(EK, [
+    [1, 2, 30, "1,2:aday;3-:secili;11-:kritik"], [1, 3, 25, "1:aday;2-:secili;11-:silik"], [2, 3, 10, "2:aday;3-:silik"], [2, 4, 20, "4,5,6:aday;7-:silik"], [2, 5, 8, "4:aday;5-:secili;11-:kritik"],
+    [3, 5, 15, "2,3,4:aday;5-:silik"], [4, 5, 1, "6:aday;7-:secili;11-:silik"], [4, 6, 12, "7:aday;8-:silik"], [5, 6, 9, "6,7:aday;8-:secili;11-:kritik"], [5, 7, 24, "6,7,8,9:aday;10-:silik"], [6, 7, 12, "9:aday;10-:secili;11-:kritik"]],
+    { kume: { 1: "1-", 2: "3-", 3: "2-", 4: "7-", 5: "5-", 6: "8-", 7: "10-" }, etiket: { 1: ["0", "1-"], 3: ["25", "2-", 400], 2: ["30", "3-", 400], 5: ["38", "5-", 400], 4: ["39", "7-", 400], 6: ["47", "8-", 400], 7: ["59", "10-", 400] }, gezen: [[[1, 2, 5, 6, 7], "11-"]] }));
+
+  // ---------- 4. en kısa yol ağacı: 2025-26 Final S9 ----------
+  const AG = { 1: [24, 120], 2: [104, 40], 3: [90, 200], 4: [188, 124], 5: [250, 28], 6: [286, 128], 7: [236, 214], 8: [376, 124] };
+  const agac = svg(240, "Sekiz şehir ve aralarındaki mesafeler", ag(AG, [
+    [1, 2, 15, "1-:secili"], [1, 3, 20, "1:aday;2-:secili"], [2, 5, 32, "2,3,4,5,6:aday;7-:silik"], [2, 4, 26, "2,3:aday;4-:secili"], [3, 4, 30, "3:aday;4-:silik"], [3, 7, 35, "3,4:aday;5-:silik"],
+    [4, 5, 18, "5,6:aday;7-:silik"], [4, 7, 16, "5-:secili"], [5, 6, 14, "7-:secili"], [5, 8, 22, "8:aday;9-:silik"], [6, 8, 18, "7:aday;8-:secili"], [6, 7, 12, "6-:secili"], [7, 8, 24, "6,7,8:aday;9-:silik"]],
+    { kume: { 1: "0-", 2: "1-", 3: "2-", 4: "4-", 7: "5-", 6: "6-", 5: "7-", 8: "8-" } }));
+
+  // ---------- 5. maksimum akış: Gözden Geçirelim S8 ----------
+  const MA = { 1: [28, 124], 2: [138, 34], 3: [138, 214], 4: [236, 124], 5: [372, 124] };
+  const D = (ilk, ...sonra) => { const r = [[ilk, "0-"]]; sonra.forEach(([v, a]) => { r[r.length - 1][1] = r[r.length - 1][1].replace(/-$/, "") + "-" + (a - 1); r.push([v, a + "-", 500]); }); return r; };
+  const akis = svg(244, "Beş şehir arasındaki hatların kalan kapasiteleri", ag(MA, [
+    [1, 2, D(500, [150, 2], [0, 4]), "1:aday;2,4:akan;5-:silik", { ok: 1 }], [1, 3, D(400, [250, 6], [150, 7]), "5:aday;6,7:akan", { ok: 1 }], [2, 4, D(150, [0, 4]), "4:akan;5-:silik", { ok: 1, t: 0.55 }], [2, 5, D(350, [0, 2]), "1:aday;2:akan;3-:silik", { ok: 1, t: 0.42 }],
+    [3, 4, D(250, [100, 6]), "5:aday;6:akan", { ok: 1, t: 0.55 }], [3, 5, D(100, [0, 7]), "7:akan;8-:silik", { ok: 1, t: 0.42 }], [4, 5, D(300, [150, 4], [0, 6]), "5:aday;4,6:akan;7-:silik", { ok: 1 }]],
+    { kume: { 1: "0-", 5: "0-" }, gezen: [[[1, 2, 5], "2", "surekli"], [[1, 2, 4, 5], "4", "surekli"], [[1, 3, 4, 5], "6", "surekli"], [[1, 3, 5], "7", "surekli"]] }) +
+    [["2-3", 350], ["4-5", 500], ["6", 650], ["7-", 750]].map(([g, v]) => `<text class="sayi orta" x="352" y="168" data-g="${g}" data-gec="700">${v}</text>`).join("") + `<text class="orta kucuk-y" x="352" y="184" data-g="2-">5'e ulaşan</text>`);
+
+  const BOLUM4 = [
+    { id: "b4-dongu", bolum: "b4", kisa: "Döngü sayısı", ad: "Gezgin satıcı: olası döngü sayısı", alt: "(m − 1)! kuralı ve nedeni", sayfa: "B4 s. 9",
+      soru: { soru: "Bir kurye merkezden çıkıp 4 siparişi birer kez dağıtacak ve merkeze dönecektir. Olası bütün döngülerin sayısı kaçtır?", secenekler: ["4", "6", "10", "24", "120"], dogru: 3 }, sahne: dongu,
+      hesap: `<p data-g="1">m = ?</p><p data-g="2">m = 4 + 1 = <b>5</b> &nbsp; (m − 1)! = 4!</p><p data-g="3">1. durak: <b>4</b></p><p data-g="4">4, sonra <b>3</b>, <b>2</b>, <b>1</b></p><p data-g="5">4 × 3 × 2 × 1 = ?</p><p data-g="6-">4! = 4 × 3 × 2 × 1 = <b>24</b></p>`,
+      adimlar: [
+        { s: "Kurye merkezden çıkıyor, dört siparişe birer kez uğruyor ve merkeze dönüyor. Bu, gezgin satıcı problemidir. Kaç farklı sıra olabilir?" },
+        { s: "Kitabın kuralı: döngü sayısı = (m − 1)!. m, düğüm sayısıdır.", ses: "Kitabın kuralı: döngü sayısı, m eksi 1 faktöriyel. m, düğüm sayısıdır.", sor: { soru: "Bu soruda m kaçtır?", sik: ["4", "5"], dogru: 1, neden: { 0: "4 yalnızca siparişlerin sayısı. Merkez de bir düğümdür." } } },
+        { s: "4 sipariş ve 1 merkez: m = 5. Döngü sayısı (5 − 1)! = 4! olur. Neden bir eksik? Merkezin yeri belli; yalnızca duraklar sıralanıyor.", ses: "4 sipariş ve 1 merkez: m 5'tir. Döngü sayısı, 5 eksi 1, yani 4 faktöriyel olur. Neden bir eksik? Merkezin yeri belli; yalnızca duraklar sıralanıyor." },
+        { s: "Birinci durak için 4 seçenek var." },
+        { s: "Birine uğradı; ikinci durak için 3 seçenek kaldı. Sonra 2, en son 1." },
+        { s: "Seçenek sayıları çarpılır.", sor: { soru: "4 × 3 × 2 × 1 kaç eder?", sik: ["10", "24", "120"], dogru: 1, neden: { 0: "10, sayıların toplamı. Faktöriyelde çarpılır.", 2: "120, 5'in faktöriyeli. Merkezi çıkarmayı unuttun." } } },
+        { s: "4 × 3 × 2 × 1 = 24. Cevap <b>24 döngü</b>. Kitaptaki örnekte 3 sipariş vardı: 3 × 2 × 1 = 6 döngü." },
+      ], atolye: "gs-dongu" },
+
+    { id: "b4-gezgin", bolum: "b4", kisa: "Gezgin satıcı", ad: "Gezgin satıcı: en kısa döngü", alt: "2025-26 Final S4", soruId: "c2025f-04", sayfa: "B4 s. 6–10, 42–43", sahne: gezgin, satir: 3,
+      hesap: `<p data-g="1">(4 − 1)! = 6 döngü</p><p data-g="2-">1–2–3: 3 + 4 + 1 + 6 = <b>14</b></p><p data-g="3">1–3–2: 3 + 2 + 1 + 5 = ?</p><p data-g="4-">1–3–2: 3 + 2 + 1 + 5 = <b>11</b></p><p data-g="5-">2–1–3: 5 + 4 + 2 + 6 = <b>17</b></p>`,
+      adimlar: [
+        { s: "Dağıtıcı merkezden çıkacak, üç şubeye birer kez uğrayıp merkeze dönecek. Çizgilerin üstündeki sayılar kilometre. En kısa döngüyü arıyoruz." },
+        { s: "Merkezle birlikte 4 düğüm var: 3 × 2 × 1 = 6 döngü. Soruda gidiş ve dönüş aynı uzunlukta; bir döngünün tersi de aynı çıkar. O yüzden 3 hesap yeter." },
+        { s: "Birinci döngü: merkez, 1, 2, 3, merkez. 3 + 4 + 1 + 6 = 14 km." },
+        { s: "İkinci döngü: merkez, 1, 3, 2, merkez.", sor: { soru: "Toplam kaç kilometre?", sik: ["6", "11", "14"], dogru: 1, neden: { 0: "3 + 2 + 1 ile durdun. 2'den merkeze dönüşü de ekle: 5 km.", 2: "14 bir önceki döngünün uzunluğu. Bu kez sıra 1, 3, 2." } } },
+        { s: "3 + 2 + 1 = 6, merkeze dönüş 5 daha: 11 km. Son adımı unutma: döngü <b>merkezde</b> biter." },
+        { s: "Üçüncü döngü: merkez, 2, 1, 3, merkez. 5 + 4 + 2 + 6 = 17 km." },
+        { s: "Üç sonuç hazır: 14, 11 ve 17.", sor: { soru: "Doğru cevap hangisi?", sik: ["M-1-2-3-M, 11 km", "M-1-3-2-M, 11 km", "M-2-3-1-M, 14 km"], dogru: 1, neden: { 0: "Kilometre doğru ama güzergah yanlış: bu sıra 14 km tutuyor.", 2: "Bu, en kısa döngünün tersi; uzunluğu 14 değil 11 km." } } },
+        { s: "En kısa döngü <b>M-1-3-2-M, 11 kilometre</b>. Sınav şıklarında güzergah ile kilometre bilerek karıştırılıyor; ikisi birlikte doğru olmalı." },
+        { s: "Gidiş ve dönüş farklıysa (Gözden Geçirelim S10: merkezden S1'e 200, S1'den merkeze 220 metre) tersi eşit çıkmaz. O zaman 6 döngünün hepsini hesapla; her adımda çıktığın yerin satırını oku." },
+      ], atolye: "gs" },
+
+    { id: "b4-enkisa", bolum: "b4", kisa: "En kısa yol", ad: "En kısa yol", alt: "2025-26 Final S2", soruId: "c2025f-02", sayfa: "B4 s. 11–21", sahne: enkisa, satir: 2,
+      hesap: `<p data-g="1">1–2: 30 &nbsp; 1–3: <b>25</b></p><p data-g="2">1–2: <b>30</b> &nbsp; 3–2: 25 + 10 = 35 &nbsp; 3–5: 25 + 15 = 40</p><p data-g="3">küme: 1, 3, 2</p><p data-g="4">3–5: 25 + 15 &nbsp; 2–5: 30 + 8 &nbsp; 2–4: 30 + 20 = 50</p><p data-g="5">2–5: 30 + 8 = <b>38</b></p><p data-g="6">5–4: 38 + 1 = <b>39</b> &nbsp; 2–4: 50 &nbsp; 5–6: 47 &nbsp; 5–7: 62</p><p data-g="7">5–6: 38 + 9 = <b>47</b> &nbsp; 4–6: 39 + 12 = 51 &nbsp; 5–7: 62</p><p data-g="8">küme: 1, 3, 2, 5, 4, 6</p><p data-g="9">5–7: 38 + 24 &nbsp; 6–7: 47 + 12</p><p data-g="10">6–7: 47 + 12 = <b>59</b></p><p data-g="11-">30 + 8 + 9 + 12 = <b>59</b></p>`,
+      adimlar: [
+        { s: "Tabloyu şebekeye çevirdik: 7 şehir, 11 yol. 1'den 7'ye en kısa yolu arıyoruz. Dönüş yok; bu, gezgin satıcı değil <b>en kısa yol</b> modeli." },
+        { s: "Kitabın yöntemi <b>kalıcı küme</b>. Başlangıç 1 kümede, etiketi 0. 1'den iki yol çıkıyor: 2'ye 30, 3'e 25. En küçüğü 25." },
+        { s: "3 kümeye girer; karesine başlangıçtan uzaklığı yazılır: 25. Şimdi kümeden çıkan bütün yollara bak. Hep <b>başlangıçtan toplamı</b> hesapla. En küçüğü 1'den 2'ye: 30." },
+        { s: "2 kümeye girer, etiketi 30. 3 üzerinden gelmek 35 olurdu; daha uzun, o yolu bırak." },
+        { s: "5'e iki yoldan varılıyor: 3'ten 15 km, 2'den 8 km.", sor: { soru: "5'in etiketi kaç olur?", sik: ["8", "38", "40"], dogru: 1, neden: { 0: "8 yalnızca son yolun uzunluğu. Başlangıçtan 2'ye kadar olan 30'u da ekle.", 2: "40, 3 üzerinden gelince çıkıyor: 25 + 15. 2 üzerinden gelmek daha kısa." } } },
+        { s: "2 üzerinden 30 + 8 = 38, 3 üzerinden 25 + 15 = 40. Küçük olan geçerli: 5'in etiketi 38." },
+        { s: "5'ten çıkan yollar eklendi. 4'e 38 + 1 = 39; doğrudan 2'den gelmek 50 idi. 6'ya 47, 7'ye 62. En küçüğü 39: sırada 4 var." },
+        { s: "4 kümeye girdi. 6'ya 4'ten gidersen 39 + 12 = 51, 5'ten gidersen 38 + 9 = 47. En küçüğü 47: sırada 6 var." },
+        { s: "6 kümeye girer, etiketi 47. Dışarıda yalnızca hedef, 7 kaldı." },
+        { s: "7'ye iki yoldan varılıyor: 5'ten doğrudan 24 km, 6'dan 12 km.", sor: { soru: "7'nin etiketi kaç olur?", sik: ["59", "62", "12"], dogru: 0, neden: { 1: "62 doğrudan 5'ten gitmek: 38 + 24. 6 üzerinden daha kısa. Sınavdaki tuzak şık da bu.", 2: "12 yalnızca son yol. 6'nın etiketini de ekle." } } },
+        { s: "6 üzerinden 47 + 12 = 59, doğrudan 62. Hedefin etiketi 59; hedef kümeye girince durulur." },
+        { s: "Geriye doğru izle: 7'ye 6'dan, 6'ya 5'ten, 5'e 2'den, 2'ye 1'den geldik. 30 + 8 + 9 + 12 = 59. Cevap <b>59 km</b>." },
+      ], atolye: "enkisa" },
+
+    { id: "b4-agac", bolum: "b4", kisa: "Yol ağacı", ad: "En kısa yol ağacı", alt: "2025-26 Final S9", soruId: "c2025f-09", sayfa: "B4 s. 22–28", sahne: agac, satir: 2,
+      hesap: `<p data-g="0">8 şehir → 7 bağlantı</p><p data-g="1-7"><b>15</b><span data-g="2-"> + <b>20</b></span><span data-g="4-"> + <b>26</b></span><span data-g="5-"> + <b>16</b></span><span data-g="6-"> + <b>12</b></span><span data-g="7-"> + <b>14</b></span></p><p data-g="8-9">15 + 20 + 26 + 16 + 12 + 14 + 18 = <b>121</b> km</p><p data-g="10">121 × 1.000 = <b>121.000</b> m</p><p data-g="11-">cevap: <b>121.000</b> metre</p>`,
+      adimlar: [
+        { s: "Bu kez tek bir hedef yok: 8 şehrin <b>hepsi</b> birbirine bağlanacak ve toplam kablo en az olacak. 8 şehir için 7 bağlantı gerekir." },
+        { s: "1'den başla. 1'e bağlı iki yol var: 15 ve 20. Kısa olanı seç: 2 bağlandı." },
+        { s: "Artık 1 ve 2 bağlı. İkisinden çıkan yollar: 20, 26 ve 32. En kısası 20: 3 bağlandı." },
+        { s: "Bağlı olanlar 1, 2 ve 3. Çıkan yollar sarı.", sor: { soru: "Sıradaki bağlantı hangisi?", sik: ["2–4 (26)", "3–4 (30)", "3–7 (35)"], dogru: 0, neden: { 1: "4'e 2'den 26 ile bağlanmak daha kısa.", 2: "35, sarı yolların en uzunu. En kısasını seç." } } },
+        { s: "En kısası 26: 4 bağlandı. Burada başlangıçtan toplama bakmıyoruz; yalnızca <b>o bağlantının kendi uzunluğuna</b> bakıyoruz. 3 ile 4 arası artık gereksiz, döngü yapar." },
+        { s: "4'ten 7'ye 16, 5'e 18. En kısası 16: 7 bağlandı." },
+        { s: "7'den 6'ya 12. Bütün adayların en kısası: 6 bağlandı." },
+        { s: "6'dan 5'e 14: 5 bağlandı. 4 ile 5 arası 18, ama iki ucu da artık bağlı; eklersen döngü olur, atla." },
+        { s: "Yalnızca 8 kaldı. 5'ten 22, 6'dan 18, 7'den 24. En kısası 18. 7 bağlantı tamam." },
+        { s: "Toplam 121 kilometre. Şimdi soruya geri dön: kaç <b>metre</b> kablo soruluyor.", sor: { soru: "Cevap hangisi?", sik: ["121", "12.100", "121.000"], dogru: 2, neden: { 0: "121 kilometre. Soru metre istiyor.", 1: "1 kilometre 1.000 metredir; 100 ile çarpmışsın." } } },
+        { s: "121 × 1.000 = 121.000 metre. Şekildeki sayılar kilometre, şıklar metre; birimi hep kontrol et." },
+        { s: "Karıştırma: <b>en kısa yolda</b> başlangıçtan toplama bakılır ve tek hedef vardır. <b>En kısa yol ağacında</b> yalnızca bağlantının kendisine bakılır ve herkes bağlanır." },
+      ], atolye: "agac" },
+
+    { id: "b4-akis", bolum: "b4", kisa: "Maksimum akış", ad: "Maksimum akış", alt: "Gözden Geçirelim S8", soruId: "gg-b4-08", sayfa: "B4 s. 30–38, 42", sahne: akis, satir: 2,
+      hesap: `<p data-g="1">1–2–5: min (500, 350) = ?</p><p data-g="2">500 − 350 = <b>150</b> &nbsp; 350 − 350 = <b>0</b></p><p data-g="3">ters 1–2: 50 + 350 = 400 &nbsp; ters 2–5: 35 + 350 = 385</p><p data-g="4">min (150, 150, 300) = <b>150</b></p><p data-g="5">min (400, 250, 150) = ?</p><p data-g="6">min (400, 250, 150) = <b>150</b></p><p data-g="7">min (250, 100) = <b>100</b></p><p data-g="8-">350 + 150 + 150 + 100 = <b>750</b></p>`,
+      adimlar: [
+        { s: "Bu kez sayılar uzunluk değil <b>kapasite</b>: o hattan en çok ne kadar elektrik geçer. Soru: 1'den 5'e en çok kaç MWH ulaştırılabilir? Tablodaki kayıp sütunu burada kullanılmaz.", ses: "Bu kez sayılar uzunluk değil kapasite: o hattan en çok ne kadar elektrik geçer. Soru: 1'den 5'e en çok kaç megavat saat ulaştırılabilir? Tablodaki kayıp sütunu burada kullanılmaz." },
+        { s: "Hedefe giden bir yol seç: 1–2–5. Birinci hattın kapasitesi 500, ikincinin 350.", sor: { soru: "Bu yoldan en çok kaç gönderilir?", sik: ["350", "500", "850"], dogru: 0, neden: { 1: "2'den sonra yalnızca 350 geçebilir; kalan 150 orada sıkışır.", 2: "Kapasiteler toplanmaz. Yolu en dar yeri belirler." } } },
+        { s: "Yolun en dar yeri kadar: 350. Bu miktarı yoldaki iki hattan da düş. 1 ile 2 arasında 150 kaldı, 2 ile 5 arası doldu." },
+        { s: "Kitap aynı miktarı ters kapasitelere de ekler: 50 + 350 = 400 ve 35 + 350 = 385. Bu soruda ters yöne gerek olmuyor; ileri kapasiteleri izlemek yeter." },
+        { s: "İkinci yol: 1–2–4–5. Kalan kapasiteler 150, 150 ve 300; en küçüğü 150. Gönder ve düş. Toplam 500 oldu." },
+        { s: "Üçüncü yol: 1–3–4–5. Şekildeki <b>kalan</b> kapasitelere bak.", sor: { soru: "Kaç gönderilir?", sik: ["400", "250", "150"], dogru: 2, neden: { 0: "400 yalnızca ilk hattın kapasitesi. Yolun en küçüğünü al.", 1: "4 ile 5 arasında 300 vardı ama 150'sini az önce kullandık. 150 kaldı." } } },
+        { s: "4 ile 5 arasında 150 kalmıştı; 150 gönderilir ve o hat da dolar. Toplam 650." },
+        { s: "Son yol: 1–3–5. 1 ile 3 arasında 250, 3 ile 5 arasında 100 kalmış; 100 gönderilir. Toplam 750." },
+        { s: "5'e giren üç hat da doldu; hedefe akış sağlayan yol kalmadı. Toplam: 350 + 150 + 150 + 100 = <b>750 MWH</b>.", ses: "5'e giren üç hat da doldu; hedefe akış sağlayan yol kalmadı. Toplam: 350 + 150 + 150 + 100 = 750 megavat saat." },
+        { s: "Hızlı kontrol: hedefe giren kapasitelerin toplamı aşılamaz. 350 + 100 + 300 = 750; biz de 750 bulduk. 900 şıkkı ise 1'den <b>çıkan</b> kapasite: 500 + 400. Hepsi 5'e ulaşamaz." },
+      ], atolye: "akis" },
+  ];
+
   window.IZLE = [
+    ...BOLUM4,
     { id: "b5-gantt", bolum: "b5", kisa: "Gantt toplamı", ad: "Gantt: kritik sürelerin toplamı", alt: "2025-26 Final S17", soruId: "c2025f-17", sayfa: "B5 s. 9", sahne: gantt,
       hesap: `<p data-g="1-6"><span data-g="1-">4</span><span data-g="2-"> + 8</span><span data-g="3-"> + 4</span><span data-g="5-"> + 3 + 1</span><span data-g="5-" data-gec="1200"> = <b>20</b></span></p>`,
       adimlar: [

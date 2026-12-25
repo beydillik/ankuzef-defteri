@@ -218,7 +218,7 @@
 
   function filmMenu(bid, film, cur) {
     const st = oku("izle", {}); const f = S.izle.filter((x) => x.bolum === bid);
-    return f.length ? `<ul class="alt-menu">${f.map((x) => `<li><a href="#izle/${x.id}"${cur(x.id === film)}>▶ ${x.kisa || x.ad}${st[x.id] ? '<span class="tik">✓</span>' : ""}</a></li>`).join("")}</ul>` : "";
+    return f.length ? `<ul class="alt-menu">${f.map((x) => `<li><a href="#izle/${x.id}"${cur(x.id === film)}>▶&nbsp;${x.kisa || x.ad}${st[x.id] ? '<span class="tik">✓</span>' : ""}</a></li>`).join("")}</ul>` : "";
   }
   function menuCiz() {
     const m = $("#menu"); if (!m || !S.ders) return;

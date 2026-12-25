@@ -1,5 +1,5 @@
 /* ANKUZEF Defteri — İzleyerek çöz: adım adım canlandırılan, sesli soru çözümü (ortak motor)
-   Veri: <kod>/izle.js → window.IZLE = [{id, bolum, ad, kisa (menüde), alt, atolye: "üretici id", soruId | soru:{...}, etiket?, sahne, hesap, adimlar:[{s, ses?, sor?}]}]
+   Veri: <kod>/izle.js → window.IZLE = [{id, bolum, ad, kisa (menüde), alt, atolye: "üretici id", soruId | soru:{...}, etiket?, sahne, hesap, satir? (hesap satırı sayısı), adimlar:[{s, ses?, sor?}]}]
    Sahne durumu yalnız adım numarasından hesaplanır (geri/ileri/atlama güvenli). SVG ve hesap satırlarında öznitelikler:
      data-g="2-"        bu adımlarda görünür ("3", "2-5", "4-", "1,6-")
      data-gec="850"     ileri giderken görünme gecikmesi (ms)
@@ -19,6 +19,7 @@
   const okunus = (h) => h.replace(/<[^>]+>/g, " ")
     .replace(/σ²/g, " sigma kare ").replace(/σ/g, " sigma ").replace(/μ/g, " mü ")
     .replace(/\bES\b/g, "e se").replace(/\bEF\b/g, "e fe").replace(/\bLS\b/g, "le se").replace(/\bLF\b/g, "le fe")
+    .replace(/(\d|M|Ş\d)\s?[–-]\s?(?=\d|M\b|Ş)/g, "$1, ") // güzergah: 1–2–5, M-1-3-2-M
     .replace(/√/g, " karekök ").replace(/×/g, " çarpı ").replace(/÷|\s\/\s/g, " bölü ").replace(/−/g, " eksi ").replace(/\+/g, " artı ").replace(/=/g, " eşittir ").replace(/%/g, " yüzde ")
     .replace(/([A-E])-([A-E])-([A-E])/g, "$1, $2, $3").replace(/[()"]/g, " ").replace(/\s+/g, " ").trim();
   const sentez = window.speechSynthesis;
@@ -46,7 +47,7 @@
     kok.innerHTML = `
       <section class="iz" aria-label="Soru çözümü">
         <details class="kutu iz-soru" open><summary>Soru</summary>${api.soruHTML}</details>
-        <div class="iz-sahne">${film.sahne}<div class="iz-hesap" aria-hidden="true">${(film.hesap || "").replace(/(<p[^>]*>)(.*?)<\/p>/g, (_, a, ic) => a + ic.split(" &nbsp; ").map((x) => `<span class="iz-tek">${x}</span>`).join(" ") + "</p>")}</div></div>
+        <div class="iz-sahne">${film.sahne}<div class="iz-hesap" aria-hidden="true"${film.satir ? ` style="min-height:calc(${film.satir} * 1.25em + 12px)"` : ""}>${(film.hesap || "").replace(/(<p[^>]*>)(.*?)<\/p>/g, (_, a, ic) => a + ic.split(" &nbsp; ").map((x) => `<span class="iz-tek">${x}</span>`).join(" ") + "</p>")}</div></div>
         <div class="iz-noktalar" role="group" aria-label="Adımlar">${film.adimlar.map((a, j) => `<button type="button" data-git="${j}" class="${a.sor ? "soru-n" : ""}" aria-label="Adım ${j + 1}${a.sor ? " (senin sıran)" : ""}"></button>`).join("")}</div>
         <div class="iz-anlatim" aria-live="polite"></div>
         <div class="iz-dugmeler">

@@ -111,7 +111,7 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - Veri `public/<kod>/izle.js` (elle) → `window.IZLE`; motor `public/ortak/izle.js` + `izle.css` (alan ve öznitelikler dosyanın başında). `index.html`'e `izle.css`, `ortak/izle.js`, `izle.js` eklenir; dosya yoksa ders aynen çalışır.
 - Kurallar: bir adım = bir işlem; sayının nereden geldiği sahnede gösterilir (fosfor, uçan sayı). En çok hata yapılan 1–2 adımda `sor`: her yanlış şıkkın nedeni yazılır. Anlatım en çok ~35 kelime; formül okunuşu belirsizse `ses` ver. Son adım cevap ya da sınav tuzağı. `atolye` aynı türün üreticisine bağlanır (yoksa üretici ekle).
 - Ses tarayıcının ücretsiz Türkçe sesi; Türkçe ses yoksa yazıyla ilerler.
-- Test: `python3 araclar/test/izle.py <ekran klasörü> [ders]`; telefon görüntülerine tek tek bak.
+- Test: `python3 araclar/test/izle.py <ekran klasörü> [ders] [bölüm]`, `python3 araclar/test/menu.py`; telefon görüntülerine tek tek bak.
 ### E. Doğrulama ve teslim
 1. `python3 araclar/<kod>/uret.py` (hata varsa yazmaz), `node araclar/test/atolye_stres.js`, yerel sunucu + `python3 araclar/test/akis.py <ekran klasörü>` (isan) ya da `akis_hzpz.py` (hzpz) (çıkmış sınavları ve Gözden Geçirelim'i doğru cevaplarla baştan sona çözer, 100 puan bekler; menü, bölüm adımları, deneme, atölye, tekrar, yanlış defteri, özet, ayar; telefon + koyu tema; yatay taşma; konsol hatası).
 2. Ekran görüntülerine bak (özellikle yeni tablo, şekil ve formüller).
@@ -126,7 +126,7 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - Bilinen kitap hataları `bolumler.py` `kitapNotlari`'nda. Gözden Geçirelim anahtar hataları: B1 S3 (anahtar C, doğrusu D), B5 S10 (anahtar A = 2, doğrusu C = 4); B2 S3'te iki yanlış ifade var (anahtar E). Final bölümleri yazılırken eklenecekler: B5 PERT güven aralığı alt/üst sınır ters (doğrusu 38,14–45,86), B5 Tablo 5.1 E faaliyeti süresi 48 → 4, B6 Tablo 6.3 K1 kötü durum 508 → 50.
 - Netlify: proje `ankuzef-defteri` (Ela Beydilli takımı, Ela'nın sitelerinden ayrı kredi). Önizleme `https://taslak--ankuzef-defteri.netlify.app/isan/`. `taslak` dalı Netlify kurulumundan önce gönderildiyse dal yayını oluşmaz; yeni bir gönderim (gerekirse boş commit) tetikler.
 - Sıradaki: B4–6 içeriği ve atölye üreticileri (en kısa yol, maksimum akış, CPM erken/geç zaman ve bolluk, PERT beklenen süre ve varyans, maksimaks/maksimin/Hurwicz/minimaks pişmanlık/beklenen değer/EVPI). Bölüm 4–6 Gözden Geçirelim ve 2025-26 Final zaten ekli.
-- İzleyerek çöz: B5 pilotu hazır (6 çözüm: Gantt, ES/EF, LS/LF + bolluk + kritik yol, PERT süre, PERT sapma/varyans, %95 aralık). Şengül'ün geri bildiriminden sonra B4 (gezgin satıcı, en kısa yol, en kısa yol ağacı, maksimum akış).
+- İzleyerek çöz: B4 (5 çözüm: döngü sayısı, gezgin satıcı, en kısa yol, en kısa yol ağacı, maksimum akış) ve B5 (6 çözüm) hazır. Uzunluklu/kapasiteli şebeke için `izle.js`'teki `ag()` çizicisi (aday/secili/kritik/akan sınıfları, kalıcı küme, etiket, gezen nokta). Sırada istenirse B6 (karar kriterleri, beklenen değer, EVPI).
 
 ### Hizmet Pazarlaması — `hzpz` (AAUF1401, Kemal)
 - Kitap tek PDF (Claude projesi "Ankuzef7- Hizmet Pazarlaması"); proje dosyası yalnız metin olarak okunuyor, şekiller (ör. B2 Şekil 1 pazar stratejisi formülasyon süreci, B5 Şekil 3) görünmüyor. Metin `kaynaklar/hzpz/bolumN.md`, her sayfanın başında `[s. N]` (basılı sayfa; sayfa başlıklarından alındı).
