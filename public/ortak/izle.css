@@ -1,0 +1,83 @@
+/* İzleyerek çöz — kareli defterde canlanan çözüm */
+.iz summary { cursor: pointer; font-weight: 700; }
+.iz-soru[open] summary { margin-bottom: 10px; }
+.iz-soru { padding: 12px 16px; }
+.iz-soru .secenekler { gap: 4px; }
+.iz-soru .secenekler li { padding: 2px 0; }
+.iz-sahne {
+  border: 1px solid var(--cizgi); border-radius: var(--r); padding: 12px 12px 6px; background-color: var(--yuzey);
+  background-image: linear-gradient(var(--satir-cizgi) 1px, transparent 1px), linear-gradient(90deg, var(--satir-cizgi) 1px, transparent 1px); background-size: 20px 20px;
+}
+.iz-sahne svg { display: block; width: 100%; max-width: 620px; margin: 0 auto; height: auto; overflow: visible; }
+.iz-sahne svg text { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; fill: var(--murekkep); font-size: 14px; }
+.iz-sahne svg .sayi { font-weight: 700; font-size: 17px; }
+.iz-sahne svg .kucuk-y { font-size: 11.5px; fill: var(--soluk); }
+.iz-sahne svg .orta { text-anchor: middle; }
+.iz-hesap { font-family: var(--el); font-size: 1.7rem; line-height: 1.25; text-align: center; min-height: 2.7em; padding: 6px 0; }
+.iz-hesap p { margin: 0; display: none; }
+.iz-hesap p.var, .iz-hesap p:not([data-g]) { display: block; }
+.iz-tek { display: inline-block; margin: 0 .3em; }
+.iz-hesap b { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--fosfor) 75%, transparent) 55%); }
+
+/* görünme */
+.iz-sahne [data-g] { opacity: 0; transition: opacity .45s ease; }
+.iz-sahne [data-g].var { opacity: 1; }
+.iz-sahne [data-kay] { transition: transform .9s cubic-bezier(.5, 0, .2, 1), opacity .45s; }
+.iz-sahne .uza { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform .8s ease-out, opacity .1s; }
+.iz-sahne .uza.var { transform: scaleX(1); }
+.iz-sahne .buyu { transform: scaleY(0); transform-box: fill-box; transform-origin: center bottom; transition: transform .6s ease-out, opacity .1s; }
+.iz-sahne .buyu.var { transform: scaleY(1); }
+.iz-sahne .silik { opacity: .22 !important; transition: opacity .6s; }
+
+/* şebeke */
+.iz-sahne .ok { fill: none; stroke: var(--murekkep); stroke-width: 1.8; transition: stroke .4s, stroke-width .4s, opacity .45s; }
+.iz-sahne .ok-uc { fill: var(--murekkep); transition: fill .4s; }
+.iz-sahne .kenar.kritik .ok { stroke: var(--yanlis); stroke-width: 4; }
+.iz-sahne .kenar.kritik .ok-uc { fill: var(--yanlis); }
+.iz-sahne .hucre rect { fill: var(--kagit); stroke: var(--murekkep); stroke-width: 1.2; transition: fill .35s; }
+.iz-sahne .hucre.isik rect { fill: var(--fosfor); }
+.iz-sahne .hucre.isik text { fill: #1f2a44; }
+.iz-sahne .ad-serit rect { fill: var(--murekkep); transition: fill .4s; }
+.iz-sahne .ad-serit text { fill: var(--yuzey); font-weight: 700; }
+.iz-sahne .ad-serit.kritik rect { fill: var(--yanlis); }
+.iz-sahne .hap rect { fill: var(--yuzey); stroke: var(--vurgu); stroke-width: 1.4; }
+.iz-sahne .hap text { fill: var(--vurgu); font-weight: 700; }
+.iz-sahne .hap.kritik rect { stroke: var(--yanlis); } .iz-sahne .hap.kritik text { fill: var(--yanlis); }
+/* uçan sayı: kaynaktan hedefe gider, varınca kaybolur */
+.iz-sahne .ucan.ucan { opacity: 0; }
+.iz-sahne .ucan rect { fill: var(--fosfor); stroke: var(--fosfor-koyu); }
+.iz-sahne .ucan text { fill: #1f2a44; }
+.iz-sahne:not(.ani) .ucan.var { animation: iz-uc 1.15s cubic-bezier(.45, 0, .25, 1) both; }
+@keyframes iz-uc { 0% { opacity: 0; transform: translate(var(--x1), var(--y1)); } 12% { opacity: 1; transform: translate(var(--x1), var(--y1)); } 85% { opacity: 1; transform: translate(var(--x2), var(--y2)); } 100% { opacity: 0; transform: translate(var(--x2), var(--y2)); } }
+
+/* çubuk ve sayı doğrusu */
+.iz-sahne .kritik-c { fill: var(--yanlis); } .iz-sahne .gri-c { fill: #8b8f99; } .iz-sahne .bolluk-c { fill: #9fd0ea; }
+.iz-sahne .m-c { fill: var(--vurgu); } .iz-sahne .a-c { fill: var(--dogru); } .iz-sahne .b-c { fill: var(--yanlis); }
+.iz-sahne svg .beyaz { fill: var(--yuzey); font-weight: 700; } 
+.iz-sahne .cizgi { stroke: var(--murekkep); stroke-width: 1.6; fill: none; }
+.iz-sahne .kesik { stroke: var(--soluk); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+.iz-sahne .ort { stroke: var(--murekkep); stroke-width: 2.4; stroke-dasharray: 7 4; }
+.iz-sahne .fos { fill: var(--fosfor); fill-opacity: .75; stroke: var(--fosfor-koyu); }
+.iz-sahne .alan { fill: var(--vurgu); fill-opacity: .22; }
+
+.iz-noktalar { display: flex; justify-content: center; gap: 2px; margin: 8px 0 2px; flex-wrap: wrap; }
+.iz-noktalar button { width: 26px; height: 28px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.iz-noktalar button::before { content: ""; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--soluk); background: transparent; }
+.iz-noktalar .soru-n::before { border-radius: 2px; transform: rotate(45deg); }
+.iz-noktalar .gecti::before { background: var(--soluk); }
+.iz-noktalar [aria-current]::before { background: var(--fosfor); border-color: var(--murekkep); }
+.iz-anlatim { min-height: 5.4em; font-size: 1.08rem; padding: 8px 2px 4px; }
+.iz-anlatim p { margin: 0 0 .5em; }
+.iz-sor { font-weight: 700; }
+.iz-sik { display: flex; flex-wrap: wrap; gap: 8px; }
+.iz-sik .dugme { min-width: 64px; }
+.iz-sik .iz-dogru:disabled { opacity: 1; background: var(--dogru-zemin); border-color: var(--dogru); }
+.iz-sik .iz-yanlis:disabled { opacity: 1; background: var(--yanlis-zemin); border-color: var(--yanlis); text-decoration: line-through; }
+.iz-geri { margin-top: 8px; font-weight: 700; } .iz-geri.dogru { color: var(--dogru); } .iz-geri.yanlis { color: var(--yanlis); }
+.iz-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; align-items: center; }
+@media (max-width: 600px) {
+  .iz-noktalar { gap: 0; } .iz-noktalar button { width: 24px; }
+  .iz-sahne { padding: 8px 6px 4px; } .iz-hesap { font-size: 1.45rem; }
+  .iz-dugmeler { display: grid; grid-template-columns: 1fr 1.3fr 1fr; } .iz-dugmeler .dugme { padding-left: 6px; padding-right: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .iz-sahne * { transition: none !important; animation: none !important; } }

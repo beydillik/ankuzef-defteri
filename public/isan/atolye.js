@@ -414,6 +414,14 @@
   }
   const esSatir = (F) => F.map((f) => `${f.h}: ES = ${f.on.length ? `maks (${f.on.map((o) => F.find((x) => x.h === o).ef).join(", ")}) = ${f.es}` : "0"}, EF = ${f.ef}`);
 
+  ekle({ id: "gantt-toplam", bolum: "b5", ad: "Gantt: kritik sürelerin toplamı", aciklama: "Kritik faaliyetlerin süreleri toplanır (2025 final S17)", uret() {
+    const k = Array.from({ length: R(4, 5) }, () => R(2, 12)); const ek = Math.random() < 0.5 ? R(2, 9) : 0; const t = topla(k), enb = Math.max(...k);
+    return Object.assign(siklar(t, [ek ? t + ek : t - k[k.length - 1], enb, t - k[0], t - Math.min(...k)], (x) => tr(x, 0), 1), {
+      soru: `Bir projenin Gantt şemasında kritik faaliyetlerin süreleri sırayla ${k.join(", ")} haftadır.${ek ? ` Projede ayrıca ${ek} hafta süren, kritik olmayan bir faaliyet vardır.` : ""} Projenin beklenen tamamlanma süresi kaç haftadır?`,
+      cozum: [`${k.join(" + ")} = ${t}`, ...(ek ? [`Kritik olmayan ${ek} haftalık faaliyet kritik yolla aynı anda yürür; toplama girmez.`] : [])],
+      aciklama: "Kritik faaliyetlerin sürelerinin toplamı projenin beklenen tamamlanma süresidir.", celdirici: `${enb} yalnızca en uzun kritik faaliyettir${ek ? `; ${t + ek} kritik olmayanı da toplamaktır` : ""}.`, sayfa: "B5 s. 9" });
+  } });
+
   ekle({ id: "cpm-sure", bolum: "b5", ad: "Projenin tamamlanma süresi", aciklama: "ES = maks (öncül EF), EF = ES + süre", formul: ["es"], uret() {
     const P = proje(); const F = P.F; const top = topla(F.map((f) => f.t));
     // hata: öncüllerin en küçüğünü almak

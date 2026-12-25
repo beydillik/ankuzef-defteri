@@ -1,6 +1,6 @@
 /* ANKUZEF Defteri — ortak motor
    Ders sayfası: <body data-ders="isan"> ; ana sayfa: <body data-sayfa="ana">
-   Veri: <kod>/ders.json, <kod>/bolumler/*.json, <kod>/sorular/*.json, isteğe bağlı <kod>/atolye.js (window.ATOLYE)
+   Veri: <kod>/ders.json, <kod>/bolumler/*.json, <kod>/sorular/*.json, isteğe bağlı <kod>/atolye.js (window.ATOLYE), <kod>/izle.js (window.IZLE; motoru ortak/izle.js)
    İlerleme kişiye özel: localStorage "ankuzef:<profil>:<ders>:<anahtar>"
    Gezinme: soldaki tahta menü (telefonda ☰ ile açılır) + çalışma yolu:
    1 Konu çalış → 2 Çıkmış sorular → 3 Gözden Geçirelim → 4 Tahmini denemeler → 5 Deneme sınavı; yanında Tekrar ve Araçlar. */
@@ -113,6 +113,7 @@
     }
     S.sorular.forEach((q) => (S.soruIndex[q.id] = q));
     S.atolye = (window.ATOLYE || []).slice();
+    S.izle = window.IZLE_MOTOR ? (window.IZLE || []).slice() : [];
   }
 
   const kapsam = () => oku("kapsam", S.ders.varsayilanKapsam || "vize");
@@ -559,7 +560,29 @@
   function formulSekme(b, s) { s.innerHTML = (b.formuller || []).map(formulHTML).join(""); }
 
   // ---------- hesap atölyesi ----------
-  function hesapSekme(b, s) { atolyeListe(s, S.atolye.filter((g) => g.bolum === b.id), location.hash, () => adimIsaretle(b.id, "hesap")); }
+  function hesapSekme(b, s) {
+    const f = S.izle.filter((x) => x.bolum === b.id);
+    if (f.length) {
+      s.innerHTML = `<h3>Önce izle: İzleyerek çöz</h3>
+        <p class="soluk">Her hesap türünden bir soru, adım adım ve sesli çözülür. Kritik yerde durur, cevabı senden ister. İstediğin adımı tekrar oynat.</p>
+        <ul class="satirlar">${izleSatirlari(f)}</ul><h3>Sonra kendin çöz: Hesap Atölyesi</h3><div data-at></div>`;
+    }
+    atolyeListe($("[data-at]", s) || s, S.atolye.filter((g) => g.bolum === b.id), location.hash, () => adimIsaretle(b.id, "hesap"));
+  }
+  // ---------- izleyerek çöz (sahne ve oynatıcı: ortak/izle.js) ----------
+  const izleSatirlari = (f) => { const st = oku("izle", {}); return f.map((x, j) => `<li><a class="satir" href="#izle/${x.id}"><span class="no">${j + 1}</span><span><span class="ad">${x.ad}</span><br><span class="alt">${x.alt || ""}</span></span><span class="sag">${st[x.id] ? "izlendi ✓" : "▶ İzle"}</span></a></li>`).join(""); };
+  function izleSayfa(id) {
+    const k = $("#icerik"); const x = S.izle.find((y) => y.id === id); if (!x) { location.hash = "#konu"; return; }
+    const q = x.soruId ? S.soruIndex[x.soruId] : Object.assign({ bolum: x.bolum }, x.soru);
+    const liste = `#b/${x.bolum}/hesap`; const ayni = S.izle.filter((y) => y.bolum === x.bolum); const sn = ayni[ayni.indexOf(x) + 1];
+    k.innerHTML = `<a class="geri-link" href="${liste}">← ${bAd(x.bolum)}: Hesap</a><h1>${x.ad}</h1><div id="sekme"></div>`;
+    window.IZLE_MOTOR.calistir($("#sekme"), x, {
+      soruHTML: `${x.soruId ? `<div class="soru-ust">${etiketler(q)}</div>` : ""}${soruGovde(q)}<ul class="secenekler">${q.secenekler.map((o, j) => `<li><b>${HARF[j]})</b> ${o}</li>`).join("")}</ul>${x.not ? `<p class="kucuk soluk">${x.not}</p>` : ""}`,
+      cevapHTML: `<h3>Cevap ${HARF[q.dogru]}) ${q.secenekler[q.dogru]}</h3><p class="kucuk soluk">Kitap: ${kac(x.sayfa)}</p>`,
+      bitince: () => { const st = oku("izle", {}); st[x.id] = simdi(); yaz("izle", st); },
+      atolyeHref: x.atolye ? "#atolye/" + x.atolye : "", sonraki: sn ? { href: "#izle/" + sn.id, ad: sn.ad } : null, listeHref: liste,
+    });
+  }
   function atolyeListe(s, gens, donus, bitince) {
     const st = oku("atolye", {});
     s.innerHTML = `<p class="soluk">Her soruda sayılar değişir. Cevapladıktan sonra adım adım çözüm açılır; yanlış şıklar sık yapılan hatalardan üretilir.</p>
@@ -604,6 +627,8 @@
       k.innerHTML = `<a class="geri-link" href="#atolye">← Hesap Atölyesi</a><h1>${g.ad}</h1><div id="sekme"></div>`;
       const f = (S.bolumler[g.bolum].formuller || []).filter((x) => (g.formul || []).includes(x.id));
       atolyeCalis($("#sekme"), [g], "#atolye", 0);
+      const iz = S.izle.filter((x) => (x.atolyeler || [x.atolye]).includes(gid));
+      if (iz.length) k.insertAdjacentHTML("beforeend", `<p class="kucuk">Takıldın mı? ${iz.map((x) => `<a href="#izle/${x.id}">▶ ${x.ad}: izleyerek çöz</a>`).join(" · ")}</p>`);
       if (f.length) k.insertAdjacentHTML("beforeend", `<details class="kutu"><summary>Formülü hatırla</summary>${f.map(formulHTML).join("")}</details>`);
       return;
     }
@@ -821,7 +846,7 @@
   function yonlendir() {
     const { yol, a, b } = aktifYol();
     menuKapat(); window.scrollTo({ top: 0 });
-    ({ "": pano, konu: konuSayfa, b: () => bolum(a, b), cikmis: () => cikmisSayfa(a), gozden: () => gozdenSayfa(a), tahmin: () => tahminSayfa(a), deneme: denemeSayfa, atolye: () => atolyeSayfa(a), tekrar: tekrarSayfa, yanlis: yanlisSayfa, ozet: ozetSayfa, ayar: ayarSayfa }[yol] || pano)();
+    ({ "": pano, konu: konuSayfa, b: () => bolum(a, b), cikmis: () => cikmisSayfa(a), gozden: () => gozdenSayfa(a), tahmin: () => tahminSayfa(a), deneme: denemeSayfa, atolye: () => atolyeSayfa(a), izle: () => izleSayfa(a), tekrar: tekrarSayfa, yanlis: yanlisSayfa, ozet: ozetSayfa, ayar: ayarSayfa }[yol] || pano)();
     menuCiz();
   }
   async function dersBaslat() {
