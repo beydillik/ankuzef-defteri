@@ -206,10 +206,23 @@
     ];
   }
   function aktifYol() { const h = location.hash.replace(/^#/, "").split("/"); return { yol: h[0] || "", a: h[1], b: h[2] }; }
+  // Menüdeki yer: İzleyerek çöz ve bölümün Hesap adımından açılan atölye soruları "Konu çalış → Bölüm → Hesap" altında sayılır, ağaç açık kalır.
+  let hesapBolumu = null; // atölyeye hangi bölümün Hesap adımından gelindi (Araçlar'dan gelindiyse null)
+  function menuKonum() {
+    const y = aktifYol(); const f = y.yol === "izle" && S.izle.find((x) => x.id === y.a);
+    if (f) return { yol: "b", a: f.bolum, b: "hesap", film: f.id };
+    const g = y.yol === "atolye" && hesapBolumu && S.atolye.find((x) => x.id === y.a);
+    return g && g.bolum === hesapBolumu ? { yol: "b", a: g.bolum, b: "hesap" } : y;
+  }
+  function hesapBolumuGuncelle() { const y = aktifYol(); if (y.yol === "atolye" && y.a) return; const k = menuKonum(); hesapBolumu = k.yol === "b" ? k.a : null; }
 
+  function filmMenu(bid, film, cur) {
+    const st = oku("izle", {}); const f = S.izle.filter((x) => x.bolum === bid);
+    return f.length ? `<ul class="alt-menu">${f.map((x) => `<li><a href="#izle/${x.id}"${cur(x.id === film)}>▶ ${x.ad}${st[x.id] ? '<span class="tik">✓</span>' : ""}</a></li>`).join("")}</ul>` : "";
+  }
   function menuCiz() {
     const m = $("#menu"); if (!m || !S.ders) return;
-    const { yol, a, b } = aktifYol();
+    const { yol, a, b, film } = menuKonum();
     const yolAktif = { konu: yol === "konu" || yol === "b", cikmis: yol === "cikmis", gozden: yol === "gozden", tahmin: yol === "tahmin", deneme: yol === "deneme" };
     const tekrarSay = yanlisBekleyen().filter((id) => kapsamda(S.soruIndex[id])).length + bekleyenKartlar().length;
     const cur = (kosul) => (kosul ? ' aria-current="page"' : "");
@@ -218,7 +231,7 @@
       if (!bo.hazir) return `<li><a href="#b/${bid}/ozet">${bAd(bid)} <span class="tik">yakında</span></a></li>`;
       const ad = adimOku(bid); const adimlar = bolumAdimlari(bid);
       return `<li><a href="#b/${bid}/ozet"${cur(aktif && false)}>${bAd(bid)}: ${kac(bo.baslik)}</a>
-        ${aktif ? `<ul class="alt-menu">${adimlar.map(([id, adi], i) => `<li><a href="#b/${bid}/${id}"${cur(b === id)}>${i + 1}. ${adi}${ad[id] ? '<span class="tik">✓</span>' : ""}</a></li>`).join("")}</ul>` : ""}</li>`;
+        ${aktif ? `<ul class="alt-menu">${adimlar.map(([id, adi], i) => `<li><a href="#b/${bid}/${id}"${cur(b === id && !film)}>${i + 1}. ${adi}${ad[id] ? '<span class="tik">✓</span>' : ""}</a>${id === "hesap" && b === id ? filmMenu(bid, film, cur) : ""}</li>`).join("")}</ul>` : ""}</li>`;
     }).join("")}</ul>` : "";
     const altCikmis = yolAktif.cikmis ? `<ul class="alt-menu">${sinavListesi().map((s) => `<li><a href="#cikmis/${encodeURIComponent(s)}"${cur(decodeURIComponent(a || "") === s)}>${kac(s)}</a></li>`).join("")}
       ${kapsam() === "vize" && Q.finalVize().length ? `<li><a href="#cikmis/finalvize"${cur(a === "finalvize")}>Finalde çıkmış vize soruları</a></li>` : ""}
@@ -242,7 +255,7 @@
         <a class="mi" href="#ayar"${cur(yol === "ayar")}><span class="mno ikon">⚙</span>Ayarlar ve yedek</a>
       </nav>
       <div class="menu-alt">Çalışan: <b>${kac(profil())}</b> <button data-profil-degis>değiştir</button></div>`;
-    $$("[data-kapsam]", m).forEach((x) => (x.onclick = () => { yaz("kapsam", x.dataset.kapsam); if (aktifYol().yol === "b" && !kapsamBolumleri().includes(aktifYol().a)) location.hash = "#konu"; else yonlendir(); }));
+    $$("[data-kapsam]", m).forEach((x) => (x.onclick = () => { yaz("kapsam", x.dataset.kapsam); if (menuKonum().yol === "b" && !kapsamBolumleri().includes(menuKonum().a)) location.hash = "#konu"; else yonlendir(); }));
     $("[data-profil-degis]", m).onclick = () => { LS.del("ankuzef:profil"); location.hash = ""; dersBaslat(); };
     const ub = $(".ust-bar .baslik"); if (ub) ub.textContent = S.ders.ad;
   }
@@ -579,7 +592,7 @@
     window.IZLE_MOTOR.calistir($("#sekme"), x, {
       soruHTML: `${x.soruId ? `<div class="soru-ust">${etiketler(q)}</div>` : ""}${soruGovde(q)}<ul class="secenekler">${q.secenekler.map((o, j) => `<li><b>${HARF[j]})</b> ${o}</li>`).join("")}</ul>${x.not ? `<p class="kucuk soluk">${x.not}</p>` : ""}`,
       cevapHTML: `<h3>Cevap ${HARF[q.dogru]}) ${q.secenekler[q.dogru]}</h3><p class="kucuk soluk">Kitap: ${kac(x.sayfa)}</p>`,
-      bitince: () => { const st = oku("izle", {}); st[x.id] = simdi(); yaz("izle", st); },
+      bitince: () => { const st = oku("izle", {}); const ilk = !st[x.id]; st[x.id] = simdi(); yaz("izle", st); if (ilk) menuCiz(); },
       atolyeHref: x.atolye ? "#atolye/" + x.atolye : "", sonraki: sn ? { href: "#izle/" + sn.id, ad: sn.ad } : null, listeHref: liste,
     });
   }
@@ -624,9 +637,10 @@
     const gens = S.atolye.filter((g) => kapsamBolumleri().includes(g.bolum));
     if (gid) {
       const g = S.atolye.find((x) => x.id === gid); if (!g) { location.hash = "#atolye"; return; }
-      k.innerHTML = `<a class="geri-link" href="#atolye">← Hesap Atölyesi</a><h1>${g.ad}</h1><div id="sekme"></div>`;
+      const donus = hesapBolumu === g.bolum ? `#b/${g.bolum}/hesap` : "#atolye"; // geldiği listeye döner
+      k.innerHTML = `<a class="geri-link" href="${donus}">← ${donus === "#atolye" ? "Hesap Atölyesi" : bAd(g.bolum) + ": Hesap"}</a><h1>${g.ad}</h1><div id="sekme"></div>`;
       const f = (S.bolumler[g.bolum].formuller || []).filter((x) => (g.formul || []).includes(x.id));
-      atolyeCalis($("#sekme"), [g], "#atolye", 0);
+      atolyeCalis($("#sekme"), [g], donus, 0);
       const iz = S.izle.filter((x) => (x.atolyeler || [x.atolye]).includes(gid));
       if (iz.length) k.insertAdjacentHTML("beforeend", `<p class="kucuk">Takıldın mı? ${iz.map((x) => `<a href="#izle/${x.id}">▶ ${x.ad}: izleyerek çöz</a>`).join(" · ")}</p>`);
       if (f.length) k.insertAdjacentHTML("beforeend", `<details class="kutu"><summary>Formülü hatırla</summary>${f.map(formulHTML).join("")}</details>`);
@@ -845,7 +859,7 @@
   // ---------- yönlendirme ----------
   function yonlendir() {
     const { yol, a, b } = aktifYol();
-    menuKapat(); window.scrollTo({ top: 0 });
+    hesapBolumuGuncelle(); menuKapat(); window.scrollTo({ top: 0 });
     ({ "": pano, konu: konuSayfa, b: () => bolum(a, b), cikmis: () => cikmisSayfa(a), gozden: () => gozdenSayfa(a), tahmin: () => tahminSayfa(a), deneme: denemeSayfa, atolye: () => atolyeSayfa(a), izle: () => izleSayfa(a), tekrar: tekrarSayfa, yanlis: yanlisSayfa, ozet: ozetSayfa, ayar: ayarSayfa }[yol] || pano)();
     menuCiz();
   }
