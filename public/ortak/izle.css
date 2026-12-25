@@ -81,3 +81,5 @@
   .iz-dugmeler { display: grid; grid-template-columns: 1fr 1.3fr 1fr; } .iz-dugmeler .dugme { padding-left: 6px; padding-right: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .iz-sahne * { transition: none !important; animation: none !important; } }
+/* sol menüde Hesap'ın altındaki çözümler: üçüncü düzeyde girinti dar */
+.menu .alt-menu .alt-menu .alt-menu { margin-left: 4px; padding-left: 4px; }

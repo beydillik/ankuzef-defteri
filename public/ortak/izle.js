@@ -1,5 +1,5 @@
 /* ANKUZEF Defteri — İzleyerek çöz: adım adım canlandırılan, sesli soru çözümü (ortak motor)
-   Veri: <kod>/izle.js → window.IZLE = [{id, bolum, ad, alt, atolye: "üretici id", soruId | soru:{...}, etiket?, sahne, hesap, adimlar:[{s, ses?, sor?}]}]
+   Veri: <kod>/izle.js → window.IZLE = [{id, bolum, ad, kisa (menüde), alt, atolye: "üretici id", soruId | soru:{...}, etiket?, sahne, hesap, adimlar:[{s, ses?, sor?}]}]
    Sahne durumu yalnız adım numarasından hesaplanır (geri/ileri/atlama güvenli). SVG ve hesap satırlarında öznitelikler:
      data-g="2-"        bu adımlarda görünür ("3", "2-5", "4-", "1,6-")
      data-gec="850"     ileri giderken görünme gecikmesi (ms)

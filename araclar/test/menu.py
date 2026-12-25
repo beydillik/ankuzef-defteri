@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.goto("http://localhost:8765/isan/#b/b5/hesap"); pg.wait_for_selector("#sekme .satir")
     k(agac() and secili() == ["5. Hesap"], "Hesap adımı")
     pg.click("#sekme a[href='#izle/b5-gec']"); pg.wait_for_selector(".iz")
-    k(agac() and len(secili()) == 1 and "En geç" in secili()[0], f"çözüm açılınca ağaç kalır, çözüm seçili {secili()}")
+    k(agac() and len(secili()) == 1 and "bolluk" in secili()[0], f"çözüm açılınca ağaç kalır, çözüm seçili {secili()}")
     ust = pg.evaluate("document.querySelector('#menu').scrollTop = 120"); pg.click("[data-oynat]"); pg.wait_for_timeout(300); pg.click("[data-ileri]"); pg.wait_for_timeout(300)
     k(agac() and pg.evaluate("document.querySelector('#menu').scrollTop") == 120, "oynatırken ağaç ve menü kaydırması kalır")
     pg.screenshot(path=(sys.argv[1] if len(sys.argv) > 1 else "/tmp") + "/menu.png")

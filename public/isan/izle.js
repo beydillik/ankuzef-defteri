@@ -74,7 +74,7 @@
     <g data-g="5-"><path class="cizgi" d="M200 204H${ax(25.88) - 2}" marker-end="url(#izok)"/><text class="orta" x="${ax(22.94)}" y="222">+ 5,88</text><text class="sayi orta" x="${ax(25.88)}" y="171" data-g="5-" data-gec="500">25,88</text></g>`);
 
   window.IZLE = [
-    { id: "b5-gantt", bolum: "b5", ad: "Gantt: kritik sürelerin toplamı", alt: "2025-26 Final S17", soruId: "c2025f-17", sayfa: "B5 s. 9", sahne: gantt,
+    { id: "b5-gantt", bolum: "b5", kisa: "Gantt toplamı", ad: "Gantt: kritik sürelerin toplamı", alt: "2025-26 Final S17", soruId: "c2025f-17", sayfa: "B5 s. 9", sahne: gantt,
       hesap: `<p data-g="1-6"><span data-g="1-">4</span><span data-g="2-"> + 8</span><span data-g="3-"> + 4</span><span data-g="5-"> + 3 + 1</span><span data-g="5-" data-gec="1200"> = <b>20</b></span></p>`,
       adimlar: [
         { s: "Soruda beş <b>kritik</b> faaliyetin süresi verilmiş: 4, 8, 4, 3 ve 1. Kritik faaliyetin bolluğu yoktur: biri biter bitmez sıradaki başlar." },
@@ -86,7 +86,7 @@
         { s: "Dikkat: soruda kritik <b>olmayan</b> bir faaliyet de verilirse toplama katma. Gri çubuk gibi, kritik yolla aynı anda yürür; projeyi uzatmaz." },
       ], atolye: "gantt-toplam" },
 
-    { id: "b5-erken", bolum: "b5", ad: "En erken süreler ve proje süresi (ES, EF)", alt: "Soldan sağa; öncüllerin en büyük EF'si", sayfa: "B5 s. 10–15",
+    { id: "b5-erken", bolum: "b5", kisa: "ES, EF, süre", ad: "En erken süreler ve proje süresi (ES, EF)", alt: "Soldan sağa; öncüllerin en büyük EF'si", sayfa: "B5 s. 10–15",
       soru: { tablo: TABLO, tabloOnce: true, soru: "Tablodaki projenin beklenen tamamlanma süresi kaç haftadır?", secenekler: ["9", "13", "16", "17", "19"], dogru: 2 }, not: SAYI_NOT,
       sahne: svg(272, "A, B, C, D ve E faaliyetlerinin şebekesi: en erken süreler", oklar(50) + 
         [["A", 0, 2, { g: "2-", v: "2" }, { g: "3-", v: "3,6", gec: 500 }], ["B", 0, 5, { g: "2-", v: "2" }, { g: "3-", v: "3,4", gec: 900 }],
@@ -108,7 +108,7 @@
         { s: "Proje, en son biten faaliyetle biter: EF'lerin en büyüğü. Cevap <b>16 hafta</b>." },
       ], atolye: "cpm-sure" },
 
-    { id: "b5-gec", bolum: "b5", ad: "En geç süreler, bolluk ve kritik yol (LS, LF, S)", alt: "Sağdan sola; ardılların en küçük LS'si", sayfa: "B5 s. 11, 15–19",
+    { id: "b5-gec", bolum: "b5", kisa: "LS, LF, bolluk", ad: "En geç süreler, bolluk ve kritik yol (LS, LF, S)", alt: "Sağdan sola; ardılların en küçük LS'si", sayfa: "B5 s. 11, 15–19",
       soru: { tablo: TABLO, tabloOnce: true, soru: "Aynı projede (süresi 16 hafta) A faaliyetinin bolluk zamanı ve projenin kritik yolu hangisidir?", secenekler: ["0 hafta; A-E", "3 hafta; B-C-E", "7 hafta; A-E", "7 hafta; B-C-E", "7 hafta; B-D-E"], dogru: 3 }, not: SAYI_NOT,
       sahne: svg(318, "Aynı şebeke: en geç süreler, bolluk ve kritik yol", oklar(76, { BC: "11-:kritik", CE: "11-:kritik" }) +
         [["A", 0, 2, 7, 9, { g: "5-", gec: 500, v: "5" }, { g: "4-", gec: 950, v: "4" }, 7], ["B", 0, 5, 0, 5, { g: "8-", gec: 500, v: "8" }, { g: "7-", gec: 950, v: "6,7", soru: "6" }, 0],
@@ -134,7 +134,7 @@
         { s: "Sınavda tek faaliyet de sorulabilir (Gözden Geçirelim S5): süresi 3 hafta, en geç 7'de başlıyor. Aynı kuralı tersine çevir: LF = LS + süre = 7 + 3 = 10." },
       ], atolye: "cpm-bolluk", atolyeler: ["cpm-bolluk", "cpm-kritik"] },
 
-    { id: "b5-pert", bolum: "b5", ad: "PERT: beklenen süre", alt: "2025-26 Final S6", soruId: "c2025f-06", sayfa: "B5 s. 21, 24", sahne: pert,
+    { id: "b5-pert", bolum: "b5", kisa: "PERT süresi", ad: "PERT: beklenen süre", alt: "2025-26 Final S6", soruId: "c2025f-06", sayfa: "B5 s. 21, 24", sahne: pert,
       hesap: `<p data-g="0">a = 6 &nbsp; m = 14 &nbsp; b = 16</p><p data-g="1">μ = (a + 4m + b) / 6</p><p data-g="2">4 × 14 = <b>56</b></p><p data-g="3">6 + 56 + 16 = <b>78</b></p><p data-g="4">μ = 78 / 6 = ?</p><p data-g="5-">μ = 78 / 6 = <b>13</b></p>`,
       adimlar: [
         { s: "Önce üç süreyi harfleriyle eşleştir. İyimser a = 6, genellikle m = 14, kötümser b = 16." },
@@ -146,7 +146,7 @@
         { s: "Gözünle de kontrol et: 13'ün üstünde kalan parçalar, a'nın eksiğini tam dolduruyor. Sonuç hep a ile b arasında ve m'ye yakın çıkar; çıkmıyorsa işlemi yeniden yap." },
       ], atolye: "pert-mu" },
 
-    { id: "b5-sapma", bolum: "b5", ad: "PERT: standart sapma ve varyans", alt: "Gözden Geçirelim S10", soruId: "gg-b5-10", sayfa: "B5 s. 21, 33", sahne: sapma,
+    { id: "b5-sapma", bolum: "b5", kisa: "Sapma, varyans", ad: "PERT: standart sapma ve varyans", alt: "Gözden Geçirelim S10", soruId: "gg-b5-10", sayfa: "B5 s. 21, 33", sahne: sapma,
       hesap: `<p data-g="0">a = 3 &nbsp; m = 20 &nbsp; b = 27</p><p data-g="1">σ = (b − a) / 6</p><p data-g="2">b − a = 27 − 3 = <b>24</b></p><p data-g="3">σ = 24 / 6 = <b>4</b></p><p data-g="4">σ² = 4 × 4 = <b>16</b></p><p data-g="5">standart sapma = ?</p><p data-g="6-">standart sapma = <b>4</b></p>`,
       adimlar: [
         { s: "Yine üç süre var: a = 3, m = 20, b = 27. Ama bu kez süre değil, <b>standart sapma</b> soruluyor: sürenin ne kadar oynayabileceği." },
@@ -158,7 +158,7 @@
         { s: "Standart sapma <b>4</b>. Soru varyansı sorsaydı cevap 16 olurdu. Kitabın cevap anahtarı burada 2 diyor; kitabın kendi formülüyle sonuç 4'tür." },
       ], atolye: "pert-var" },
 
-    { id: "b5-aralik", bolum: "b5", ad: "%95 güven aralığı", alt: "Gözden Geçirelim S9", soruId: "gg-b5-09", sayfa: "B5 s. 22, 27–28, 32–33", sahne: aralik,
+    { id: "b5-aralik", bolum: "b5", kisa: "%95 aralık", ad: "%95 güven aralığı", alt: "Gözden Geçirelim S9", soruId: "gg-b5-09", sayfa: "B5 s. 22, 27–28, 32–33", sahne: aralik,
       hesap: `<p data-g="0">μ = 20 &nbsp; σ² = 9</p><p data-g="1">μ ± 1,96 × σ</p><p data-g="2">σ = √9 = <b>3</b></p><p data-g="3">1,96 × 3 = <b>5,88</b></p><p data-g="4">20 − 5,88 = <b>14,12</b></p><p data-g="5">20 + 5,88 = <b>25,88</b></p><p data-g="6-"><b>14,12 ile 25,88</b></p>`,
       adimlar: [
         { s: "Projenin beklenen süresi μ = 20, varyansı σ² = 9. Proje %95 olasılıkla hangi iki süre arasında biter?" },
