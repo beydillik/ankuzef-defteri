@@ -66,6 +66,7 @@ public/<kod>/index.html                ders sayfası (isan/index.html kopyası; 
 public/<kod>/ders.json                 üretilir: bolumler, kapsamlar (vize/final: bolumler, deneme{soru, sureDk, dagilim, sureNot}), soruDosyalari, cikmisNot
 public/<kod>/bolumler/bN.json          üretilir: ozet, kitapNotlari, akildaKalsin, kartlar, ciftler, formuller, sorular
 public/<kod>/sorular/*.json            üretilir: çıkmış, gozden.json ve tahmin dosyaları
+public/<kod>/izle.js                  elle: window.IZLE (İzleyerek çöz); motor public/ortak/izle.js, izle.css
 public/<kod>/atolye.js                 elle: window.ATOLYE = [{id, bolum, ad, aciklama, formul:[formül id], uret()}]
 araclar/<kod>/ortak.py                 Q(), T(), kart(), cift(), F(), onc(), frac(), kok() ve doğrulama
 araclar/<kod>/bolumler.py, cikmis.py, gozden.py, tahmin.py, uret.py
@@ -105,6 +106,12 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - `uret()` her çağrıda yeni sayılarla `{soru|kok, secenekler[5], dogru: 0, cozum, aciklama, celdirici, sayfa, tablo?, onculler?}` döndürür; uygun sayı bulamazsa `null` (motor yeniden dener). `siklar(dogru, [hata sonuçları], biçim, adım)` 5 farklı şık üretir; `oncullu([I,II,III doğru mu])` öncül şıkları.
 - Sonek sorunu: sayıdan sonra Türkçe ek yazma ("26'dır" yanlış çıkabilir); "olarak bulunmuştur", "şöyledir:" kullan. Eksi işareti `tr()` içinde `−`.
 - `node araclar/test/atolye_stres.js` her üreticiyi 3000 kez çalıştırır: 5 farklı şık, NaN/undefined yok.
+### D2. İzleyerek çöz (sesli, adım adım canlanan soru çözümü)
+- Bölümün "Hesap" adımının başında listelenir (`#izle/<id>`). Her sayısal soru türünden bir çözüm; mümkünse çıkmış soru ya da Gözden Geçirelim (`soruId`), yoksa kendi sorumuz (`soru`, kaynağı `not`'ta).
+- Veri `public/<kod>/izle.js` (elle) → `window.IZLE`; motor `public/ortak/izle.js` + `izle.css` (alan ve öznitelikler dosyanın başında). `index.html`'e `izle.css`, `ortak/izle.js`, `izle.js` eklenir; dosya yoksa ders aynen çalışır.
+- Kurallar: bir adım = bir işlem; sayının nereden geldiği sahnede gösterilir (fosfor, uçan sayı). En çok hata yapılan 1–2 adımda `sor`: her yanlış şıkkın nedeni yazılır. Anlatım en çok ~35 kelime; formül okunuşu belirsizse `ses` ver. Son adım cevap ya da sınav tuzağı. `atolye` aynı türün üreticisine bağlanır (yoksa üretici ekle).
+- Ses tarayıcının ücretsiz Türkçe sesi; Türkçe ses yoksa yazıyla ilerler.
+- Test: `python3 araclar/test/izle.py <ekran klasörü> [ders]`; telefon görüntülerine tek tek bak.
 ### E. Doğrulama ve teslim
 1. `python3 araclar/<kod>/uret.py` (hata varsa yazmaz), `node araclar/test/atolye_stres.js`, yerel sunucu + `python3 araclar/test/akis.py <ekran klasörü>` (isan) ya da `akis_hzpz.py` (hzpz) (çıkmış sınavları ve Gözden Geçirelim'i doğru cevaplarla baştan sona çözer, 100 puan bekler; menü, bölüm adımları, deneme, atölye, tekrar, yanlış defteri, özet, ayar; telefon + koyu tema; yatay taşma; konsol hatası).
 2. Ekran görüntülerine bak (özellikle yeni tablo, şekil ve formüller).
@@ -119,6 +126,7 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - Bilinen kitap hataları `bolumler.py` `kitapNotlari`'nda. Gözden Geçirelim anahtar hataları: B1 S3 (anahtar C, doğrusu D), B5 S10 (anahtar A = 2, doğrusu C = 4); B2 S3'te iki yanlış ifade var (anahtar E). Final bölümleri yazılırken eklenecekler: B5 PERT güven aralığı alt/üst sınır ters (doğrusu 38,14–45,86), B5 Tablo 5.1 E faaliyeti süresi 48 → 4, B6 Tablo 6.3 K1 kötü durum 508 → 50.
 - Netlify: proje `ankuzef-defteri` (Ela Beydilli takımı, Ela'nın sitelerinden ayrı kredi). Önizleme `https://taslak--ankuzef-defteri.netlify.app/isan/`. `taslak` dalı Netlify kurulumundan önce gönderildiyse dal yayını oluşmaz; yeni bir gönderim (gerekirse boş commit) tetikler.
 - Sıradaki: B4–6 içeriği ve atölye üreticileri (en kısa yol, maksimum akış, CPM erken/geç zaman ve bolluk, PERT beklenen süre ve varyans, maksimaks/maksimin/Hurwicz/minimaks pişmanlık/beklenen değer/EVPI). Bölüm 4–6 Gözden Geçirelim ve 2025-26 Final zaten ekli.
+- İzleyerek çöz: B5 pilotu hazır (6 çözüm: Gantt, ES/EF, LS/LF + bolluk + kritik yol, PERT süre, PERT sapma/varyans, %95 aralık). Şengül'ün geri bildiriminden sonra B4 (gezgin satıcı, en kısa yol, en kısa yol ağacı, maksimum akış).
 
 ### Hizmet Pazarlaması — `hzpz` (AAUF1401, Kemal)
 - Kitap tek PDF (Claude projesi "Ankuzef7- Hizmet Pazarlaması"); proje dosyası yalnız metin olarak okunuyor, şekiller (ör. B2 Şekil 1 pazar stratejisi formülasyon süreci, B5 Şekil 3) görünmüyor. Metin `kaynaklar/hzpz/bolumN.md`, her sayfanın başında `[s. N]` (basılı sayfa; sayfa başlıklarından alındı).
