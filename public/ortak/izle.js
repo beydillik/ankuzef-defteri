@@ -17,7 +17,7 @@
 
   // ---------- ses (tarayıcının kendi Türkçe sesi; ücretsiz) ----------
   const okunus = (h) => h.replace(/<[^>]+>/g, " ")
-    .replace(/σ²/g, " sigma kare ").replace(/σ/g, " sigma ").replace(/μ/g, " mü ")
+    .replace(/α/g, " alfa ").replace(/σ²/g, " sigma kare ").replace(/σ/g, " sigma ").replace(/μ/g, " mü ")
     .replace(/\bES\b/g, "e se").replace(/\bEF\b/g, "e fe").replace(/\bLS\b/g, "le se").replace(/\bLF\b/g, "le fe")
     .replace(/(\d|M|Ş\d)\s?[–-]\s?(?=\d|M\b|Ş)/g, "$1, ") // güzergah: 1–2–5, M-1-3-2-M
     .replace(/√/g, " karekök ").replace(/×/g, " çarpı ").replace(/÷|\s\/\s/g, " bölü ").replace(/−/g, " eksi ").replace(/\+/g, " artı ").replace(/=/g, " eşittir ").replace(/%/g, " yüzde ")

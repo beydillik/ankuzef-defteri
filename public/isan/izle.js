@@ -1,5 +1,5 @@
 /* Veri ve İş Analitiği — İzleyerek çöz (elle yazılır; motor: ../ortak/izle.js, test: araclar/test/izle.py)
-   Bölüm 4 ve 5: her sayısal soru türünden bir çözüm. Yöntem ve formüller kitaptaki gibi (B4 s. 6–38, B5 s. 9–28). */
+   Bölüm 4, 5 ve 6: her sayısal soru türünden bir çözüm. Yöntem ve formüller kitaptaki gibi (B4 s. 6–38, B5 s. 9–28, B6 s. 6–25). */
 (() => {
   "use strict";
   const OK_UC = `<defs><marker id="izok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="ok-uc" d="M0 0L10 5L0 10z"/></marker><marker id="izokk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ok-uc" d="M0 0L10 5L0 10z"/></marker></defs>`;
@@ -206,6 +206,216 @@
       ], atolye: "akis" },
   ];
 
+  // =================== BÖLÜM 6 ===================
+  const T = (x) => String(Math.round(x * 100) / 100).replace(".", ",");
+  const PROJE = (S) => ({ basliklar: ["İş Geliştirme Projeleri", "İyi", "Durağan", "Kötü"], satirlar: S.map((r, i) => [`${i + 1} nolu Proje`, ...r.map(String)]), baslik: "Ekonomik görünüm (milyon TL)" });
+  const GG = [[8, 5, 3], [10, 7, 2], [12, 6, 4], [7, 6, 5], [13, 9, 4]]; // Gözden Geçirelim S3–9'un tablosu
+  const enB = (S, j) => Math.max(...S.map((r) => r[j]));
+  // Sonuç tablosu çizici. S: sonuçlar; o: {olas: [P...], hucre(i, j) → [[değer, adımlar, gecikme]...], v(i, j), s(i, j), yan: [[başlık, adımlar]...], yanH(i) → [[değer, adımlar, gecikme]...], yanV(i),
+  //   yanG: sağ sütunun görünme adımları, kazanan: {satır: adımlar}, alt: {ad, g, h(j), v}, ucan: [[değer, [satır, sütun], [satır, sütun], adım, gecikme]]}; sütun 3 = sağdaki sonuç sütunu, satır S.length = alttaki satır
+  function izgara(ad, S, o) {
+    const X = [72, 136, 200, 276], G = [60, 60, 60, 118], RH = 30, y0 = o.olas ? 54 : 30, Y = (i) => y0 + i * RH + (i === S.length ? 6 : 0);
+    const orta = (i, j) => [X[j] + G[j] / 2, Y(i) + RH / 2];
+    const yaz = (i, j, d) => d.map(([v, g, gec]) => `<text class="sayi orta" x="${orta(i, j)[0]}" y="${orta(i, j)[1] + 6}" data-g="${g}"${gec ? ` data-gec="${gec}"` : ""}>${v}</text>`).join("");
+    const kutu = (i, j, d, v, s) => `<g class="hucre"${v ? ` data-v="${v}"` : ""}${s ? ` data-s="${s}"` : ""}><rect x="${X[j]}" y="${Y(i)}" width="${G[j]}" height="${RH}"/>${yaz(i, j, d)}</g>`;
+    let c = ["İyi", "Durağan", "Kötü"].map((d, j) => `<text class="orta kucuk-y" x="${X[j] + 30}" y="20"${o.basS && o.basS[j] ? ` data-s="${o.basS[j]}"` : ""}>${d}</text>`).join("");
+    if (o.olas) c += `<text class="kucuk-y" x="4" y="43">olasılık</text>` + o.olas.map((p, j) => `<text class="orta olas" x="${X[j] + 30}" y="44">${T(p)}</text>`).join("");
+    c += (o.yan || []).map(([b, g]) => `<text class="orta kucuk-y" x="${X[3] + 59}" y="20" data-g="${g}">${b}</text>`).join("");
+    S.forEach((r, i) => {
+      const k = o.kazanan && o.kazanan[i] ? `${o.kazanan[i]}:kazanan` : "";
+      c += `<g class="ad-serit"${k ? ` data-s="${k}"` : ""}><rect x="4" y="${Y(i)}" width="68" height="${RH}"/><text class="orta" x="38" y="${Y(i) + 20}">${i + 1} nolu</text></g>`;
+      r.forEach((v, j) => { c += kutu(i, j, o.hucre ? o.hucre(i, j) : [[v, "0-"]], o.v && o.v(i, j), o.s && o.s(i, j)); });
+      if (o.yanH) c += `<g data-g="${o.yanG || "0-"}">${kutu(i, 3, o.yanH(i), o.yanV && o.yanV(i), k)}</g>`;
+    });
+    const n = S.length;
+    if (o.alt) c += `<g data-g="${o.alt.g}"><text class="kucuk-y" x="4" y="${Y(n) + 13}">sütunun</text><text class="kucuk-y" x="4" y="${Y(n) + 26}">en iyisi</text>${[0, 1, 2].map((j) => kutu(n, j, o.alt.h(j), o.alt.v)).join("")}${o.alt.yan ? `<g data-g="${o.yanG || "0-"}">${kutu(n, 3, o.alt.yan, o.alt.yanV)}</g>` : ""}</g>`;
+    c += (o.ucan || []).map(([v, a, b, g, gec]) => { const [x1, y1] = orta(...a), [x2, y2] = orta(...b); return `<g class="ucan" data-g="${g}" style="--x1:${x1}px;--y1:${y1}px;--x2:${x2}px;--y2:${y2}px;animation-delay:${gec || 0}ms"><rect x="-17" y="-13" width="34" height="26" rx="13"/><text class="sayi orta" y="6">${v}</text></g>`; }).join("");
+    return svg(Y(n) + (o.alt ? RH : 0) + 6, ad, c);
+  }
+  const sutunEnB = (S, i, j) => S[i][j] === enB(S, j);
+
+  // ---------- 1. maksimaks / maksimin: 2025-26 Final S8 ----------
+  const S8 = [[10, 8, 6], [18, 16, 10], [13, 10, 8], [5, 4, 3], [19, 12, 11], [20, 15, 9]];
+  const maks = izgara("Altı projenin sonuç tablosu: en iyi ve en kötü sonuçlar", S8, { v: (i, j) => (j === 0 ? "1" : j === 2 ? "4" : ""), yan: [["En iyi sonuç", "1-3"], ["En kötü sonuç", "4-"]],
+    yanH: (i) => [[S8[i][0], "1-3", 850 + i * 120], [S8[i][2], "4-", 850 + i * 120]], yanV: (i) => (i === 5 ? "3" : i === 4 ? "6" : ""), kazanan: { 5: "3", 4: "6-" },
+    ucan: S8.flatMap((r, i) => [[r[0], [i, 0], [i, 3], "1", i * 120], [r[2], [i, 2], [i, 3], "4", i * 120]]) });
+
+  // ---------- 2. eşit olasılık: 2025-26 Final S1 ----------
+  const S1 = [[5, 4, 3], [8, 5, 2], [9, 8, 6], [12, 4, 3], [14, 5, 3]], S1A = ["1", "2", "3,4", "5", "5"], S1G = ["1-", "2-", "4-", "5-", "5-"];
+  const esit = izgara("Beş projenin sonuç tablosu: satır ortalamaları", S1, { v: (i) => S1A[i], yan: [["Ortalama", "0-"]], yanH: (i) => [[T((S1[i][0] + S1[i][1] + S1[i][2]) / 3), S1G[i], i === 4 ? 1400 : 700], ...(i === 2 ? [["?", "3"]] : [])], kazanan: { 2: "7-" } });
+
+  // ---------- 3. Hurwicz: Gözden Geçirelim S5 ----------
+  const HG = ["3-", "4-", "4-", "6-", "7-"], HV = ["3", "4", "4", "5,6", "7"];
+  const hurw = izgara("Beş proje: Hurwicz indeksleri", GG, { basS: ["2-:alfa", "2-:silik", "2-:alfa"], v: (i, j) => (j === 1 ? "" : HV[i]), s: (i, j) => (j === 1 ? "2-:silik" : ""), yan: [["H.İ (α = 0,4)", "2-"]],
+    yanH: (i) => [[T(GG[i][0] * 0.4 + GG[i][2] * 0.6), HG[i], i === 2 ? 1400 : 700], ...(i === 3 ? [["?", "5"]] : [])], kazanan: { 4: "8-" } });
+
+  // ---------- 4. minimaks pişmanlık ----------
+  const PIS = GG.map((r) => r.map((x, j) => enB(GG, j) - x)), PA = [2, 4, 5];
+  const pism = izgara("Beş proje: pişmanlık tablosu", GG, {
+    hucre: (i, j) => (i === 2 && j === 1 ? [[GG[i][j], "0-2"], ["?", "3"], [PIS[i][j], "4-", 300]] : [[GG[i][j], `0-${PA[j] - 1}`], [PIS[i][j], `${PA[j]}-`, 200 + i * 220]]),
+    v: (i, j) => [j === 1 ? (i === 2 ? "1,3,4" : "1,4") : "", j !== 1 ? `1,${PA[j]}` : ""].join(",").split(",").filter((a) => a && (a !== "1" || sutunEnB(GG, i, j))).concat(PIS[i][j] === Math.max(...PIS[i]) ? ["6"] : []).join(","),
+    yanG: "6-", yan: [["En büyük pişmanlık", "6-"]], yanH: (i) => [[Math.max(...PIS[i]), "6-", 850 + i * 120]], yanV: (i) => (i === 4 ? "8" : ""), kazanan: { 4: "8-" },
+    alt: { g: "1-", h: (j) => [[enB(GG, j), "1-", 850]], v: "" },
+    ucan: [...[[4, 0], [4, 1], [3, 2]].map(([i, j]) => [GG[i][j], [i, j], [5, j], "1"]), ...PIS.map((r, i) => [Math.max(...r), [i, r.indexOf(Math.max(...r))], [i, 3], "6", i * 120])] });
+
+  // ---------- 5. beklenen değer: Gözden Geçirelim S8 ----------
+  const OL = [0.2, 0.7, 0.1], EVG = GG.map((r) => r.reduce((s, x, j) => s + x * OL[j], 0));
+  const EA = ["1-", "2-", "3-", "3-", "5-"], EV = ["1", "2", "3", "3", "4,5"];
+  const bek = izgara("Beş proje ve olasılıklar: beklenen değerler", GG, { olas: OL, v: (i) => EV[i], yan: [["Beklenen değer", "0-"]], yanH: (i) => [[T(EVG[i]), EA[i], i === 3 ? 1400 : 700], ...(i === 4 ? [["?", "4"]] : [])], kazanan: { 4: "6-" } });
+
+  // ---------- 6. olasılıkları bulma: 2025-26 Final S15 ----------
+  const PR = [["İyi", 3, "a-c", "1-"], ["Genellikle", 2, "m-c", "3-"], ["Kötü", 1, "b-c", "1-"]], BX = [16, 200, 324];
+  const parca = svg(206, "Olasılıkların altı eşit parçaya bölünmesi", PR.map(([d, n, c, g], i) => {
+    const mx = BX[i] + n * 30 - 2;
+    return `<text class="orta" x="${mx}" y="20">${d}</text>` + Array.from({ length: n }, (_, k) => `<rect class="${c} uza" data-g="${g}" data-gec="${k * 250}" x="${BX[i] + k * 60}" y="32" width="56" height="34"/><text class="beyaz orta" data-g="4-" x="${BX[i] + k * 60 + 28}" y="54">1/6</text>`).join("") +
+      (i === 1 ? `<text class="sayi orta" data-g="2" x="${mx}" y="55">? parça</text>` : "") +
+      `<text class="sayi orta" data-g="4-" data-gec="400" x="${mx}" y="90">${n}/6</text>
+       <text class="orta kucuk-y" data-g="5-" x="${mx}" y="120">× kâr</text><text class="sayi orta" data-g="5-" x="${mx}" y="138">${["2", "1,2", "0,6"][i]}</text>
+       <path class="cizgi" data-g="6-" d="M${mx - 34} 150H${mx + 34}"/><text class="sayi orta" data-g="6-" data-gec="${i * 500 + 300}" x="${mx}" y="172">${["1", "0,4", "0,1"][i]}</text>`;
+  }).join("") + `<text class="orta kucuk-y" data-g="5-" x="200" y="198">kâr: milyon TL</text>`);
+
+  // ---------- 7. beklenen fırsat kaybı ----------
+  const EOL = PIS.map((r) => r.reduce((s, x, j) => s + x * OL[j], 0)), LA = ["2-", "4-", "5-", "5-", "5-"], LV = ["2", "3,4", "5", "5", "5"];
+  const firsat = izgara("Beş proje: pişmanlıklar ve beklenen fırsat kayıpları", GG, { olas: OL, hucre: (i, j) => [[GG[i][j], "0"], [PIS[i][j], "1-", 300 + j * 350]], v: (i) => LV[i], yanG: "2-", yan: [["Fırsat kaybı (EOL)", "2-"]],
+    yanH: (i) => [[T(EOL[i]), LA[i], 700 + Math.max(0, i - 2) * 600], ...(i === 1 ? [["?", "3"]] : [])], kazanan: { 4: "6-" }, alt: { g: "0-", h: (j) => [[enB(GG, j), "0-"]], v: "" } });
+
+  // ---------- 8. EVPI: Gözden Geçirelim S9 ----------
+  const evpi = izgara("Beş proje: mükemmel bilginin beklenen değeri", GG, { olas: OL, v: (i, j) => (sutunEnB(GG, i, j) ? (i === 4 ? "1,3" : "1") : i === 4 ? "3" : ""), yanG: "2-", yan: [["Beklenen değer", "2-"]], yanH: (i) => [[T(EVG[i]), "3-", i * 150]], yanV: (i) => (i === 4 ? "3,4,5" : ""),
+    alt: { g: "1-", h: (j) => [[enB(GG, j), "1-", 850]], v: "2", yan: [["9,4", "2-", 800]], yanV: "2,4,5" }, ucan: [[4, 0], [4, 1], [3, 2]].map(([i, j], k) => [GG[i][j], [i, j], [5, j], "1", k * 250]) });
+
+  // ---------- 9. karar ağacı: Gözden Geçirelim S10 ----------
+  const KA = [[10, 8], [12, 5], [11, 9], [13, 4], [12, 6]], KEV = KA.map(([a, b]) => a * 0.7 + b * 0.3), KY = (i) => 36 + i * 62, KG = ["1-", "2-", "4-", "5-", "5-"], KS = ["1:aday;7-:silik", "2:aday;7-:silik", "3,4:aday;7-:kritik", "5:aday;7-:silik", "5:aday;7-:silik"];
+  const kagac = svg(332, "Beş kararlı karar ağacı", KA.map((r, i) => { const y = KY(i), d = [[y - 14, "İyi · 0,7", r[0]], [y + 14, "Kötü · 0,3", r[1]]];
+    return `<g class="bag" data-s="${KS[i]}"><path class="hat" d="M38 160L160 ${y}"/>${d.map(([yy]) => `<path class="hale" d="M206 ${y}L238 ${yy}H352"/><path class="hat" d="M206 ${y}L238 ${yy}H352"/>`).join("")}
+      <text class="orta kucuk-y uzunluk" style="font-size:12px" x="${i === 2 ? 98 : 112}" y="${160 + (y - 160) * 0.6 + 4}">Karar ${i + 1}</text>${d.map(([yy, t, v]) => `<text class="kucuk-y" x="244" y="${yy - 4}">${t}</text><text class="sayi" x="360" y="${yy + 6}">${v}</text>`).join("")}</g>
+      <g class="dugum" data-s="${i === 2 ? "7-:kazanan" : "7-:silik"}"><ellipse cx="183" cy="${y}" rx="25" ry="15"/><text class="orta" x="183" y="${y + 5}" data-g="${KG[i]}" data-gec="${i === 4 ? 1400 : 700}">${T(KEV[i])}</text>${i === 2 ? `<text class="orta" x="183" y="${y + 5}" data-g="3">?</text>` : ""}</g>`; }).join("") +
+    `<g class="dugum" data-s="0-6:kume;7-:kazanan"><rect x="6" y="144" width="34" height="32"/></g><text class="sayi" x="4" y="134" data-g="7-" data-gec="500">10,4</text>`);
+
+  const BOLUM6 = [
+    { id: "b6-maks", bolum: "b6", kisa: "Maksimaks, maksimin", ad: "Maksimaks ve maksimin", alt: "2025-26 Final S8", soruId: "c2025f-08", sayfa: "B6 s. 6–9", sahne: maks,
+      hesap: `<p data-g="1">maksimaks: satırın en iyisi</p><p data-g="2">en büyüğü = ?</p><p data-g="3">maksimaks: 6 nolu, <b>20</b></p><p data-g="4">maksimin: satırın en kötüsü</p><p data-g="5">en büyüğü = ?</p><p data-g="6">maksimin: 5 nolu, <b>11</b></p><p data-g="7-">amaç maliyetse <b>en küçüğü</b> seç</p>`,
+      adimlar: [
+        { s: "Satırlar projeler, sütunlar ekonominin olası durumları. Sayılar kâra etki; büyük olan iyi. Hangi durumun olacağını bilmiyoruz, olasılık da verilmemiş." },
+        { s: "Maksimaks <b>iyimserdir</b>: her projede işlerin en iyi gideceğini varsayar. Her satırın en büyüğünü sağa yaz." },
+        { s: "Şimdi sağdaki sütuna bak.", sor: { soru: "Maksimaks hangisini seçer?", sik: ["20 (6 nolu)", "19 (5 nolu)", "5 (4 nolu)"], dogru: 0, neden: { 1: "19 büyük ama en büyüğü değil.", 2: "5 en küçüğü. Kârda en büyüğü aranır." } } },
+        { s: "En iyilerin en iyisi 20: 6 nolu proje. Soru projeyi değil <b>kâra etkisini</b> soruyor. Cevap <b>20 milyon TL</b>." },
+        { s: "Aynı tabloyla maksimin sorulsaydı? Maksimin <b>kötümserdir</b>: her satırın en küçüğünü sağa yaz." },
+        { s: "Bunlar her projenin en kötü sonucu.", sor: { soru: "Maksimin hangisini seçer?", sik: ["3 (4 nolu)", "9 (6 nolu)", "11 (5 nolu)"], dogru: 2, neden: { 0: "3, kötülerin en kötüsü. Kötülerin en iyisini seç.", 1: "6 nolu maksimaksın seçimiydi. Burada 9'dan büyüğü var." } } },
+        { s: "Kötülerin en iyisi 11: 5 nolu proje. Dikkat: sınavda 11 de şıklardaydı; maksimaks ile maksimini karıştıranı yakalamak için." },
+        { s: "Tablodaki sayılar kâr değil <b>maliyet</b> olsaydı küçük olan iyi olurdu. O zaman maksimaks satırın en küçüğünü, maksimin satırın en büyüğünü alır; ikisinde de en küçüğü seçilir." },
+      ], atolye: "kr-maks" },
+
+    { id: "b6-esit", bolum: "b6", kisa: "Eşit olasılık", ad: "Eşit olasılıklı kriter", alt: "2025-26 Final S1", soruId: "c2025f-01", sayfa: "B6 s. 14–15", sahne: esit, satir: 2,
+      hesap: `<p data-g="0">3 durum → P = 1/3</p><p data-g="1">(5 + 4 + 3) / 3 = 12 / 3 = <b>4</b></p><p data-g="2">(8 + 5 + 2) / 3 = 15 / 3 = <b>5</b></p><p data-g="3">9 + 8 + 6 = 23 &nbsp; 23 / 3 = ?</p><p data-g="4">23 / 3 = <b>7,67</b></p><p data-g="5">4 nolu: 19 / 3 = <b>6,33</b></p><p data-g="5">5 nolu: 22 / 3 = <b>7,33</b></p><p data-g="6">en büyük ortalama = ?</p><p data-g="7">3 nolu: <b>7,67</b></p><p data-g="8-">toplamlar: 12, 15, <b>23</b>, 19, 22</p>`,
+      adimlar: [
+        { s: "Bu kriterde olası durumların hepsi eşit olasılıklı sayılır. Üç durum var; her birinin olasılığı 1/3. Kısacası her projenin <b>ortalaması</b> alınır." },
+        { s: "1 nolu proje: 5 + 4 + 3 = 12. 3'e böl: 4." },
+        { s: "2 nolu proje: 8 + 5 + 2 = 15. 3'e böl: 5." },
+        { s: "3 nolu proje: 9 + 8 + 6 = 23.", sor: { soru: "3 nolu projenin değeri kaç?", sik: ["7,67", "9", "23"], dogru: 0, neden: { 1: "9 yalnızca en iyi sonuç; o maksimaksın bakışı.", 2: "23 toplam. 3'e bölmeyi unuttun." } } },
+        { s: "23 / 3 = 7,67." },
+        { s: "Kalan iki proje. 4 nolu: 19 / 3 = 6,33. 5 nolu: 22 / 3 = 7,33." },
+        { s: "Bütün ortalamalar hazır.", sor: { soru: "Hangi proje seçilir?", sik: ["3 nolu", "4 nolu", "5 nolu"], dogru: 0, neden: { 1: "4 nolunun ortalaması 6,33; daha büyüğü var.", 2: "5 nolunun 14'ü göz alıyor ama ortalaması 7,33. 14'e bakıp seçmek maksimakstır." } } },
+        { s: "En büyük ortalama 7,67. Cevap <b>3 nolu Proje</b>. İyi durumda 14 veremiyor ama durağan ve kötü durumda en iyi sonuç onda." },
+        { s: "Sınavda zaman kazan: hepsi 3'e bölündüğü için yalnızca <b>toplamları</b> karşılaştırmak yeter. En büyük toplam 23, yine 3 nolu proje." },
+      ], atolye: "kr-esit" },
+
+    { id: "b6-hurwicz", bolum: "b6", kisa: "Hurwicz", ad: "Hurwicz indeks kriteri", alt: "Gözden Geçirelim S5", soruId: "gg-b6-05", sayfa: "B6 s. 12–13, 28", sahne: hurw, satir: 2,
+      hesap: `<p data-g="0">α = 0,4 &nbsp; 1 − α = 0,6</p><p data-g="2">en iyi × 0,4 + en kötü × 0,6</p><p data-g="3">8 × 0,4 + 3 × 0,6 = <b>5</b></p><p data-g="4">10 × 0,4 + 2 × 0,6 = <b>5,2</b></p><p data-g="4">12 × 0,4 + 4 × 0,6 = <b>7,2</b></p><p data-g="5">7 × 0,4 + 5 × 0,6 = ?</p><p data-g="6">2,8 + 3 = <b>5,8</b></p><p data-g="7">13 × 0,4 + 4 × 0,6 = <b>7,6</b></p><p data-g="8-">en büyüğü: 5 nolu, <b>7,6</b></p>`,
+      adimlar: [
+        { s: "Hurwicz, iyimserlik ile kötümserliğin arasını bulur. α iyimserlik katsayısıdır: 0,4. Kötümserliğe kalan pay 1 − 0,4 = 0,6." },
+        { s: "Her projenin üç sonucu var.", sor: { soru: "Hesapta hangileri kullanılır?", sik: ["Üçü de", "En iyi ve en kötü"], dogru: 1, neden: { 0: "Hurwicz yalnızca iki uca bakar. Üçü de eşit olasılıkta kullanılır." } } },
+        { s: "Aradaki durağan sütunu hesaba girmez. Kural: <b>en iyi × α + en kötü × (1 − α)</b>.", ses: "Aradaki durağan sütunu hesaba girmez. Kural: en iyi sonuç çarpı alfa, artı en kötü sonuç çarpı 1 eksi alfa." },
+        { s: "1 nolu: 8 × 0,4 = 3,2 ve 3 × 0,6 = 1,8. Toplam 5." },
+        { s: "2 nolu: 4 + 1,2 = 5,2. 3 nolu: 4,8 + 2,4 = 7,2." },
+        { s: "4 nolu projede en iyi 7, en kötü 5.", sor: { soru: "Hurwicz değeri kaç?", sik: ["5,8", "6", "6,2"], dogru: 0, neden: { 1: "6, üç sonucun ortalaması. O eşit olasılık kriteri.", 2: "Katsayıları ters kullandın: 7 × 0,6 + 5 × 0,4. α en iyi sonuçla çarpılır." } } },
+        { s: "7 × 0,4 = 2,8 ve 5 × 0,6 = 3. Toplam 5,8." },
+        { s: "5 nolu: 13 × 0,4 = 5,2 ve 4 × 0,6 = 2,4. Toplam 7,6." },
+        { s: "En büyük değer 7,6. Cevap <b>5 nolu Proje</b>. Formülden bir kontrol: α = 1 olsaydı sonuç maksimaks, α = 0 olsaydı maksimin ile aynı çıkardı." },
+      ], atolye: "hurwicz" },
+
+    { id: "b6-pisman", bolum: "b6", kisa: "Pişmanlık", ad: "Minimaks pişmanlık", alt: "Gözden Geçirelim S7'nin tablosu", sayfa: "B6 s. 10–12",
+      soru: { tablo: PROJE(GG), tabloOnce: true, soru: "Amaç kârı en büyük yapmaksa minimaks pişmanlık kriterine göre hangi proje seçilir?", secenekler: ["1 nolu Proje", "2 nolu Proje", "3 nolu Proje", "4 nolu Proje", "5 nolu Proje"], dogru: 4 }, not: "Tablo Gözden Geçirelim S3–9'un tablosudur; soruyu biz kurduk.", sahne: pism,
+      hesap: `<p data-g="0">pişmanlık = kaçırılan kâr</p><p data-g="1">sütunun en iyisi: <b>13</b>, <b>9</b>, <b>5</b></p><p data-g="2">İyi: 13 − 8 = <b>5</b>, 13 − 10 = <b>3</b> …</p><p data-g="3">Durağan, 3 nolu: ? − 6</p><p data-g="4">Durağan: 9 − 6 = <b>3</b></p><p data-g="5">Kötü: 5 − 3 = <b>2</b>, 5 − 2 = <b>3</b> …</p><p data-g="6">satırın en büyüğü</p><p data-g="7">hangisi seçilir?</p><p data-g="8-">en küçüğü: 5 nolu, <b>1</b></p>`,
+      adimlar: [
+        { s: "Pişmanlık şudur: o durumda en iyi projeyi seçmediğin için <b>kaçırdığın kâr</b>. Önce bir pişmanlık tablosu çıkarırız, kararı ondan veririz." },
+        { s: "Durumları tek tek ele al. İyi durumda en iyi sonuç 13, durağanda 9, kötüde 5. Bunlar <b>sütunların</b> en büyükleri." },
+        { s: "İyi sütunu: 13'ten hepsini çıkar. 13 − 8 = 5, 13 − 10 = 3, 13 − 12 = 1, 13 − 7 = 6, 13 − 13 = 0." },
+        { s: "Sırada durağan sütunu var. 3 nolu projenin sonucu 6.", sor: { soru: "3 nolunun durağandaki pişmanlığı kaç?", sik: ["3", "6", "7"], dogru: 0, neden: { 1: "12 − 6 yaptın; 12, satırın en iyisi. Sütunun en iyisi 9'dan çıkar.", 2: "13 iyi durumun en iyisi. Durağan sütununda en iyi 9." } } },
+        { s: "Sütunun en iyisi 9: 9 − 6 = 3. Sütunun kalanı: 4, 2, 3 ve 0." },
+        { s: "Kötü sütununda 5'ten çıkar: 2, 3, 1, 0 ve 1. Pişmanlık tablosu tamam." },
+        { s: "Şimdi satırlara bak: her projede başına gelebilecek <b>en büyük pişmanlık</b> hangisi? Sağa yaz." },
+        { s: "En büyük pişmanlıklar: 5, 3, 3, 6 ve 1.", sor: { soru: "Hangi proje seçilir?", sik: ["4 nolu (6)", "3 nolu (3)", "5 nolu (1)"], dogru: 2, neden: { 0: "6 en büyük pişmanlık. Pişmanlık az olsun isteriz.", 1: "3'ten küçüğü var." } } },
+        { s: "Pişmanlığın en küçüğü 1. Cevap <b>5 nolu Proje</b>. Adını hatırla: <b>mini</b>-<b>maks</b> pişmanlık, en büyük pişmanlıkların en küçüğü.", ses: "Pişmanlığın en küçüğü 1. Cevap 5 nolu proje. Adını hatırla: mini maks pişmanlık, en büyük pişmanlıkların en küçüğü." },
+        { s: "Gözden Geçirelim S7 yarıda durur: iyi durumda pişmanlığı en büyük olan proje hangisi? Yalnız ilk sütuna bak: 5, 3, 1, 6, 0. Cevap 4 nolu proje." },
+      ], atolye: "kr-pisman" },
+
+    { id: "b6-ev", bolum: "b6", kisa: "Beklenen değer", ad: "Beklenen değerle proje seçme (EV)", alt: "Gözden Geçirelim S8", soruId: "gg-b6-08", sayfa: "B6 s. 16–18, 28–29", sahne: bek, satir: 2,
+      hesap: `<p data-g="0">0,2 + 0,7 + 0,1 = 1</p><p data-g="1">8 × 0,2 + 5 × 0,7 + 3 × 0,1</p><p data-g="1">1,6 + 3,5 + 0,3 = <b>5,4</b></p><p data-g="2">10 × 0,2 + 7 × 0,7 + 2 × 0,1</p><p data-g="2">2 + 4,9 + 0,2 = <b>7,1</b></p><p data-g="3">2,4 + 4,2 + 0,4 = <b>7</b></p><p data-g="3">1,4 + 4,2 + 0,5 = <b>6,1</b></p><p data-g="4">13 × 0,2 + 9 × 0,7 + 4 × 0,1</p><p data-g="5">2,6 + 6,3 + 0,4 = <b>9,3</b></p><p data-g="6-">en büyüğü: 5 nolu, <b>9,3</b></p>`,
+      adimlar: [
+        { s: "Bu kez olasılıklar verilmiş: iyi 0,2, durağan 0,7, kötü 0,1. Toplamları 1 olmalı; önce bunu kontrol et." },
+        { s: "Her sonucu <b>kendi sütununun</b> olasılığıyla çarp, sonra topla. 1 nolu: 1,6 + 3,5 + 0,3 = 5,4." },
+        { s: "2 nolu: 2 + 4,9 + 0,2 = 7,1." },
+        { s: "3 nolu: 2,4 + 4,2 + 0,4 = 7. 4 nolu: 1,4 + 4,2 + 0,5 = 6,1." },
+        { s: "Son proje: 13, 9 ve 4.", sor: { soru: "5 nolunun beklenen değeri kaç?", sik: ["8,67", "8,9", "9,3"], dogru: 2, neden: { 0: "8,67 düz ortalama. Durumların olasılıkları eşit değil.", 1: "Son terimi unuttun: 4 × 0,1 = 0,4. Bu değer şıklarda da var." } } },
+        { s: "2,6 + 6,3 + 0,4 = 9,3." },
+        { s: "Amaç kâr; en büyüğü seçilir. Cevap: <b>beklenen değeri 9,3 milyon TL olan 5 nolu proje</b>. Şıkta hem proje hem değer doğru olmalı. Amaç maliyet olsaydı en küçüğü seçerdik." },
+      ], atolye: "ev" },
+
+    { id: "b6-olasilik", bolum: "b6", kisa: "Olasılık bulma", ad: "Olasılıkları bulup beklenen değer", alt: "2025-26 Final S15", soruId: "c2025f-15", sayfa: "B6 s. 16–18", sahne: parca, satir: 2,
+      hesap: `<p data-g="1">kötü = 1 parça &nbsp; iyi = <b>3</b> parça</p><p data-g="2">iyi = 1,5 × genellikle &nbsp; 3 = 1,5 × ?</p><p data-g="3">3 / 1,5 = <b>2</b> parça</p><p data-g="4">3 + 2 + 1 = 6 parça = 1</p><p data-g="5">600 bin TL = <b>0,6</b> milyon TL</p><p data-g="6">2 × 3/6 = <b>1</b> &nbsp; 1,2 × 2/6 = <b>0,4</b> &nbsp; 0,6 × 1/6 = <b>0,1</b></p><p data-g="7">1 + 0,4 + 0,1 = ?</p><p data-g="8-">1 + 0,4 + 0,1 = <b>1,5</b> milyon TL</p>`,
+      adimlar: [
+        { s: "Bu soruda olasılıklar doğrudan verilmemiş; aralarındaki oranlar verilmiş. Önce olasılıkları bulacağız. Harf yerine <b>eşit parçalar</b> kullanalım." },
+        { s: "Kötü, iyinin üçte biri. Kötüye 1 parça dersek iyi 3 parça olur." },
+        { s: "İyi, genellikle durumunun 1,5 katı. İyi 3 parçaydı.", sor: { soru: "Genellikle kaç parça?", sik: ["2", "4,5", "1,5"], dogru: 0, neden: { 1: "1,5 ile çarptın. İyi daha büyük olan; genellikle 3'ten küçük çıkmalı.", 2: "1,5 parça sayısı değil, kat. 3'ü 1,5'e böl." } } },
+        { s: "3 / 1,5 = 2 parça. Kontrol et: 2'nin 1,5 katı 3 eder." },
+        { s: "Toplam 3 + 2 + 1 = 6 parça ve olasılıkların toplamı 1. Öyleyse her parça 1/6. İyi 3/6, genellikle 2/6, kötü 1/6.", ses: "Toplam 3 + 2 + 1 = 6 parça ve olasılıkların toplamı 1. Öyleyse her parça altıda bir. İyi altıda üç, genellikle altıda iki, kötü altıda bir." },
+        { s: "Birimlere dikkat: kârların ikisi milyon, biri bin TL. 600 bin TL = 0,6 milyon TL." },
+        { s: "Her kârı kendi olasılığıyla çarp. İyi: 6'nın 3'ü yarım, 2'nin yarısı 1. Genellikle: 1,2'nin üçte biri 0,4. Kötü: 0,6'nın altıda biri 0,1." },
+        { s: "Üç parça hazır: 1, 0,4 ve 0,1.", ses: "Üç sonuç hazır: 1, sonra 0,4, sonra 0,1.", sor: { soru: "Beklenen değer kaç milyon TL?", sik: ["1,27", "1,50", "3,80"], dogru: 1, neden: { 0: "1,27 kârların düz ortalaması. Olasılıklar eşit değil.", 2: "3,80 kârların toplamı; olasılıkla çarpılmamış." } } },
+        { s: "1 + 0,4 + 0,1 = 1,5. Cevap <b>1,50 milyon TL</b>. Oran verilen her soruda yol aynı: en küçüğe 1 parça de, ötekileri ona göre yaz, toplam parçaya böl." },
+      ], atolye: "ev-oran" },
+
+    { id: "b6-eol", bolum: "b6", kisa: "Fırsat kaybı", ad: "Beklenen fırsat kaybı (EOL)", alt: "Pişmanlık × olasılık", sayfa: "B6 s. 18–19",
+      soru: { tablo: PROJE(GG), tabloOnce: true, soru: "Ekonominin iyi olma olasılığı 0,2, durağan 0,7, kötü 0,1 ise 2 nolu projenin beklenen fırsat kaybı kaç milyon TL'dir?", secenekler: ["0,1", "2,3", "2,67", "3,3", "7,1"], dogru: 1 }, not: "Tablo ve olasılıklar Gözden Geçirelim S8–9'dan; soruyu biz kurduk.", sahne: firsat, satir: 2,
+      hesap: `<p data-g="0">fırsat kaybı = pişmanlık</p><p data-g="1">sütunun en iyisi − sonuç</p><p data-g="2">5 × 0,2 + 4 × 0,7 + 2 × 0,1</p><p data-g="2">1 + 2,8 + 0,2 = <b>4</b></p><p data-g="3">3 × 0,2 + 2 × 0,7 + 3 × 0,1 = ?</p><p data-g="4">0,6 + 1,4 + 0,3 = <b>2,3</b></p><p data-g="5">3: <b>2,4</b> &nbsp; 4: <b>3,3</b> &nbsp; 5: <b>0,1</b></p><p data-g="6">en küçüğü: 5 nolu, <b>0,1</b></p><p data-g="7-">7,1 + 2,3 = <b>9,4</b> &nbsp; 9,3 + 0,1 = <b>9,4</b></p>`,
+      adimlar: [
+        { s: "Beklenen fırsat kaybı iki bildiğin işin birleşimi: önce <b>pişmanlık</b> tablosu, sonra <b>olasılıkla çarpıp</b> toplama. Alttaki satırda sütunların en iyileri hazır." },
+        { s: "Her sütunda en iyiden çıkar. İyi: 13'ten, durağan: 9'dan, kötü: 5'ten. Tablo artık kârı değil, kaçırılan kârı gösteriyor." },
+        { s: "Şimdi beklenen değerdeki gibi: her pişmanlığı sütununun olasılığıyla çarp. 1 nolu: 1 + 2,8 + 0,2 = 4." },
+        { s: "2 nolu projenin pişmanlıkları 3, 2 ve 3.", sor: { soru: "Beklenen fırsat kaybı kaç?", sik: ["2,3", "2,67", "7,1"], dogru: 0, neden: { 1: "2,67 düz ortalama: 8 / 3. Olasılıkları kullan.", 2: "7,1 kârlarla bulunan beklenen değer. Burada pişmanlıklar çarpılır." } } },
+        { s: "0,6 + 1,4 + 0,3 = 2,3. Sorunun cevabı <b>2,3 milyon TL</b>." },
+        { s: "Kalanlar: 3 nolu 2,4, 4 nolu 3,3, 5 nolu 0,1." },
+        { s: "Karar sorulursa <b>en küçük</b> kayıp seçilir: 5 nolu proje. Beklenen değerde en büyük olan da 5 noluydu; iki yöntem aynı kararı verir." },
+        { s: "Sağlama: bir projenin beklenen değeri ile fırsat kaybının toplamı hep aynı çıkar. 2 nolu 7,1 + 2,3, 5 nolu 9,3 + 0,1; ikisi de 9,4. Bu 9,4 bir sonraki çözümde lazım olacak." },
+      ], atolye: "eol" },
+
+    { id: "b6-evpi", bolum: "b6", kisa: "EVPI", ad: "Mükemmel bilginin beklenen değeri (EVPI)", alt: "Gözden Geçirelim S9", soruId: "gg-b6-09", sayfa: "B6 s. 20–21, 29", sahne: evpi, satir: 2,
+      hesap: `<p data-g="1">sütunun en iyisi: <b>13</b>, <b>9</b>, <b>5</b></p><p data-g="2">13 × 0,2 + 9 × 0,7 + 5 × 0,1</p><p data-g="2">2,6 + 6,3 + 0,5 = <b>9,4</b></p><p data-g="3">en iyi proje: <b>9,3</b></p><p data-g="4">9,4 ve 9,3 → EVPI = ?</p><p data-g="5-">9,4 − 9,3 = <b>0,1</b></p>`,
+      adimlar: [
+        { s: "Mükemmel bilgi, ekonominin nasıl olacağını önceden bilmektir. Soru şu: bu bilgi bize fazladan ne kadar kazandırır?" },
+        { s: "Durumu önceden bilseydik her durumda en iyi projeyi seçerdik: iyiyse 13, durağansa 9, kötüyse 5. Yine <b>sütunların</b> en büyükleri." },
+        { s: "Bunları olasılıklarla çarp: 2,6 + 6,3 + 0,5 = 9,4. Bu, mükemmel bilgi <b>varken</b> beklenen değer." },
+        { s: "Bilgi yokken tek proje seçmek zorundayız. En iyisi 5 nolu: beklenen değeri 9,3." },
+        { s: "Elimizde iki sayı var: bilgi varken 9,4, bilgi yokken 9,3.", sor: { soru: "Mükemmel bilginin beklenen değeri kaç?", sik: ["0,1", "9,3", "9,4"], dogru: 0, neden: { 1: "9,3 bilgi olmadan beklediğin kâr.", 2: "9,4 bilgi varken beklenen değer; bilginin <b>kendi değeri</b> değil. Sınavdaki en güçlü tuzak bu." } } },
+        { s: "Bilginin değeri aradaki farktır: 9,4 − 9,3 = 0,1. Cevap <b>0,1 milyon TL</b>." },
+        { s: "Anlamı: ek bilgi için <b>en fazla</b> 0,1 milyon TL ödenir. Sağlama: bu sayı en küçük beklenen fırsat kaybına eşittir; o da 0,1 çıkmıştı." },
+      ], atolye: "evpi" },
+
+    { id: "b6-kararagaci", bolum: "b6", kisa: "Karar ağacı", ad: "Karar ağacı", alt: "Gözden Geçirelim S10", soruId: "gg-b6-10", sayfa: "B6 s. 21–25, 30", sahne: kagac,
+      hesap: `<p data-g="0">kare: karar &nbsp; oval: olası karar</p><p data-g="1">10 × 0,7 + 8 × 0,3 = <b>9,4</b></p><p data-g="2">12 × 0,7 + 5 × 0,3 = <b>9,9</b></p><p data-g="3">11 × 0,7 + 9 × 0,3 = ?</p><p data-g="4">7,7 + 2,7 = <b>10,4</b></p><p data-g="5">4: <b>10,3</b> &nbsp; 5: <b>10,2</b></p><p data-g="6">hangisi?</p><p data-g="7-">en büyüğü: Karar 3, <b>10,4</b></p>`,
+      adimlar: [
+        { s: "Karar ağacı, beklenen değerin çizimidir. <b>Kare</b> verilecek karar, <b>ovaller</b> seçenekler. Ovalden çıkan dallarda olasılık, ucunda sonuç yazar." },
+        { s: "Çözüm sondan başa gider. Karar 1'in dalları: 10 × 0,7 = 7, 8 × 0,3 = 2,4. Toplam 9,4; ovalin içine yaz." },
+        { s: "Karar 2: 8,4 + 1,5 = 9,9." },
+        { s: "Karar 3'ün sonuçları 11 ve 9.", sor: { soru: "Karar 3'ün beklenen değeri kaç?", sik: ["10", "10,4", "20"], dogru: 1, neden: { 0: "10 düz ortalama. İyi durumun olasılığı 0,7, kötünün 0,3.", 2: "20 toplam. Önce olasılıklarla çarp." } } },
+        { s: "11 × 0,7 = 7,7 ve 9 × 0,3 = 2,7. Toplam 10,4." },
+        { s: "Karar 4: 9,1 + 1,2 = 10,3. Karar 5: 8,4 + 1,8 = 10,2." },
+        { s: "Bütün ovaller doldu. Amaç maksimizasyon.", sor: { soru: "Hangi karar seçilir?", sik: ["Karar 4", "Karar 3", "Karar 5"], dogru: 1, neden: { 0: "Karar 4'ün 13'ü en büyük sonuç ama beklenen değeri 10,3. Ovaldeki sayılara bak.", 2: "Karar 5'in beklenen değeri 10,2; daha büyüğü var." } } },
+        { s: "En büyük beklenen değer 10,4: <b>Karar 3</b> seçilir ve karenin üstüne yazılır." },
+        { s: "Bir ayrıntı: kareden çıkan okta <b>başlangıç maliyeti ya da kazancı</b> yazıyorsa beklenen değere onu da kat. Bu soruda hepsi 0." },
+      ], atolye: "ev" },
+  ];
+
   window.IZLE = [
     ...BOLUM4,
     { id: "b5-gantt", bolum: "b5", kisa: "Gantt toplamı", ad: "Gantt: kritik sürelerin toplamı", alt: "2025-26 Final S17", soruId: "c2025f-17", sayfa: "B5 s. 9", sahne: gantt,
@@ -303,5 +513,6 @@
         { s: "Üst sınır için ekle: 20 + 5,88 = 25,88." },
         { s: "Proje %95 güvenle <b>14,12 ile 25,88</b> hafta arasında biter. Soruda faaliyetlerin varyansları tek tek verilirse önce <b>kritik</b> olanların varyanslarını topla, karekökü sonra al." },
       ], atolye: "pert-aralik" },
+    ...BOLUM6,
   ];
 })();

@@ -105,3 +105,13 @@
 .iz-sahne .gezen.surekli.var { animation: iz-gez 2.2s linear infinite; }
 @keyframes iz-gez { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @supports not (offset-path: path("M0 0L1 1")) { .iz-sahne .gezen { display: none; } }
+
+/* sonuç tablosu ve karar ağacı (Bölüm 6) */
+.iz-sahne .hucre.kazanan rect { fill: var(--dogru-zemin); stroke: var(--dogru); stroke-width: 2.4; }
+.iz-sahne .hucre.kazanan text { fill: var(--murekkep); }
+.iz-sahne .ad-serit.kazanan rect { fill: var(--dogru); }
+.iz-sahne svg .olas { fill: var(--vurgu); font-weight: 700; }
+.iz-sahne svg .alfa { fill: var(--vurgu); font-weight: 700; }
+.iz-sahne .dugum ellipse, .iz-sahne .dugum rect { fill: var(--yuzey); stroke: var(--murekkep); stroke-width: 2; transition: fill .4s; }
+.iz-sahne .dugum.kume rect { fill: var(--murekkep); }
+.iz-sahne .dugum.kazanan ellipse { fill: var(--dogru-zemin); stroke: var(--dogru); stroke-width: 3; } .iz-sahne .dugum.kazanan rect { fill: var(--dogru); stroke: var(--dogru); }

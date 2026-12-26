@@ -495,13 +495,13 @@
   const tekEn = (a, f = Math.max) => { const m = f(...a); return a.filter((x) => x === m).length === 1 ? a.indexOf(m) : -1; };
   const olas = () => { const p1 = R(1, 6) / 10; const p2 = R(1, 9 - p1 * 10) / 10; return [p1, p2, yuv(1 - p1 - p2, 1)]; };
 
-  ekle({ id: "kriter", bolum: "b6", ad: "Belirsizlik altında karar", aciklama: "Maksimaks, maksimin, minimaks pişmanlık, Hurwicz, eşit olasılık", formul: ["maksimaks", "pismanlik", "hurwicz", "esit"], uret() {
+  function kriterUret(adlar) { // adlar: sorulacak kriterlerin başlangıçları; boşsa hepsi
     const { S, k, tablo } = sonucTablo(); const a = R(3, 8) / 10;
     const maks = S.map((r) => Math.max(...r)), min = S.map((r) => Math.min(...r));
     const sut = [0, 1, 2].map((j) => Math.max(...S.map((r) => r[j]))); const pis = S.map((r) => r.map((x, j) => sut[j] - x)); const mp = pis.map((r) => Math.max(...r));
     const hu = S.map((r, i) => yuv(maks[i] * a + min[i] * (1 - a), 2)); const eo = S.map((r) => yuv(topla(r) / 3, 2));
     const K = { maksimaks: tekEn(maks), maksimin: tekEn(min), "minimaks pişmanlık": tekEn(mp, Math.min), [`Hurwicz (α = ${tr(a, 1)})`]: tekEn(hu), "eşit olasılık": tekEn(eo) };
-    const ad = sec(Object.keys(K)); const d = K[ad]; if (d < 0) return null;
+    const ad = sec(Object.keys(K).filter((n) => !adlar || adlar.some((a_) => n.startsWith(a_)))); const d = K[ad]; if (d < 0) return null;
     const digerleri = Object.entries(K).filter(([n, v]) => n !== ad && v !== d && v >= 0); if (!digerleri.length) return null;
     const secenekler = kar(Array.from({ length: k }, (_, i) => i).filter((i) => i !== d)).map((i) => `K${i + 1}`);
     while (secenekler.length < 4) secenekler.push(["Hepsi aynı değeri verir", "Karar verilemez"][secenekler.length - (k - 1)]);
@@ -515,7 +515,10 @@
       soru: `Yukarıdaki sonuç tablosunda kararların ekonomik görünüme göre kâra etkisi (milyon TL) verilmiştir. Amaç kârı en büyük yapmaksa ${ad} kriterine göre hangi karar seçilir?`,
       cozum: cz, aciklama: "Belirsizlik altında olasılık kullanılmaz; kritere göre satır ya da sütun değerleri karşılaştırılır.",
       celdirici: `K${dv + 1} ${dn} kriterinin seçimidir; kriterleri karıştırma.`, sayfa: "B6 s. 6–15" };
-  } });
+  }
+  ekle({ id: "kr-maks", bolum: "b6", ad: "Maksimaks ve maksimin", aciklama: "En iyilerin en iyisi, en kötülerin en iyisi (2025 final S8)", formul: ["maksimaks"], uret: () => kriterUret(["maksimaks", "maksimin"]) });
+  ekle({ id: "kr-esit", bolum: "b6", ad: "Eşit olasılıklı kriter", aciklama: "Satır ortalaması (2025 final S1)", formul: ["esit"], uret: () => kriterUret(["eşit"]) });
+  ekle({ id: "kr-pisman", bolum: "b6", ad: "Minimaks pişmanlık", aciklama: "Sütunun en iyisi − sonuç", formul: ["pismanlik"], uret: () => kriterUret(["minimaks"]) });
 
   ekle({ id: "hurwicz", bolum: "b6", ad: "Hurwicz indeks değeri", aciklama: "S_maks × α + S_min × (1 − α)", formul: ["hurwicz"], uret() {
     const r = sonucTablo(1).S[0]; const a = R(2, 9) / 10; const h = r[0] * a + r[2] * (1 - a);
@@ -525,12 +528,24 @@
       aciklama: "α en iyi sonuçla, 1 − α en kötü sonuçla çarpılır; durağan kullanılmaz.", celdirici: `${tr(r[0] * (1 - a) + r[2] * a)} α'yı en kötü sonuçla çarpmakla, ${tr(topla(r) / 3)} eşit olasılıkla çıkar.`, sayfa: "B6 s. 12–13" });
   } });
 
+  ekle({ id: "kriter", bolum: "b6", ad: "Belirsizlik altında karar (karışık)", aciklama: "Beş kriterden biri sorulur", formul: ["maksimaks", "pismanlik", "hurwicz", "esit"], uret: () => kriterUret() });
+
   ekle({ id: "ev", bolum: "b6", ad: "Beklenen değer", aciklama: "Σ S × P", formul: ["ev"], uret() {
     const { S, tablo } = sonucTablo(); const P = olas(); const ev = S.map((r) => yuv(topla(r.map((x, j) => x * P[j])), 2)); const d = tekEn(ev); if (d < 0) return null;
     return Object.assign(siklar(ev[d], [...ev.filter((_, i) => i !== d), yuv(topla(S[d]) / 3, 2), Math.max(...S[d])], (x) => tr(x), 5), {
       tablo, tabloOnce: true, soru: `Yukarıdaki sonuç tablosunda (kâr, milyon TL) ekonominin iyi olma olasılığı ${tr(P[0], 1)}, durağan ${tr(P[1], 1)}, kötü ${tr(P[2], 1)}'dir. Beklenen değer kriterine göre seçilecek kararın beklenen değeri kaçtır?`,
       cozum: [...S.map((r, i) => `EV(K${i + 1}) = ${r.map((x, j) => `${x} × ${tr(P[j], 1)}`).join(" + ")} = ${tr(ev[i])}`), `En büyüğü: K${d + 1} = ${tr(ev[d])}`],
       aciklama: "Her sonuç kendi durumunun olasılığıyla çarpılır, toplanır; amaç maksimumsa en büyüğü seçilir.", celdirici: `${tr(yuv(topla(S[d]) / 3, 2))} olasılıkları eşit almakla çıkar.`, sayfa: "B6 s. 16–17" });
+  } });
+
+  ekle({ id: "ev-oran", bolum: "b6", ad: "Olasılıkları bulup beklenen değer", aciklama: "Oranları parçaya çevir (2025 final S15)", formul: ["ev"], uret() {
+    const [k, n, kat] = sec([[1, 3, 1.5], [1, 2, 2], [1, 4, 2], [2, 3, 1.5], [1, 6, 2], [1, 6, 1.5], [2, 3, 2]]); const i = k * n, g = i / kat, t = i + g + k; // parçalar
+    const a = R(4, 9), b = R(2, a - 1), c = R(1, b - 1); if (c < 1) return null; const S = [a, b, c].map((x) => yuv(x * t / 10, 1)); // kârlar parça sayısına bölünür
+    const ev = yuv((i * a + g * b + k * c) / 10, 2); const tek = { 2: "yarısı", 3: "üçte biri", 4: "dörtte biri", 6: "altıda biri" }[n];
+    return Object.assign(siklar(ev, [topla(S) / 3, topla(S), (g * a + i * b + k * c) / 10, (k * a + g * b + i * c) / 10], (x) => tr(x), 0.1), {
+      soru: `Bir projede iyi olası durumun olasılığı, genellikle olası durumun olasılığının ${tr(kat, 1)} katıdır; kötü olası durumun olasılığı ise iyi olası durumun olasılığının ${tek} kadardır. Projenin kâra etkisi iyi durumda ${tr(S[0], 1)}, genellikle durumunda ${tr(S[1], 1)}, kötü durumda ${tr(S[2], 1)} milyon TL olarak bekleniyorsa beklenen değer kaç milyon TL olur?`,
+      cozum: [`Kötü = ${k} parça → iyi = ${k} × ${n} = ${i} parça`, `Genellikle = ${i} / ${tr(kat, 1)} = ${g} parça`, `Toplam ${i} + ${g} + ${k} = ${t} parça = 1`, `Olasılıklar: iyi ${i}/${t}, genellikle ${g}/${t}, kötü ${k}/${t}`, `EV = ${tr(S[0], 1)} × ${i}/${t} + ${tr(S[1], 1)} × ${g}/${t} + ${tr(S[2], 1)} × ${k}/${t} = ${tr(i * a / 10)} + ${tr(g * b / 10)} + ${tr(k * c / 10)} = ${tr(ev)}`],
+      aciklama: "Olasılıkların toplamı 1'dir; oranlardan parça sayısı, parçadan olasılık bulunur.", celdirici: `${tr(topla(S) / 3)} olasılıkları eşit almakla, ${tr((g * a + i * b + k * c) / 10)} iyi ile genellikle durumunu yer değiştirmekle çıkar.`, sayfa: "B6 s. 16–18" });
   } });
 
   ekle({ id: "evpi", bolum: "b6", ad: "Mükemmel bilginin beklenen değeri", aciklama: "EV(mükemmel) − EV(en iyi)", formul: ["evpi"], uret() {
