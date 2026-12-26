@@ -112,6 +112,12 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - Kurallar: bir adım = bir işlem; sayının nereden geldiği sahnede gösterilir (fosfor, uçan sayı). En çok hata yapılan 1–2 adımda `sor`: her yanlış şıkkın nedeni yazılır. Anlatım en çok ~35 kelime; formül okunuşu belirsizse `ses` ver. Son adım cevap ya da sınav tuzağı. `atolye` aynı türün üreticisine bağlanır (yoksa üretici ekle).
 - Ses tarayıcının ücretsiz Türkçe sesi; Türkçe ses yoksa yazıyla ilerler.
 - Test: `python3 araclar/test/izle.py <ekran klasörü> [ders] [bölüm]`, `python3 araclar/test/menu.py`; telefon görüntülerine tek tek bak.
+### D3. Birlikte Çöz (CPM: ES, EF, LS, LF, bolluk, kritik yol)
+- Neden var: Şengül animasyonu anlayıp normal soruda takıldı; animasyonda şebeke, ES/EF ve ardıllar hazırdı, soruda yalnız öncül tablosu var. Ders: anlatım, sorunun geldiği biçimden (tablodan) başlamalı ve destek kademeli azalmalı.
+- Yerler (hepsi aynı ad): sol menü en üst, ders ana sayfasında ilk kart, bölümün "Birlikte çöz" adımı, tablolu CPM sorularının altındaki düğme (çözücü sorudan çıkmadan altında açılır; süreli denemede yalnız sonuçta).
+- `#birlikte`: Neden geriye (film `b5-neden`) → `/1` rehberli → `/2` yarı yarıya → `/3` tek başına → `/tip` 5 soru tipi → `/kisayol` (bolluk = proje süresi − faaliyetten geçen en uzun yol) ; `/soru/<id>` sitedeki soru.
+- Kod `public/ortak/cpm.js` + `cpm.css`; yalnız index.html yüklerse çalışır. `CPM.oku(q)` öncüllü tabloyu ya da "(A 4, B 3; C←A, D←A,B)" yazımını okur: yeni CPM sorusu bu biçimlerden biriyle yazılırsa düğme kendiliğinden çıkar. `CPM.tip(q)` soru tipi. Yanlış cevap nedenleri `istem()` içinde.
+- Test: `python3 araclar/test/birlikte.py <ekran klasörü>`.
 ### E. Doğrulama ve teslim
 1. `python3 araclar/<kod>/uret.py` (hata varsa yazmaz), `node araclar/test/atolye_stres.js`, yerel sunucu + `python3 araclar/test/akis.py <ekran klasörü>` (isan) ya da `akis_hzpz.py` (hzpz) (çıkmış sınavları ve Gözden Geçirelim'i doğru cevaplarla baştan sona çözer, 100 puan bekler; menü, bölüm adımları, deneme, atölye, tekrar, yanlış defteri, özet, ayar; telefon + koyu tema; yatay taşma; konsol hatası).
 2. Ekran görüntülerine bak (özellikle yeni tablo, şekil ve formüller).

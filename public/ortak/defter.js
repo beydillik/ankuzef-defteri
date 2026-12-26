@@ -185,12 +185,26 @@
   // =====================================================================
   // KABUK: tahta menü
   // =====================================================================
-  const BOLUM_ADIM = [["ozet", "Özet"], ["kartlar", "Kavram kartları"], ["ciftler", "Karıştırılanlar"], ["formul", "Formüller"], ["hesap", "Hesap"], ["test", "Konu testi"], ["gozden", "Gözden Geçirelim"], ["cikmis", "Çıkmış"]];
+  const BOLUM_ADIM = [["ozet", "Özet"], ["kartlar", "Kavram kartları"], ["ciftler", "Karıştırılanlar"], ["formul", "Formüller"], ["hesap", "Hesap"], ["birlikte", "Birlikte çöz"], ["test", "Konu testi"], ["gozden", "Gözden Geçirelim"], ["cikmis", "Çıkmış"]];
   function bolumAdimlari(bid) {
     const b = S.bolumler[bid];
-    const var_ = { ozet: 1, kartlar: (b.kartlar || []).length, ciftler: (b.ciftler || []).length, formul: (b.formuller || []).length, hesap: S.atolye.filter((g) => g.bolum === bid).length, test: Q.konu(bid).length, gozden: Q.gozden(bid).length, cikmis: S.sorular.filter((q) => q.kaynak === "cikmis" && q.bolum === bid).length };
+    const var_ = { ozet: 1, kartlar: (b.kartlar || []).length, ciftler: (b.ciftler || []).length, formul: (b.formuller || []).length, hesap: S.atolye.filter((g) => g.bolum === bid).length, birlikte: bid === bcBolum() ? 1 : 0, test: Q.konu(bid).length, gozden: Q.gozden(bid).length, cikmis: S.sorular.filter((q) => q.kaynak === "cikmis" && q.bolum === bid).length };
     return BOLUM_ADIM.filter(([id]) => var_[id]).map(([id, ad]) => [id, ad, var_[id]]);
   }
+  // ---------- Birlikte Çöz (ortak/cpm.js; yalnız dersin index.html'i yüklüyorsa) ----------
+  const bcSorular = () => (window.CPM ? S.sorular.filter((q) => window.CPM.oku(q)) : []);
+  const bcBolum = () => { const q = bcSorular()[0]; return q ? q.bolum : null; };
+  const BC = {}; // düğmesi görünen sorular (atölye soruları dahil)
+  function bcDugme(q, sinif) { if (!window.CPM || !window.CPM.oku(q)) return ""; BC[q.id] = q; return `<button type="button" class="dugme ${sinif || "ikincil"}" data-bc="${q.id}">Birlikte çöz</button>`; }
+  function bcTip(q) { const t = window.CPM ? window.CPM.tip(q) : 0; return t && t !== 4 ? `<p class="kucuk"><a href="#birlikte/tip/${t}">Bu soru ${t}. tip: ${window.CPM.TIPLER[t - 1][0]}. İlk hamlesini gör</a></p>` : ""; }
+  document.addEventListener("click", (e) => { // çözücü, sorudan çıkmadan hemen altında açılır
+    const b = e.target.closest("[data-bc]"); if (!b) return; const q = BC[b.dataset.bc], ar = b.closest("article") || $("#icerik article"); if (!q || !ar) return;
+    $$("[data-bc-yer]").forEach((x) => x.remove()); const y = document.createElement("div"); y.dataset.bcYer = ""; ar.after(y);
+    window.CPM.coz(y, window.CPM.oku(q), { rehber: true, sonHTML: "<p>Şimdi yukarıdaki soruya dön ve şıklarla karşılaştır.</p>" }); y.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  const bcApi = () => ({ oku, yaz, menu: menuCiz, film: "b5-neden", isaret: () => adimIsaretle(bcBolum(), "birlikte"), sorular: bcSorular(), kaynak: (q) => (q.kaynak === "tahmin" ? kac(q.denemeAd) : q.kaynak === "konu" ? `${bAd(q.bolum)} konu testi` : kac(q.sinav || "Gözden Geçirelim")), soruHTML: (q) => `<div class="soru-ust">${etiketler(q)}</div>${soruGovde(q)}<ul class="secenekler">${q.secenekler.map((o, j) => `<li><b>${HARF[j]})</b> ${o}</li>`).join("")}</ul>` });
+  function birlikteSayfa(a, b) { const k = $("#icerik"); if (!bcBolum()) { location.hash = "#"; return; } window.CPM.sayfa(k, a, b, bcApi()); }
+  function birlikteSekme(b, s) { s.innerHTML = `<p class="soluk">ES, EF, LS, LF sorularını adım adım, destek azalarak öğren. Aynı sayfa sol menüde "Birlikte Çöz" adıyla da var.</p>${window.CPM.liste(bcApi())}`; }
   function yolDurum() { // 5 adımlık çalışma yolunun ilerlemesi
     const bl = kapsamBolumleri().filter((id) => S.bolumler[id].hazir);
     const konuT = bl.reduce((a, id) => a + bolumAdimlari(id).filter(([x]) => !["gozden", "cikmis"].includes(x)).length, 0);
@@ -244,6 +258,7 @@
       <div class="kapsam-sec" role="group" aria-label="Hangi sınava çalışıyorsun?">${Object.entries(S.ders.kapsamlar).map(([id, x]) => `<button data-kapsam="${id}" aria-pressed="${id === kapsam()}">${kac(x.ad)}</button>`).join("")}</div>
       <nav aria-label="Ders menüsü">
         <a class="mi" href="#"${cur(yol === "")}><span class="mno ikon">⌂</span>Ana sayfa</a>
+        ${bcBolum() ? `<a class="mi mi-bc" href="#birlikte"${cur(yol === "birlikte")}><span class="mno ikon">✚</span>Birlikte Çöz<span class="mi-alt">bolluk, kritik yol</span></a>` : ""}
         <div class="menu-grup">Çalışma yolu</div>
         <ol>${yolDurum().map((y) => `<li><a class="mi" href="${y.href}"${cur(yolAktif[y.id])}><span class="mno">${y.no}</span>${y.ad}</a>${alt[y.id]}</li>`).join("")}</ol>
         <div class="menu-grup">Her gün</div>
@@ -303,6 +318,7 @@
       ${q.celdirici ? `<p><b>Çeldirici:</b> ${q.celdirici}</p>` : ""}
       ${q.cozum ? `<ol class="adimlar">${q.cozum.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${q.kitapNotu ? `<div class="not">${q.kitapNotu}</div>` : ""}
+      ${bcDugme(q, dogruMu ? "ikincil" : "fosfor-d")}${bcTip(q)}
       <p class="kucuk soluk">${q.sayfa ? "Kitap: " + kac(q.sayfa) : ""}${q.kaynak === "gozden" ? ` · kitabın cevap anahtarı: ${kac(q.kitapCevap)}` : ""}${b && b.hazir ? ` · <a href="#b/${b.id}/ozet">${bAd(b.id)} özetine bak</a>` : ""}</p>
     </div>`;
   }
@@ -340,7 +356,7 @@
         </article>
         <div class="dugmeler">
           ${ayar.mod === "sinav" ? `<button class="dugme ikincil" data-onceki ${T.i === 0 ? "disabled" : ""}>Önceki</button>` : ""}
-          ${ayar.mod === "anlik" && !anlikCevapli ? `<button class="dugme ikincil" data-bos>Bilmiyorum, cevabı göster</button>` : ""}
+          ${ayar.mod === "anlik" && !anlikCevapli ? `<button class="dugme ikincil" data-bos>Bilmiyorum, cevabı göster</button>${bcDugme(q)}` : ""}
           ${ayar.mod === "sinav" || anlikCevapli ? `<button class="dugme" data-sonraki>${T.i === T.ids.length - 1 ? (ayar.mod === "sinav" ? "Sınavı bitir" : "Sonucu gör") : "Sonraki soru"}</button>` : ""}
           ${ayar.mod === "sinav" && T.i !== T.ids.length - 1 ? `<button class="dugme ikincil" data-bitir>Sınavı bitir</button>` : ""}
         </div>
@@ -436,6 +452,7 @@
     k.innerHTML = `
       <h1>${gunKaldi != null ? (gunKaldi > 0 ? `${kac(kapsamAd())} sınavına ${gunKaldi} gün` : gunKaldi === 0 ? "Sınav bugün" : `${kac(kapsamAd())} sınavı geçti`) : `${kac(kapsamAd())} hazırlığı`}</h1>
       <p class="soluk">${kac(S.ders.ad)}. Aşağıdaki yolu sırayla izle; her adımda nerede kaldığın saklanır.${tarih ? "" : ` <a href="#ayar">Sınav tarihini gir</a>, kaç gün kaldığı burada görünsün.`}</p>
+      ${bcBolum() ? `<div class="kutu bc-kart"><h2>Birlikte Çöz</h2><p>Bolluk, kritik yol, ES-EF-LS-LF soruları zor mu geliyor? Tabloyu adım adım birlikte dolduralım.</p><div class="dugmeler"><a class="dugme fosfor-d" href="#birlikte">Birlikte Çöz'ü aç</a></div></div>` : ""}
       <ol class="yol">${yol.map((y) => `<li><a href="${y.href}" class="${y.d >= y.t && y.t ? "tamam" : y === simdiki ? "simdi" : ""}">
         <span class="yno">${y.no}</span>
         <span><span class="yad">${y.ad}</span>${y === simdiki ? '<span class="etiket-simdi">sıradaki</span>' : ""}<br><span class="yalt">${y.alt}</span></span>
@@ -452,7 +469,7 @@
   function konuSayfa() {
     const k = $("#icerik");
     k.innerHTML = `<h1>1. Konu çalış</h1>
-      <p class="soluk">Her bölümde ${BOLUM_ADIM.length} adım var: özet, kavram kartları, karıştırılan kavramlar, formüller, hesap alıştırmaları, konu testi, kitabın Gözden Geçirelim soruları ve o bölümden çıkmış sorular. Adımları sırayla yap; biten adım işaretlenir.</p>
+      <p class="soluk">Her bölümde ${BOLUM_ADIM.length - 1} adım var: özet, kavram kartları, karıştırılan kavramlar, formüller, hesap alıştırmaları, konu testi, kitabın Gözden Geçirelim soruları ve o bölümden çıkmış sorular. Adımları sırayla yap; biten adım işaretlenir.</p>
       <ul class="satirlar">${kapsamBolumleri().map((id) => {
         const b = S.bolumler[id];
         if (!b.hazir) return `<li><a class="satir" href="#b/${id}/ozet"><span class="no">${b.no}</span><span><span class="ad">${kac(b.baslik)}</span><br><span class="alt">Konu anlatımı hazırlanıyor · Gözden Geçirelim ve çıkmış soruları hazır</span></span></a></li>`;
@@ -483,7 +500,7 @@
       <div class="siradaki">${sonraki ? `<a class="dugme fosfor-d" href="#b/${bid}/${sonraki[0]}">Sıradaki adım: ${sonraki[1]}</a>` : (() => { const sb = kapsamBolumleri()[kapsamBolumleri().indexOf(bid) + 1]; return sb && S.bolumler[sb].hazir ? `<a class="dugme fosfor-d" href="#b/${sb}/ozet">Sıradaki: ${bAd(sb)}</a>` : `<a class="dugme fosfor-d" href="#cikmis">Sıradaki: 2. Çıkmış sorular</a>`; })()}</div>`;
     const cur = $(`.adimlar-serit [aria-current]`, k); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
     const s = $("#sekme");
-    ({ ozet: ozetSekme, kartlar: kartSekme, ciftler: ciftSekme, formul: formulSekme, hesap: hesapSekme, test: testSekme, gozden: gozdenSekme, cikmis: cikmisSekme })[sekme](b, s);
+    ({ ozet: ozetSekme, kartlar: kartSekme, ciftler: ciftSekme, formul: formulSekme, hesap: hesapSekme, birlikte: birlikteSekme, test: testSekme, gozden: gozdenSekme, cikmis: cikmisSekme })[sekme](b, s);
     if (sekme === "ozet" || sekme === "formul") adimIsaretle(bid, sekme);
   }
   function ozetHTML(b) {
@@ -593,7 +610,7 @@
       soruHTML: `${x.soruId ? `<div class="soru-ust">${etiketler(q)}</div>` : ""}${soruGovde(q)}<ul class="secenekler">${q.secenekler.map((o, j) => `<li><b>${HARF[j]})</b> ${o}</li>`).join("")}</ul>${x.not ? `<p class="kucuk soluk">${x.not}</p>` : ""}`,
       cevapHTML: `<h3>Cevap ${HARF[q.dogru]}) ${q.secenekler[q.dogru]}</h3><p class="kucuk soluk">Kitap: ${kac(x.sayfa)}</p>`,
       bitince: () => { const st = oku("izle", {}); const ilk = !st[x.id]; st[x.id] = simdi(); yaz("izle", st); if (ilk) menuCiz(); },
-      atolyeHref: x.atolye ? "#atolye/" + x.atolye : "", sonraki: sn ? { href: "#izle/" + sn.id, ad: sn.ad } : null, listeHref: liste,
+      atolyeHref: x.devam ? x.devam[0] : x.atolye ? "#atolye/" + x.atolye : "", atolyeAd: x.devam && x.devam[1], sonraki: sn ? { href: "#izle/" + sn.id, ad: sn.ad } : null, listeHref: liste,
     });
   }
   function atolyeListe(s, gens, donus, bitince) {
@@ -623,7 +640,7 @@
           <article class="kutu"><div class="soru-ust">${etiketler(q)}</div>${soruGovde(q)}
           <ul class="secenekler">${sira.map((asil, j) => `<li><button class="secenek ${cev === undefined ? "" : asil === q.dogru ? "dogru-sik" : asil === cev ? "yanlis-sik" : ""}" data-sik="${asil}" ${cev !== undefined ? "disabled" : ""}><span class="harf">${HARF[j]})</span><span class="metin">${q.secenekler[asil]}</span></button></li>`).join("")}</ul>
           ${cev !== undefined ? geriBildirimHTML(q, cev, sira) : ""}</article>
-          <div class="dugmeler">${cev === undefined ? `<button class="dugme ikincil" data-bos>Çözümü göster</button>` : `<button class="dugme" data-yeni>${adet && i === adet - 1 ? "Sonucu gör" : "Yeni soru"}</button>`}<a class="dugme ikincil" href="${donus}">Listeye dön</a></div>`;
+          <div class="dugmeler">${cev === undefined ? `<button class="dugme ikincil" data-bos>Çözümü göster</button>${bcDugme(q)}` : `<button class="dugme" data-yeni>${adet && i === adet - 1 ? "Sonucu gör" : "Yeni soru"}</button>`}<a class="dugme ikincil" href="${donus}">Listeye dön</a></div>`;
         $$("[data-sik]", s).forEach((x) => (x.onclick = () => { cev = +x.dataset.sik; kaydet(cev === q.dogru); ciz(); }));
         const bs = $("[data-bos]", s); if (bs) bs.onclick = () => { cev = null; kaydet(false); ciz(); };
         const yn = $("[data-yeni]", s); if (yn) { yn.onclick = () => { i++; yeni(); window.scrollTo({ top: 0 }); }; yn.focus({ preventScroll: true }); }
@@ -860,7 +877,7 @@
   function yonlendir() {
     const { yol, a, b } = aktifYol();
     hesapBolumuGuncelle(); menuKapat(); window.scrollTo({ top: 0 });
-    ({ "": pano, konu: konuSayfa, b: () => bolum(a, b), cikmis: () => cikmisSayfa(a), gozden: () => gozdenSayfa(a), tahmin: () => tahminSayfa(a), deneme: denemeSayfa, atolye: () => atolyeSayfa(a), izle: () => izleSayfa(a), tekrar: tekrarSayfa, yanlis: yanlisSayfa, ozet: ozetSayfa, ayar: ayarSayfa }[yol] || pano)();
+    ({ "": pano, konu: konuSayfa, b: () => bolum(a, b), cikmis: () => cikmisSayfa(a), gozden: () => gozdenSayfa(a), tahmin: () => tahminSayfa(a), deneme: denemeSayfa, atolye: () => atolyeSayfa(a), izle: () => izleSayfa(a), birlikte: () => birlikteSayfa(a, aktifYol().b), tekrar: tekrarSayfa, yanlis: yanlisSayfa, ozet: ozetSayfa, ayar: ayarSayfa }[yol] || pano)();
     menuCiz();
   }
   async function dersBaslat() {

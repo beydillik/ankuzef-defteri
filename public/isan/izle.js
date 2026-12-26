@@ -416,8 +416,36 @@
       ], atolye: "ev" },
   ];
 
+  // ---------- 5. bölüm girişi: neden geriye? ----------
+  const sx = (t) => 34 + (t - 10) * 56;
+  const isc = (t1, t2, y, ad, c, g, ek = "") => `<g data-g="${g}"${ek}><rect class="${c} uza" data-g="${g}" x="${sx(t1)}" y="${y}" width="${(t2 - t1) * 56 - 2}" height="30"/><text class="beyaz orta" x="${sx((t1 + t2) / 2)}" y="${y + 20}">${ad}</text></g>`;
+  const neden = svg(222, "Saat çizgisinde en erken ve en geç program", [10, 11, 12, 13, 14, 15, 16].map((t) => `<path class="kesik" opacity=".45" d="M${sx(t)} 24V196"/><text class="orta kucuk-y" x="${sx(t)}" y="214">${t}.00</text>`).join("") +
+    `<path class="cizgi" d="M${sx(16)} 20V196" stroke-width="3"/><text class="sayi" x="${sx(16) - 4}" y="14" text-anchor="end">Nikâh 16.00</text>
+    <text class="kucuk-y" x="34" y="34" data-g="1-">en erken program</text>${isc(10, 12, 40, "Kuaför", "m-c", "1-")}${isc(12, 13, 40, "Yol", "a-c", "1-")}
+    <text class="kucuk-y" x="34" y="94" data-g="3-">en geç program</text>${isc(15, 16, 100, "Yol", "a-c", "3-")}${isc(13, 15, 100, "Kuaför", "m-c", "6-", ' data-kay="9-|-56,0"')}
+    <g data-g="4-5"><path class="cizgi" d="M${sx(15)} 142V128" marker-end="url(#izok)"/><text class="orta" x="${sx(15)}" y="158">kuaför en geç burada bitmeli</text></g>
+    <g data-g="7"><path class="cizgi" d="M${sx(10) + 2} 148H${sx(13) - 2}" marker-end="url(#izok)" marker-start="url(#izokk)"/><text class="sayi orta" x="${sx(11.5)}" y="168">3 saat bolluk</text></g>
+    ${isc(14, 16, 146, "Fotoğrafçı", "b-c", "8-")}`).replace("kuaför en geç burada bitmeli", "kuaför burada bitmeli");
+
   window.IZLE = [
     ...BOLUM4,
+    { id: "b5-neden", bolum: "b5", kisa: "Neden geriye?", ad: "Neden geriye gidiyoruz? (LS, LF ve bolluğun mantığı)", alt: "Günlük bir örnek; ES-LS sorularından önce izle", sayfa: "B5 s. 6–7, 10–11",
+      soru: { soru: "Nikâh saat 16.00'da. Kuaför 2 saat, yol 1 saat sürüyor. Sabah 10.00'da hazırsın. Nikâha geç kalmamak için kuaföre en geç kaçta başlamalısın?", secenekler: ["10.00", "12.00", "13.00", "14.00", "15.00"], dogru: 2 }, not: "Bu bir sınav sorusu değil; kitaptaki ES, EF, LS, LF ve bolluk kavramlarının günlük hayattaki karşılığıdır.", sahne: neden, satir: 2,
+      hesap: `<p data-g="1">en erken: 10 + 2 = 12, 12 + 1 = <b>13</b></p><p data-g="3">yol: LF = <b>16</b>, LS = 16 − 1 = <b>15</b></p><p data-g="4">kuaför: LF = yolun LS'si = <b>15</b></p><p data-g="5">kuaför: LS = 15 − 2 = ?</p><p data-g="6">kuaför: LS = 15 − 2 = <b>13</b></p><p data-g="7">bolluk = 13 − 10 = <b>3</b> saat</p><p data-g="8">LF = min (15, 14) = ?</p><p data-g="9">LF = min (15, 14) = <b>14</b></p><p data-g="10-">ES, EF: ileri &nbsp; LF, LS: geri</p>`,
+      adimlar: [
+        { s: "Nikâh saat 16'da ve saati değişmez. Önce kuaför, sonra yol var. Kuaför 2, yol 1 saat sürüyor. Sabah 10'da hazırsın." },
+        { s: "Hemen başlarsan kuaför 10 ile 12, yol 12 ile 13 arası. Baştan sona gittik ve hep <b>en erken</b> saatleri bulduk. Saat 13'te oradasın; çok erken." },
+        { s: "Şimdi başka bir soru: geç kalmadan <b>en geç</b> kaçta başlayabilirsin?", sor: { soru: "Bu hesaba nereden başlarsın?", sik: ["10'dan ileri doğru", "16'dan geriye doğru"], dogru: 1, neden: { 0: "10'dan ileri gidince en erken saatler çıkar; onu az önce yaptık. Değişmeyen saat 16." } } },
+        { s: "Sondan başla. Yol en geç 16'da bitmeli, 1 saat sürüyor: en geç 15'te çıkmalısın. Bitiş saatine <b>LF</b>, başlama saatine <b>LS</b> diyoruz." },
+        { s: "Yola 15'te çıkacaksan kuaför en geç 15'te bitmeli. Yani sonra gelenin LS'si, önce gelenin LF'si olur. Geri gitmenin bütün sırrı bu." },
+        { s: "Kuaför en geç 15'te bitiyor ve 2 saat sürüyor.", sor: { soru: "Kuaföre en geç kaçta başlamalısın?", sik: ["13", "14", "17"], dogru: 0, neden: { 1: "14'te başlarsan 16'da biter; yola vakit kalmaz.", 2: "Geri geliyoruz: süre eklenmez, çıkarılır." } } },
+        { s: "15 − 2 = 13. Kuaföre en geç 13'te başlamalısın. Cevap <b>13.00</b>." },
+        { s: "En erken 10'da, en geç 13'te başlayabiliyorsun. Aradaki 3 saat senin <b>bolluğun</b>: LS − ES. 3 saat oyalanabilirsin; nikâh yine zamanında." },
+        { s: "Peki kuaförden sonra bir de fotoğrafçı olsaydı? O da en geç 14'te başlamalı. Yol ise en geç 15'te.", sor: { soru: "Kuaför en geç kaçta bitmeli?", sik: ["14", "15"], dogru: 0, neden: { 1: "15'te biterse fotoğrafçı 14'te başlayamaz." } } },
+        { s: "İkisine de yetişmek için <b>erken olan</b> sınır geçerli: 14. Ardıl birden fazlaysa LS'lerin en küçüğünü almamızın nedeni bu." },
+        { s: "Özet: <b>ileri</b> giderken “en erken ne zaman?” diye sorarız, <b>geri</b> gelirken “en geç ne zaman?” diye. Şimdi aynı şeyi harflerle, bir proje tablosunda birlikte yapalım." },
+      ], devam: ["#birlikte/1", "Şimdi birlikte çözelim"] },
+
     { id: "b5-gantt", bolum: "b5", kisa: "Gantt toplamı", ad: "Gantt: kritik sürelerin toplamı", alt: "2025-26 Final S17", soruId: "c2025f-17", sayfa: "B5 s. 9", sahne: gantt,
       hesap: `<p data-g="1-6"><span data-g="1-">4</span><span data-g="2-"> + 8</span><span data-g="3-"> + 4</span><span data-g="5-"> + 3 + 1</span><span data-g="5-" data-gec="1200"> = <b>20</b></span></p>`,
       adimlar: [
@@ -461,9 +489,9 @@
           return hucre(f, "ES", a, { g: "0-", v: "9" }) + hucre(f, "EF", b, f === "E" ? { g: "0-", v: "2" } : { g: "0-" }) + hucre(f, "LS", c, Object.assign({}, x, { v: x.v + ",9" })) + hucre(f, "LF", d, y) + serit(f, s ? "" : "11-:kritik") +
             `<g class="hap" data-g="9-" data-gec="${i * 250}"${s ? "" : ' data-s="11-:kritik"'}><rect x="${X}" y="${Y + 79}" width="48" height="20" rx="10"/><text class="orta" x="${X + 24}" y="${Y + 94}">S = ${s}</text></g>`; }).join("") +
         ucan(9, ["E", "LS"], ["A", "LF"], "4") + ucan(9, ["E", "LS"], ["C", "LF"], "4") + ucan(9, ["E", "LS"], ["D", "LF"], "4") + ucan(5, ["C", "LS"], ["B", "LF"], "7")),
-      hesap: `<p data-g="1">LS = LF − süre</p><p data-g="2">LF = proje süresi = <b>16</b></p><p data-g="3">E: 16 − 7 = <b>9</b></p><p data-g="4">A, C, D: LF = E'nin LS'si = <b>9</b></p><p data-g="5">A: 9 − 2 = <b>7</b> &nbsp; C: 9 − 4 = <b>5</b> &nbsp; D: 9 − 1 = <b>8</b></p><p data-g="6">B: LF = min (5, 8) = ?</p><p data-g="7">B: LF = min (5, 8) = <b>5</b></p><p data-g="8">B: 5 − 5 = <b>0</b></p><p data-g="9">S = LS − ES &nbsp; A: 7 − 0 = <b>7</b> &nbsp; D: 8 − 5 = <b>3</b></p><p data-g="10">S = 0 olanlar: B, C, E</p><p data-g="11">B-C-E: 5 + 4 + 7 = <b>16</b></p><p data-g="12-">LF = LS + süre = 7 + 3 = <b>10</b></p>`,
+      hesap: `<p data-g="0">Öncülünde B yazanlar: <b>C, D</b></p><p data-g="1">LS = LF − süre</p><p data-g="2">LF = proje süresi = <b>16</b></p><p data-g="3">E: 16 − 7 = <b>9</b></p><p data-g="4">A, C, D: LF = E'nin LS'si = <b>9</b></p><p data-g="5">A: 9 − 2 = <b>7</b> &nbsp; C: 9 − 4 = <b>5</b> &nbsp; D: 9 − 1 = <b>8</b></p><p data-g="6">B: LF = min (5, 8) = ?</p><p data-g="7">B: LF = min (5, 8) = <b>5</b></p><p data-g="8">B: 5 − 5 = <b>0</b></p><p data-g="9">S = LS − ES &nbsp; A: 7 − 0 = <b>7</b> &nbsp; D: 8 − 5 = <b>3</b></p><p data-g="10">S = 0 olanlar: B, C, E</p><p data-g="11">B-C-E: 5 + 4 + 7 = <b>16</b></p><p data-g="12-">LF = LS + süre = 7 + 3 = <b>10</b></p>`,
       adimlar: [
-        { s: "ES ve EF'leri önceki çözümde bulduk; proje 16 hafta. Şimdi soru şu: her faaliyet, projeyi geciktirmeden <b>en geç</b> ne zaman yapılabilir?" },
+        { s: "ES ve EF'ler hazır; proje 16 hafta. Geri giderken <b>ardıllar</b> lazım. Tabloda yazmaz, sen bulursun: Öncül sütununda B'yi ara. C ve D satırlarında var; demek ki B'nin ardılları C ve D." },
         { s: "Alt satırdaki LS en geç başlama, LF en geç tamamlanma. Bu kez <b>sondan başa</b> gideriz ve süreyi çıkarırız: LS = LF − süre." },
         { s: "Sondan başla. E'nin ardılı yok, projenin son günü biter: LF = 16." },
         { s: "E: 16 − 7 = 9. E en geç 9'da başlamalı." },

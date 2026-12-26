@@ -108,7 +108,7 @@
       if (o.oynuyor) anlat(metin, () => { if (o.i < N - 1) git(o.i + 1, true); else durdur(); });
     };
     const bitir = () => {
-      son.innerHTML = `<div class="kutu iz-son">${api.cevapHTML}<div class="dugmeler">${api.atolyeHref ? `<a class="dugme fosfor-d" href="${api.atolyeHref}">Şimdi sen çöz (sayılar değişir)</a>` : ""}${api.sonraki ? `<a class="dugme ikincil" href="${api.sonraki.href}">Sıradaki: ${api.sonraki.ad}</a>` : ""}<a class="dugme ikincil" href="${api.listeHref}">Listeye dön</a></div></div>`;
+      son.innerHTML = `<div class="kutu iz-son">${api.cevapHTML}<div class="dugmeler">${api.atolyeHref ? `<a class="dugme fosfor-d" href="${api.atolyeHref}">${api.atolyeAd || "Şimdi sen çöz (sayılar değişir)"}</a>` : ""}${api.sonraki ? `<a class="dugme ikincil" href="${api.sonraki.href}">Sıradaki: ${api.sonraki.ad}</a>` : ""}<a class="dugme ikincil" href="${api.listeHref}">Listeye dön</a></div></div>`;
       api.bitince();
     };
     function git(i, yumusak) {
