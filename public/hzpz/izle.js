@@ -51,8 +51,9 @@
 
     { id: "b4-servqual", kisa: "SERVQUAL: beş boyut", ad: "SERVQUAL: bir otelde beş boyut", alt: "Güvenilirlik ile güvence, somut ile soyut tuzağı", sayfa: "s. 86–87",
       sahne: SVG(236, "SERVQUAL modelinin beş boyutu ve anlamları",
+        G({ g: "0" }, K(80, 50, 240, 60, "SERVQUAL", { alt: "hizmet kalitesi ölçeği", b: 20 }), ...[0, 1, 2, 3, 4].map((i) => K(90 + i * 46, 134, 36, 36, String(i + 1))), T(200, 200, "beş boyut", { c: "orta y-vurgu" })),
         ...[["Güvenilirlik", "sürekli tutarlı ve doğru sunum"], ["Güvence", "bilgi ve nezaketle güven vermek"], ["Somut unsurlar", "giyim, bakım, görünüm, fiziksel boyut"], ["Empati", "kişisel ihtiyacı anlamak, özel ilgi"], ["Tepki verme", "talebe ve şikâyete hızlı, etkili yanıt"]].map(([a, b], i) => {
-          const y = 6 + i * 45, o = { g: `${i + 1}-`, v: [`1,7`, `2,7`, `3,9`, "4", "5"][i], s: i < 2 ? "8-:sakin" : "7:silik" };
+          const y = 6 + i * 45, o = { g: `${i + 1}-`, v: [`1,7`, `2,7`, `3,9`, "4", "5"][i], };
           return G({ s: i < 2 ? "8-9:silik" : "7:silik" }, K(4, y, 128, 38, a, { g: o.g, v: o.v }), T(142, y + 24, b, { c: "", g: i === 2 ? "3-8" : o.g, gec: 350, b: 13.5 }));
         }),
         K(150, 96, 246, 38, "Soyut unsurlar", { g: "9", s: "9:tuzak;9-:ustu" })),
@@ -153,7 +154,7 @@
       sahne: SVG(232, "İçsel pazarlamadan müşteri sadakatine giden zincir",
         K(6, 10, 116, 48, ["İçsel", "pazarlama"], { g: "1-", v: "1", b: 14 }), OK("M124 34H140", { g: "2-" }), K(142, 10, 116, 48, ["Çalışan", "memnuniyeti"], { g: "2-", v: "2", b: 14 }), OK("M260 34H276", { g: "3-" }), K(278, 10, 116, 48, ["Hizmet", "kalitesi"], { g: "3-", v: "3", b: 14 }),
         OK("M336 60V92", { g: "4-" }), K(258, 94, 136, 52, ["Müşteri", "memnuniyeti"], { g: "0,4-", v: "0,4,6", b: 15 }), OK("M256 120H148", { g: "7-", v: "7" }), K(8, 94, 138, 52, ["Müşteri", "sadakati"], { g: "5-", v: "7", b: 15 }),
-        T(202, 112, "öncülü", { g: "7-", c: "orta y-dogru", b: 13 }),
+        T(202, 108, "öncülü", { g: "7-", c: "orta y-dogru", b: 13 }),
         G({ g: "8-" }, TIK(22, 172), T(40, 177, "memnun müşteri genellikle sadıktır", { c: "", b: 14 }), X(22, 204, 6), T(40, 209, "sadık müşteri her zaman memnundur", { c: "y-yanlis", b: 14 }))),
       adimlar: [
         { s: "<b>Müşteri memnuniyeti</b>: ürün ya da hizmetin beklentiyi karşılama derecesine göre yaşanan <b>tatmin duygusu</b>. Peki nereden gelir, neye götürür? Zinciri kuralım." },
@@ -174,7 +175,7 @@
   const B5 = [
     { id: "b5-surec", kisa: "Süreç nedir?", ad: "Süreç: ne değil, nasıl", alt: "Tanım ve iki bakış açısı", sayfa: "s. 106–108",
       sahne: SVG(236, "Restoran hizmetinin adımları; müşterinin ve firmanın bakışı",
-        ...["rezervasyon", "karşılama", "sipariş", "servis", "hesap"].map((t, i) => K(4 + i * 80, 12, 72, 36, t, { g: "0-", gec: i * 250, v: "1", b: i ? 12.5 : 11 }) + (i ? OK(`M${-3 + i * 80} 30H${3 + i * 80}`, { g: "1-" }) : "")),
+        ...["yer ayırma", "karşılama", "sipariş", "servis", "hesap"].map((t, i) => K(4 + i * 81, 12, 68, 36, t, { g: "0-", gec: i * 250, v: "1", b: 12 }) + (i ? OK(`M${-8 + i * 81} 30H${3 + i * 81}`, { g: "1-" }) : "")),
         K(44, 72, 140, 44, "Ne yapılıyor?", { g: "2-3", s: "2-:silik", alt: "teknik kalite" }), K(216, 72, 140, 44, "Nasıl yapılıyor?", { g: "2-3", v: "2,3", alt: "işlevsel kalite" }), X(114, 94, 16, { g: "2-3", gec: 700 }),
         T(200, 146, "çıktı tüketimi değil, süreç tüketimi", { g: "3", c: "orta y-vurgu", b: 15 }),
         G({ g: "4-5,8" }, P(70, 78, "a-c"), T(70, 132, "müşteri gözü", { c: "orta kucuk-y" }), P(330, 78, "m-c"), T(330, 132, "firma gözü", { c: "orta kucuk-y" })),
@@ -213,12 +214,13 @@
 
     { id: "b5-harita", kisa: "Akış şeması, harita", ad: "Akış şemasından hizmet haritasına", alt: "Görünürlük çizgisi ve arkasındakiler", sayfa: "s. 109–111",
       sahne: SVG(250, "Motel örneğinde akış şeması, görünürlük çizgisi ve arka plan faaliyetleri",
-        ...["otopark", "giriş", "oda", "kahvaltı", "çıkış"].map((t, i) => K(4 + i * 80, 30, 72, 34, t, { g: "1-5", gec: i * 220, v: "1", b: 13 }) + (i ? OK(`M${-3 + i * 80} 47H${3 + i * 80}`, { g: "1-5" }) : "")),
+        G({ g: "0" }, K(90, 24, 220, 42, "Süreci belgelemek"), OK("M160 68L110 116"), OK("M240 68L290 116"), K(14, 120, 176, 50, "Akış şeması", { alt: "basit" }), K(210, 120, 176, 50, "Hizmet haritası", { alt: "ayrıntılı" })),
+        ...["otopark", "giriş", "oda", "kahvaltı", "çıkış"].map((t, i) => K(4 + i * 81, 30, 68, 34, t, { g: "1-5", gec: i * 220, v: "1", b: 13 }) + (i ? OK(`M${-8 + i * 81} 47H${3 + i * 81}`, { g: "1-5" }) : "")),
         T(4, 18, "Akış şeması: basit", { g: "1", c: "kalin" }), T(4, 18, "Hizmet haritası: akış diyagramının daha karmaşık türü", { g: "2-5", c: "kalin", b: 13.5 }),
-        `<path class="gorunurluk uza" data-g="2-" d="M4 112H396"/>`, T(396, 104, "görünürlük çizgisi", { g: "2-", c: "y-vurgu", b: 13 }).replace("<text ", '<text text-anchor="end" '),
-        ...[["kayıt sistemi", 84], ["oda temizliği", 164], ["mutfak", 244]].map(([t, x], i) => K(x, 146, 74, 38, t.split(" "), { g: "3-5", gec: i * 250, v: "3", b: 12 }) + OK(`M${x + 37} 144V68`, { g: "3-5", gec: i * 250 + 200 })),
+        `<path class="gorunurluk uza" data-g="2-" d="M4 112H396"/>`, T(396, 105, "görünürlük çizgisi", { g: "2-", c: "y-vurgu", b: 12 }).replace("<text ", '<text text-anchor="end" '),
+        ...[["kayıt sistemi", 82], ["oda temizliği", 163], ["mutfak", 244]].map(([t, x], i) => K(x, 146, 74, 38, t.split(" "), { g: "3-5", gec: i * 250, v: "3", b: 12 }) + OK(`M${x + 37} 144V68`, { g: "3-5", gec: i * 250 + 200 })),
         T(4, 168, "arka plan", { g: "3-5", c: "kucuk-y" }),
-        G({ g: "5" }, `<circle class="b-c" cx="196" cy="80" r="6"/>`, T(206, 85, "hata noktası", { c: "y-yanlis", b: 12 }), `<circle class="fos" cx="100" cy="80" r="6"/>`, T(110, 85, "bekleme", { c: "kalin", b: 12 }), T(200, 214, "standartlar · iletişim kanalları · destek süreçleri", { c: "orta kalin", b: 13 })),
+        G({ g: "5" }, `<circle class="fos" cx="149" cy="32" r="7"/><circle class="b-c" cx="230" cy="32" r="7"/><circle class="fos" cx="110" cy="210" r="6"/><circle class="b-c" cx="206" cy="210" r="6"/>`, T(122, 215, "bekleme", { c: "kalin", b: 13 }), T(218, 215, "hata noktası", { c: "y-yanlis", b: 13 }), T(200, 238, "standartlar · iletişim kanalları · destek süreçleri", { c: "orta kalin", b: 13 })),
         ...[["İrtibat kişileri", 4, 8], ["Müşteri", 204, 8], ["Sistemler, operasyonel kaynak", 4, 52], ["Fiziksel kaynak, ekipman", 204, 52]].map(([t, x, y], i) => K(x, y, 192, 36, t, { g: "6-", gec: i * 350, v: "6", b: 12 })),
         K(60, 138, 280, 50, "Destek bölümü (arka ofis)", { g: "6-", v: "8", alt: "destek personeli burada" }), T(200, 218, "teknik kalite çoğunlukla buradan desteklenir", { g: "9", c: "orta y-vurgu", b: 13 })),
       adimlar: [
@@ -236,7 +238,8 @@
 
     { id: "b5-duzey", kisa: "Katılım düzeyleri", ad: "Katılım düzeyi ve tasarımın beş unsuru", alt: "Sinema, kuaför, yoga", sayfa: "s. 112–113",
       sahne: SVG(244, "Düşük, orta ve yüksek katılım düzeyleri; tasarımda beş unsur",
-        G({ g: "0-5" }, `<path class="cizgi" d="M10 196H392"/>`, ...[["Düşük", 40, "gri-c", "1", ["sinema, otobüs"], "yalnız orada olmak"], ["Orta", 86, "bolluk-c", "2,5", ["kuaför"], "bilgi, çaba, eşya"], ["Yüksek", 136, "m-c", "3", ["yoga, eğitim, sağlık,", "evlilik danışmanlığı"], "birlikte üretmek"]].map(([a, h, c, v, k, n], i) => { const x = 20 + i * 126, g = `${i + 1}-5`; return `<rect class="${c} buyu" data-g="${g}" x="${x}" y="${196 - h}" width="106" height="${h}" rx="4"/>` + K(x + 6, 196 - h - 32, 94, 27, a, { g, v }) + T(x + 53, 212, n, { g, c: "orta kucuk-y" }) + k.map((t, j) => T(x + 53, 226 + j * 13, t, { g, c: "orta kucuk-y kalin", b: 11.5 })).join(""); })),
+        G({ g: "0" }, P(200, 40, "a-c"), ...["zihinsel", "fiziksel", "duygusal"].map((t, i) => K(20 + i * 124, 100, 112, 36, t)), T(200, 164, "müşterinin koyduğu eylem ve kaynaklar", { c: "orta kucuk-y" })),
+        G({ g: "1-5" }, `<path class="cizgi" d="M10 196H392"/>`, ...[["Düşük", 40, "gri-c", "1", ["sinema, otobüs"], "yalnız orada olmak"], ["Orta", 86, "bolluk-c", "2,5", ["kuaför"], "bilgi, çaba, eşya"], ["Yüksek", 136, "m-c", "3", ["yoga, eğitim, sağlık,", "evlilik danışmanlığı"], "birlikte üretmek"]].map(([a, h, c, v, k, n], i) => { const x = 20 + i * 126, g = `${i + 1}-5`; return `<rect class="${c} buyu" data-g="${g}" x="${x}" y="${196 - h}" width="106" height="${h}" rx="4"/>` + K(x + 6, 196 - h - 32, 94, 27, a, { g, v }) + T(x + 53, 212, n, { g, c: "orta kucuk-y" }) + k.map((t, j) => T(x + 53, 226 + j * 13, t, { g, c: "orta kucuk-y kalin", b: 11.5 })).join(""); })),
         ...[["Farklılaşma", "müşteriye göre uyarlama"], ["Karmaşıklık", "faaliyet sayısı ve zorluğu"], ["Hizmet konumu", "sağlayıcı, müşteri, tarafsız yer, sanal"], ["Katılım ve etkileşim", "kanala göre de değişir"], ["Hizmetin kendisi", "süreç tabanlı ya da teknoloji tabanlı"]].map(([a, b], i) => G({ g: "6-", gec: i * 450 }, K(4, 6 + i * 46, 146, 38, a, { v: i < 2 ? "7,8" : i === 4 ? "9" : undefined, b: 13.5 }), T(158, 30 + i * 46, b, { c: "", b: 12 })))),
       adimlar: [
         { s: "Müşteri katılımı, üretim sırasında senin koyduğun <b>eylem ve kaynaklardır</b>: zihinsel, fiziksel, hatta duygusal. Üç düzeyi var." },
@@ -337,6 +340,7 @@
 
     { id: "b6-etki", kisa: "Hangi koşul ne yapar?", ad: "Detay avı: hangi koşul neyi etkiler?", alt: "Araştırma bulguları; düşük ve yüksek sıcaklık", sayfa: "s. 128–130",
       sahne: SVG(262, "Ortam koşulları ve müşteri üzerindeki etkileri",
+        G({ g: "0" }, ...["müzik", "ışık", "koku", "sıcaklık", "renk", "zemin"].map((t, i) => K(20 + (i % 3) * 124, 40 + Math.floor(i / 3) * 54, 112, 38, t)), T(200, 176, "hangisi neyi etkiler?", { c: "orta y-vurgu" })),
         ...[["klasik müzik", "ortalama harcama artar", "1"], ["loş ışık", "daha uzun kalma, daha az sağlıklı seçim", "2"], ["vanilya, tarçın", "prestij ürün tercihi, harcama artar", "3"], ["düşük sıcaklık", "duygusal karar, hazcı seçenek", "5,6"], ["yüksek sıcaklık", "bilişsel karar, fonksiyonel seçenek", "5,6"], ["sıcak renk", "güncellik algısı", "7"], ["soğuk renk", "memnuniyet", "7,9"], ["halı zemin", "ürün daha rahatlatıcı algılanır", "9"]].map(([a, b, v], i) => { const y = 4 + i * 32, g = `${[1, 2, 3, 5, 5, 7, 9, 9][i]}-`, ga = i === 3 || i === 4 ? "4-" : i === 6 ? "7-" : g; return K(4, y, 122, 27, a, { g: ga, v: i === 6 ? "9" : v, b: 13 }) + OK(`M128 ${y + 14}H150`, { g }) + T(156, y + 19, b, { g, gec: 400, c: "", b: 12.5 }) + (i === 3 || i === 4 ? T(160, y + 19, "?", { g: "4", c: "kalin", b: 15 }) : i === 6 ? T(160, y + 19, "?", { g: "7-8", c: "kalin", b: 15 }) : ""); })),
       adimlar: [
         { s: "“Garip” soruların kaynağı burası: kitabın araştırma bulguları. Sekiz eşleştirme, birer cümleyle." },

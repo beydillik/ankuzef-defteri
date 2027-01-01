@@ -28,6 +28,7 @@
 .iz-sahne .buyu { transform: scaleY(0); transform-box: fill-box; transform-origin: center bottom; transition: transform .6s ease-out, opacity .1s; }
 .iz-sahne .buyu.var { transform: scaleY(1); }
 .iz-sahne .silik { opacity: .22 !important; transition: opacity .6s; }
+.iz-sahne [data-g].silik:not(.var) { opacity: 0 !important; } /* gizli öğe, soluk olsa da görünmez */
 
 /* şebeke */
 .iz-sahne .ok { fill: none; stroke: var(--murekkep); stroke-width: 1.8; transition: stroke .4s, stroke-width .4s, opacity .45s; }
