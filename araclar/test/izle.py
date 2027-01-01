@@ -50,7 +50,7 @@ with sync_playwright() as p:
                 pg.click("[data-git='0']"); pg.click("[data-oynat]"); ilk = next(i for i, a in enumerate(f["a"]) if a); pg.wait_for_timeout(800 * ilk + 1500)
                 simdi = pg.evaluate("[...document.querySelectorAll('[data-git]')].findIndex(x => x.hasAttribute('aria-current'))")
                 if simdi != ilk: hata.append(f"{f['id']}: oynatma {simdi}. adımda, beklenen {ilk}")
-        pg.evaluate("location.hash = '#b/' + IZLE[0].bolum + '/hesap'"); pg.wait_for_timeout(300); pg.screenshot(path=f"{OUT}/{ad}-liste.png", full_page=True)
+        pg.evaluate("location.hash = '#b/' + IZLE[0].bolum + (IZLE[0].tur ? '/izle' : '/hesap')"); pg.wait_for_timeout(300); pg.screenshot(path=f"{OUT}/{ad}-liste.png", full_page=True)
         if ad == "masa": open(f"{OUT}/okunus.txt", "w").write("\n".join(dict.fromkeys(pg.evaluate("IZLE.flatMap(f => f.adimlar.map(a => IZLE_MOTOR.okunus(a.s + (a.sor ? ' ' + a.sor.soru : ''))))"))))
         if konsol: hata.append(f"{ad} konsol: {konsol[:3]}")
         ctx.close()

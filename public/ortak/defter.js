@@ -185,10 +185,13 @@
   // =====================================================================
   // KABUK: tahta menü
   // =====================================================================
-  const BOLUM_ADIM = [["ozet", "Özet"], ["kartlar", "Kavram kartları"], ["ciftler", "Karıştırılanlar"], ["formul", "Formüller"], ["hesap", "Hesap"], ["birlikte", "Birlikte çöz"], ["test", "Konu testi"], ["gozden", "Gözden Geçirelim"], ["cikmis", "Çıkmış"]];
+  const BOLUM_ADIM = [["ozet", "Özet"], ["izle", "Animasyonlu ders"], ["kartlar", "Kavram kartları"], ["ciftler", "Karıştırılanlar"], ["formul", "Formüller"], ["hesap", "Hesap"], ["birlikte", "Birlikte çöz"], ["test", "Konu testi"], ["gozden", "Gözden Geçirelim"], ["cikmis", "Çıkmış"]];
+  // film adımı: tur "ders" (konu anlatımı) ya da "cozum" (sözel soru çözümü) → "Animasyonlu ders" adımı; öbürleri (sayısal çözüm) → "Hesap"
+  const filmAdim = (f) => (f.tur ? "izle" : "hesap");
+  const dersFilmleri = (bid) => S.izle.filter((f) => f.bolum === bid && f.tur);
   function bolumAdimlari(bid) {
     const b = S.bolumler[bid];
-    const var_ = { ozet: 1, kartlar: (b.kartlar || []).length, ciftler: (b.ciftler || []).length, formul: (b.formuller || []).length, hesap: S.atolye.filter((g) => g.bolum === bid).length, birlikte: bid === bcBolum() ? 1 : 0, test: Q.konu(bid).length, gozden: Q.gozden(bid).length, cikmis: S.sorular.filter((q) => q.kaynak === "cikmis" && q.bolum === bid).length };
+    const var_ = { ozet: 1, izle: dersFilmleri(bid).length, kartlar: (b.kartlar || []).length, ciftler: (b.ciftler || []).length, formul: (b.formuller || []).length, hesap: S.atolye.filter((g) => g.bolum === bid).length, birlikte: bid === bcBolum() ? 1 : 0, test: Q.konu(bid).length, gozden: Q.gozden(bid).length, cikmis: S.sorular.filter((q) => q.kaynak === "cikmis" && q.bolum === bid).length };
     return BOLUM_ADIM.filter(([id]) => var_[id]).map(([id, ad]) => [id, ad, var_[id]]);
   }
   // ---------- Birlikte Çöz (ortak/cpm.js; yalnız dersin index.html'i yüklüyorsa) ----------
@@ -224,14 +227,14 @@
   let hesapBolumu = null; // atölyeye hangi bölümün Hesap adımından gelindi (Araçlar'dan gelindiyse null)
   function menuKonum() {
     const y = aktifYol(); const f = y.yol === "izle" && S.izle.find((x) => x.id === y.a);
-    if (f) return { yol: "b", a: f.bolum, b: "hesap", film: f.id };
+    if (f) return { yol: "b", a: f.bolum, b: filmAdim(f), film: f.id };
     const g = y.yol === "atolye" && hesapBolumu && S.atolye.find((x) => x.id === y.a);
     return g && g.bolum === hesapBolumu ? { yol: "b", a: g.bolum, b: "hesap" } : y;
   }
   function hesapBolumuGuncelle() { const y = aktifYol(); if (y.yol === "atolye" && y.a) return; const k = menuKonum(); hesapBolumu = k.yol === "b" ? k.a : null; }
 
-  function filmMenu(bid, film, cur) {
-    const st = oku("izle", {}); const f = S.izle.filter((x) => x.bolum === bid);
+  function filmMenu(bid, film, cur, adim) {
+    const st = oku("izle", {}); const f = S.izle.filter((x) => x.bolum === bid && filmAdim(x) === adim);
     return f.length ? `<ul class="alt-menu">${f.map((x) => `<li><a href="#izle/${x.id}"${cur(x.id === film)}>▶&nbsp;${x.kisa || x.ad}${st[x.id] ? '<span class="tik">✓</span>' : ""}</a></li>`).join("")}</ul>` : "";
   }
   function menuCiz() {
@@ -245,7 +248,7 @@
       if (!bo.hazir) return `<li><a href="#b/${bid}/ozet">${bAd(bid)} <span class="tik">yakında</span></a></li>`;
       const ad = adimOku(bid); const adimlar = bolumAdimlari(bid);
       return `<li><a href="#b/${bid}/ozet"${cur(aktif && false)}>${bAd(bid)}: ${kac(bo.baslik)}</a>
-        ${aktif ? `<ul class="alt-menu">${adimlar.map(([id, adi], i) => `<li><a href="#b/${bid}/${id}"${cur(b === id && !film)}>${i + 1}. ${adi}${ad[id] ? '<span class="tik">✓</span>' : ""}</a>${id === "hesap" && b === id ? filmMenu(bid, film, cur) : ""}</li>`).join("")}</ul>` : ""}</li>`;
+        ${aktif ? `<ul class="alt-menu">${adimlar.map(([id, adi], i) => `<li><a href="#b/${bid}/${id}"${cur(b === id && !film)}>${i + 1}. ${adi}${ad[id] ? '<span class="tik">✓</span>' : ""}</a>${(id === "hesap" || id === "izle") && b === id ? filmMenu(bid, film, cur, id) : ""}</li>`).join("")}</ul>` : ""}</li>`;
     }).join("")}</ul>` : "";
     const altCikmis = yolAktif.cikmis ? `<ul class="alt-menu">${sinavListesi().map((s) => `<li><a href="#cikmis/${encodeURIComponent(s)}"${cur(decodeURIComponent(a || "") === s)}>${kac(s)}</a></li>`).join("")}
       ${kapsam() === "vize" && Q.finalVize().length ? `<li><a href="#cikmis/finalvize"${cur(a === "finalvize")}>Finalde çıkmış vize soruları</a></li>` : ""}
@@ -500,7 +503,7 @@
       <div class="siradaki">${sonraki ? `<a class="dugme fosfor-d" href="#b/${bid}/${sonraki[0]}">Sıradaki adım: ${sonraki[1]}</a>` : (() => { const sb = kapsamBolumleri()[kapsamBolumleri().indexOf(bid) + 1]; return sb && S.bolumler[sb].hazir ? `<a class="dugme fosfor-d" href="#b/${sb}/ozet">Sıradaki: ${bAd(sb)}</a>` : `<a class="dugme fosfor-d" href="#cikmis">Sıradaki: 2. Çıkmış sorular</a>`; })()}</div>`;
     const cur = $(`.adimlar-serit [aria-current]`, k); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
     const s = $("#sekme");
-    ({ ozet: ozetSekme, kartlar: kartSekme, ciftler: ciftSekme, formul: formulSekme, hesap: hesapSekme, birlikte: birlikteSekme, test: testSekme, gozden: gozdenSekme, cikmis: cikmisSekme })[sekme](b, s);
+    ({ ozet: ozetSekme, izle: izleSekme, kartlar: kartSekme, ciftler: ciftSekme, formul: formulSekme, hesap: hesapSekme, birlikte: birlikteSekme, test: testSekme, gozden: gozdenSekme, cikmis: cikmisSekme })[sekme](b, s);
     if (sekme === "ozet" || sekme === "formul") adimIsaretle(bid, sekme);
   }
   function ozetHTML(b) {
@@ -591,7 +594,7 @@
 
   // ---------- hesap atölyesi ----------
   function hesapSekme(b, s) {
-    const f = S.izle.filter((x) => x.bolum === b.id);
+    const f = S.izle.filter((x) => x.bolum === b.id && !x.tur);
     if (f.length) {
       s.innerHTML = `<h3>Önce izle: İzleyerek çöz</h3>
         <p class="soluk">Her hesap türünden bir soru, adım adım ve sesli çözülür. Kritik yerde durur, cevabı senden ister. İstediğin adımı tekrar oynat.</p>
@@ -601,15 +604,21 @@
   }
   // ---------- izleyerek çöz (sahne ve oynatıcı: ortak/izle.js) ----------
   const izleSatirlari = (f) => { const st = oku("izle", {}); return f.map((x, j) => `<li><a class="satir" href="#izle/${x.id}"><span class="no">${j + 1}</span><span><span class="ad">${x.ad}</span><br><span class="alt">${x.alt || ""}</span></span><span class="sag">${st[x.id] ? "izlendi ✓" : "▶ İzle"}</span></a></li>`).join(""); };
+  function izleSekme(b, s) {
+    const f = dersFilmleri(b.id), d = f.filter((x) => x.tur === "ders"), c = f.filter((x) => x.tur === "cozum");
+    s.innerHTML = `<p class="soluk">Sesli, kısa animasyonlar. Arada durup sana soru sorar; yanlış seçersen nedenini söyler. İstediğin adıma noktalardan dön.</p>
+      ${d.length ? `<h3>Konu anlatımı</h3><ul class="satirlar">${izleSatirlari(d)}</ul>` : ""}${c.length ? `<h3>Şaşırtan çıkmış sorular, adım adım</h3><ul class="satirlar">${izleSatirlari(c)}</ul>` : ""}`;
+  }
   function izleSayfa(id) {
     const k = $("#icerik"); const x = S.izle.find((y) => y.id === id); if (!x) { location.hash = "#konu"; return; }
-    const q = x.soruId ? S.soruIndex[x.soruId] : Object.assign({ bolum: x.bolum }, x.soru);
-    const liste = `#b/${x.bolum}/hesap`; const ayni = S.izle.filter((y) => y.bolum === x.bolum); const sn = ayni[ayni.indexOf(x) + 1];
-    k.innerHTML = `<a class="geri-link" href="${liste}">← ${bAd(x.bolum)}: Hesap</a><h1>${x.ad}</h1><div id="sekme"></div>`;
+    const q = x.soruId ? S.soruIndex[x.soruId] : x.soru ? Object.assign({ bolum: x.bolum }, x.soru) : null;
+    const adim = filmAdim(x), liste = `#b/${x.bolum}/${adim}`; const ayni = S.izle.filter((y) => y.bolum === x.bolum && filmAdim(y) === adim); const sn = ayni[ayni.indexOf(x) + 1];
+    k.innerHTML = `<a class="geri-link" href="${liste}">← ${bAd(x.bolum)}: ${adim === "izle" ? "Animasyonlu ders" : "Hesap"}</a><h1>${x.ad}</h1>${q || !x.sayfa ? "" : `<p class="soluk kucuk">Kitap: ${kac(x.sayfa)}</p>`}<div id="sekme"></div>`;
+    const akil = x.akil ? `<h3>Akılda kalsın</h3><ul>${x.akil.map((m) => `<li>${m}</li>`).join("")}</ul>` : "";
     window.IZLE_MOTOR.calistir($("#sekme"), x, {
-      soruHTML: `${x.soruId ? `<div class="soru-ust">${etiketler(q)}</div>` : ""}${soruGovde(q)}<ul class="secenekler">${q.secenekler.map((o, j) => `<li><b>${HARF[j]})</b> ${o}</li>`).join("")}</ul>${x.not ? `<p class="kucuk soluk">${x.not}</p>` : ""}`,
-      cevapHTML: `<h3>Cevap ${HARF[q.dogru]}) ${q.secenekler[q.dogru]}</h3><p class="kucuk soluk">Kitap: ${kac(x.sayfa)}</p>`,
-      bitince: () => { const st = oku("izle", {}); const ilk = !st[x.id]; st[x.id] = simdi(); yaz("izle", st); if (ilk) menuCiz(); },
+      soruHTML: q ? `${x.soruId ? `<div class="soru-ust">${etiketler(q)}</div>` : ""}${soruGovde(q)}<ul class="secenekler">${q.secenekler.map((o, j) => `<li><b>${HARF[j]})</b> ${o}</li>`).join("")}</ul>${x.not ? `<p class="kucuk soluk">${x.not}</p>` : ""}` : "",
+      cevapHTML: `${q ? `<h3>Cevap ${HARF[q.dogru]}) ${q.secenekler[q.dogru]}</h3>` : ""}${akil}<p class="kucuk soluk">Kitap: ${kac(x.sayfa)}${!q && x.not ? `. ${x.not}` : ""}</p>`,
+      bitince: () => { const st = oku("izle", {}); const ilk = !st[x.id]; st[x.id] = simdi(); yaz("izle", st); if (x.tur && dersFilmleri(x.bolum).every((y) => st[y.id])) adimIsaretle(x.bolum, "izle"); if (ilk) menuCiz(); },
       atolyeHref: x.devam ? x.devam[0] : x.atolye ? "#atolye/" + x.atolye : "", atolyeAd: x.devam && x.devam[1], sonraki: sn ? { href: "#izle/" + sn.id, ad: sn.ad } : null, listeHref: liste,
     });
   }

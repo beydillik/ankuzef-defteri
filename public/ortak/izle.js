@@ -1,5 +1,5 @@
 /* ANKUZEF Defteri — İzleyerek çöz: adım adım canlandırılan, sesli soru çözümü (ortak motor)
-   Veri: <kod>/izle.js → window.IZLE = [{id, bolum, ad, kisa (menüde), alt, atolye: "üretici id", soruId | soru:{...}, etiket?, sahne, hesap, satir? (hesap satırı sayısı), adimlar:[{s, ses?, sor?}]}]
+   Veri: <kod>/izle.js → window.IZLE = [{id, bolum, ad, kisa (menüde), alt, atolye: "üretici id", soruId | soru:{...}, etiket?, tur?: "ders" (soru yok; son kartta akil: [maddeler]) | "cozum" (sözel soru), sahne, hesap?, satir? (hesap satırı sayısı), adimlar:[{s, ses?, sor?}]}]
    Sahne durumu yalnız adım numarasından hesaplanır (geri/ileri/atlama güvenli). SVG ve hesap satırlarında öznitelikler:
      data-g="2-"        bu adımlarda görünür ("3", "2-5", "4-", "1,6-")
      data-gec="850"     ileri giderken görünme gecikmesi (ms)
@@ -20,6 +20,7 @@
     .replace(/α/g, " alfa ").replace(/σ²/g, " sigma kare ").replace(/σ/g, " sigma ").replace(/μ/g, " mü ")
     .replace(/\bES\b/g, "e se").replace(/\bEF\b/g, "e fe").replace(/\bLS\b/g, "le se").replace(/\bLF\b/g, "le fe")
     .replace(/(\d|M|Ş\d)\s?[–-]\s?(?=\d|M\b|Ş)/g, "$1, ") // güzergah: 1–2–5, M-1-3-2-M
+    .replace(/SERVQUAL/g, "servkual").replace(/Grönroos/g, "Grönros")
     .replace(/√/g, " karekök ").replace(/×/g, " çarpı ").replace(/÷|\s\/\s/g, " bölü ").replace(/−/g, " eksi ").replace(/\+/g, " artı ").replace(/=/g, " eşittir ").replace(/%/g, " yüzde ")
     .replace(/([A-E])-([A-E])-([A-E])/g, "$1, $2, $3").replace(/[()"]/g, " ").replace(/\s+/g, " ").trim();
   const sentez = window.speechSynthesis;
@@ -45,9 +46,9 @@
     const o = { i: 0, tur: 0, zaman: 0, oynuyor: false, sesli: oku("ankuzef:izle-ses", true), yavas: oku("ankuzef:izle-yavas", false) };
     aktif = o; document.addEventListener("keydown", tus);
     kok.innerHTML = `
-      <section class="iz" aria-label="Soru çözümü">
-        <details class="kutu iz-soru" open><summary>Soru</summary>${api.soruHTML}</details>
-        <div class="iz-sahne">${film.sahne}<div class="iz-hesap" aria-hidden="true"${film.satir ? ` style="min-height:calc(${film.satir} * 1.25em + 12px)"` : ""}>${(film.hesap || "").replace(/(<p[^>]*>)(.*?)<\/p>/g, (_, a, ic) => a + ic.split(" &nbsp; ").map((x) => `<span class="iz-tek">${x}</span>`).join(" ") + "</p>")}</div></div>
+      <section class="iz" aria-label="${api.soruHTML ? "Soru çözümü" : "Animasyonlu ders"}">
+        ${api.soruHTML ? `<details class="kutu iz-soru" open><summary>Soru</summary>${api.soruHTML}</details>` : ""}
+        <div class="iz-sahne">${film.sahne}${film.hesap ? `<div class="iz-hesap" aria-hidden="true"${film.satir ? ` style="min-height:calc(${film.satir} * 1.25em + 12px)"` : ""}>${film.hesap.replace(/(<p[^>]*>)(.*?)<\/p>/g, (_, a, ic) => a + ic.split(" &nbsp; ").map((x) => `<span class="iz-tek">${x}</span>`).join(" ") + "</p>")}</div>` : ""}</div>
         <div class="iz-noktalar" role="group" aria-label="Adımlar">${film.adimlar.map((a, j) => `<button type="button" data-git="${j}" class="${a.sor ? "soru-n" : ""}" aria-label="Adım ${j + 1}${a.sor ? " (senin sıran)" : ""}"></button>`).join("")}</div>
         <div class="iz-anlatim" aria-live="polite"></div>
         <div class="iz-dugmeler">
@@ -116,7 +117,7 @@
       const ileriMi = i === o.i + 1; o.i = i;
       const a = film.adimlar[i];
       const sd = $(".iz-soru", kok);
-      if (i > 0 && sd.open) { // soru kapanınca sayfa kısalır; sahne üst çubuğun altında kalsın
+      if (i > 0 && sd && sd.open) { // soru kapanınca sayfa kısalır; sahne üst çubuğun altında kalsın
         sd.open = false; window.scrollTo({ top: Math.max(0, sd.getBoundingClientRect().top + window.scrollY - 70) });
       }
       uygula(yumusak !== false && ileriMi);

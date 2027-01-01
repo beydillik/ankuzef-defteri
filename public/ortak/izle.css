@@ -115,3 +115,14 @@
 .iz-sahne .dugum ellipse, .iz-sahne .dugum rect { fill: var(--yuzey); stroke: var(--murekkep); stroke-width: 2; transition: fill .4s; }
 .iz-sahne .dugum.kume rect { fill: var(--murekkep); }
 .iz-sahne .dugum.kazanan ellipse { fill: var(--dogru-zemin); stroke: var(--dogru); stroke-width: 3; } .iz-sahne .dugum.kazanan rect { fill: var(--dogru); stroke: var(--dogru); }
+
+/* sözel dersler: kart, kişi, görünürlük çizgisi, üstü çizili tuzak (Hizmet Pazarlaması) */
+.iz-sahne .hucre.kart.koyu rect { fill: var(--murekkep); } .iz-sahne .hucre.kart.koyu text { fill: var(--yuzey); }
+.iz-sahne .hucre.isik text.kucuk-y { fill: #1f2a44; }
+.iz-sahne .hucre.kart.tuzak rect { fill: var(--yanlis-zemin); stroke: var(--yanlis); stroke-width: 2; } .iz-sahne .hucre.kart.tuzak text { fill: var(--yanlis); }
+.iz-sahne .hucre.kart.ustu text { text-decoration: line-through; }
+.iz-sahne .kisi { transition: opacity .5s; } .iz-sahne .kisi.isik circle, .iz-sahne .kisi.isik path { stroke: var(--fosfor-koyu); stroke-width: 3; }
+.iz-sahne svg .y-vurgu { fill: var(--vurgu); font-weight: 700; } .iz-sahne svg .y-dogru { fill: var(--dogru); font-weight: 700; } .iz-sahne svg .y-yanlis { fill: var(--yanlis); font-weight: 700; } .iz-sahne svg .kalin { font-weight: 700; }
+.iz-sahne .gorunurluk { stroke: var(--vurgu); stroke-width: 2.6; stroke-dasharray: 9 6; fill: none; }
+.iz-sahne .carpi { stroke: var(--yanlis); stroke-width: 3.4; fill: none; stroke-linecap: round; } .iz-sahne .tamam-i { stroke: var(--dogru); stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.iz-sahne .sekil { fill: var(--kagit); stroke: var(--murekkep); stroke-width: 1.5; } .iz-sahne .cam { fill: var(--vurgu); fill-opacity: .22; stroke: var(--murekkep); stroke-width: 1; }
