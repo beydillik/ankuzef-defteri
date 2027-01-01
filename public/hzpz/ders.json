@@ -115,13 +115,13 @@
   "cikmis_2025_guz_vize.json",
   "cikmis_2025_guz_final.json",
   "gozden.json",
-  "tahmin_t1.json",
-  "tahmin_t2.json",
   "tahmin_k1.json",
   "tahmin_k2.json",
   "tahmin_k3.json",
   "tahmin_f1.json",
-  "tahmin_f2.json"
+  "tahmin_f2.json",
+  "tahmin_t1.json",
+  "tahmin_t2.json"
  ],
  "cikmisNot": "Ders 2024-25'te AYBS401 Dijital Pazarlama adıyla veriliyordu. O yılın Vize, Final ve Bütünleme sınavları (E-CRM, Web 2.0, e-ticaret, remarketing) bu kitapta yok; eklenmedi."
 }

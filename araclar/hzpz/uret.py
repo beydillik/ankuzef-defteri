@@ -10,7 +10,7 @@ from gozden import GOZDEN, ADET
 from tahmin import DENEMELER as DENEMELER_VIZE
 from tahmin_final import DENEMELER_FINAL
 from tahmin_komisyon import DENEMELER_KOMISYON
-DENEMELER = DENEMELER_VIZE + DENEMELER_KOMISYON + DENEMELER_FINAL
+DENEMELER = DENEMELER_KOMISYON + DENEMELER_FINAL + DENEMELER_VIZE
 
 # (id, no, başlık, sayfalar, hazır mı, sayfa aralığı)
 BOLUM_LISTE = [
