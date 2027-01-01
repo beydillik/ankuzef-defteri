@@ -5,6 +5,8 @@
 <style>body{background:var(--kagit)!important;color:var(--murekkep);padding:6px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.g figure{margin:0}.iz-sahne *{transition:none!important;animation:none!important}figcaption{font-size:11px}</style></head><body><script>
 const P = new URLSearchParams(location.search); if (P.get("t")) document.documentElement.dataset.tema = P.get("t");
 const icinde = (ar, i) => ar.split(",").some((p) => { const m = p.trim().match(/^(\d+)(-(\d*))?$/); const a = +m[1]; return i >= a && i <= (m[2] ? (m[3] ? +m[3] : 1e9) : a); });
+setTimeout(() => {
 (P.get("f") || "").split(",").forEach((id) => { const f = IZLE.find((x) => x.id === id); const d = document.createElement("div"); d.setAttribute("aria-hidden", "true"); d.innerHTML = `<b>${f.id}: ${f.ad}</b><div class="g">${f.adimlar.map((a, i) => `<figure><div class="iz-sahne" data-i="${i}">${f.sahne.replaceAll("hzok", "hzok" + f.id + i)}</div><figcaption>${i}${a.sor ? " ?" : ""}</figcaption></figure>`).join("")}</div>`; document.body.append(d); });
 document.querySelectorAll(".iz-sahne").forEach((s) => { const i = +s.dataset.i; s.querySelectorAll("[data-g],[data-v],[data-s],[data-kay]").forEach((e) => { const d = e.dataset; if (d.g) e.classList.toggle("var", icinde(d.g, i)); if (d.v) e.classList.toggle("isik", icinde(d.v, i)); if (d.s) d.s.split(";").forEach((p) => { const [a, c] = p.split(":"); e.classList.toggle(c, icinde(a, i)); }); if (d.kay) { const [a, t] = d.kay.split("|"), [x, y] = t.split(","); e.style.transform = icinde(a, i) ? `translate(${x}px, ${y}px)` : ""; } }); });
+}, 2500); // gecikme: sayfa açılışındaki metin dökümü kısa kalsın
 </script></body></html>
