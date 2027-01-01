@@ -112,6 +112,12 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - Kurallar: bir adım = bir işlem; sayının nereden geldiği sahnede gösterilir (fosfor, uçan sayı). En çok hata yapılan 1–2 adımda `sor`: her yanlış şıkkın nedeni yazılır. Anlatım en çok ~35 kelime; formül okunuşu belirsizse `ses` ver. Son adım cevap ya da sınav tuzağı. `atolye` aynı türün üreticisine bağlanır (yoksa üretici ekle).
 - Ses tarayıcının ücretsiz Türkçe sesi; Türkçe ses yoksa yazıyla ilerler.
 - Test: `python3 araclar/test/izle.py <ekran klasörü> [ders] [bölüm]`, `python3 araclar/test/menu.py`; telefon görüntülerine tek tek bak.
+### D2b. Animasyonlu ders (sözel dersler)
+- `izle.js`'teki filme `tur: "ders"` (konu anlatımı, sonunda `akil: [3 madde]`, soru yok) ya da `tur: "cozum"` (çıkmış sözel sorunun şık şık çözümü, `soruId`) verilirse bölümde Özet'ten sonra "Animasyonlu ders" adımı açılır (`#b/<bölüm>/izle`); `tur`'suz filmler "Hesap" adımında kalır.
+- Kurallar: bir adım = bir fikir, en çok ~35 kelime; film başına 1–2 `sor`, her yanlış şıkkın `neden`i; son adım sınav tuzağı. Günlük örnek bizimse notta yazılır, tanım ve liste kitaptan. İlk adımın sahnesi boş kalmasın.
+- Çizim yardımcıları `public/hzpz/izle.js` başında (K kart, SERIT, P kişi, OK ok, X, TIK, `eleme()` şık eleme tablosu).
+- Test (tarayıcısız): `node araclar/test/izle_statik.js <ders>` (yapı, taşma, çakışma). Gözle: `araclar/test/izle_foto.html`'i geçici olarak `public/<ders>/_foto.html`'e kopyala, `?f=<id>,<id>` ile aç, bütün adımları yan yana gör; bitince sil.
+
 ### D3. Birlikte Çöz (CPM: ES, EF, LS, LF, bolluk, kritik yol)
 - Neden var: Şengül animasyonu anlayıp normal soruda takıldı; animasyonda şebeke, ES/EF ve ardıllar hazırdı, soruda yalnız öncül tablosu var. Ders: anlatım, sorunun geldiği biçimden (tablodan) başlamalı ve destek kademeli azalmalı.
 - Yerler (hepsi aynı ad): sol menü en üst, ders ana sayfasında ilk kart, bölümün "Birlikte çöz" adımı, tablolu CPM sorularının altındaki düğme (çözücü sorudan çıkmadan altında açılır; süreli denemede yalnız sonuçta).
@@ -144,3 +150,4 @@ Temalar: Defter (varsayılan: tahta menü + açık defter sayfası; cihaz koyu m
 - Test: `python3 araclar/test/akis_hzpz.py <ekran klasörü>` (çıkmış vize/final ve Gözden Geçirelim 100, deneme, telefon + koyu tema, taşma, konsol).
 - Bölümler ayrı dosyalarda (`araclar/hzpz/b1.py` …), `bolumler.py` bunları toplar; yarım bölüm `hazir=False` iken JSON yazılmaz, parça parça gönderilebilir.
 - Altı bölüm hazır (her biri özet, ~28–31 kart, 7 çift, 14 konu testi; `b1.py`…`b6.py`). Tahminler: vize `tahmin.py` (t1, t2: B1 7 / B2 7 / B3 6), final `tahmin_final.py` (f1, f2: B1 1 / B4 7 / B5 7 / B6 5); `uret.py` dağılımı id önekine göre denetler. Gerçek 2025-26 sınavlarında öncüllü soru yoktu; konu testi ve tahminlerde ~%25 öncüllü var (Kemal'e soruldu, cevap bekleniyor). Önizleme `https://taslak--ankuzef-defteri.netlify.app/hzpz/`. Kalan: yeni çıkmış sınav gelince ekle (bütünleme dahil).
+- Animasyonlu ders: B4 7, B5 5, B6 5 konu anlatımı; 2025-26 Final'den 7 soru çözümü (S1, S7, S10, S12, S16, S18, S19). B1–3 için yalnız S7. Sırada: Kemal'in kendi vize soruları gelince çıkmışlara ekle ve o tarzda detay soruları yaz.
