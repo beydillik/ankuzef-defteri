@@ -1,0 +1,359 @@
+{
+ "kaynak": "tahmin",
+ "deneme": "k2",
+ "ad": "Komisyon tarzı final 2",
+ "sorular": [
+  {
+   "soru": "Hizmetlerin temel özellikleri ve açıklamalarına ilişkin aşağıdaki eşleştirmelerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Değişkenlik / Kalite kimin, ne zaman, nerede sunduğuna göre değişir",
+    "Dayanıksızlık / Satılmayan kapasite kayıp gelirdir",
+    "Soyutluk / Görülemez ve dokunulamaz",
+    "Heterojenlik / Gelecekte kullanılmak üzere depolanamaz",
+    "Ayrılmazlık / Üretim ve tüketim aynı anda gerçekleşir"
+   ],
+   "dogru": 3,
+   "aciklama": "Depolanamamak dayanıksızlıktır (stoklanamama). Heterojenlik değişkenliğin diğer adıdır.",
+   "sayfa": "s. 11–12",
+   "bolum": "b1",
+   "eleme": "Aynı özelliğin iki adı şıklarda yan yana: heterojenlik = değişkenlik. İkisinin açıklaması farklıysa biri yanlıştır.",
+   "sabitSik": true,
+   "id": "k2-01"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi tüketicilerin tüketim sürecinde üstlendiği rollerden <u>değildir?</u>",
+   "secenekler": [
+    "Kullanıcı",
+    "Denetleyici",
+    "Başlatıcı",
+    "Etkileyici",
+    "Satın alıcı"
+   ],
+   "dogru": 1,
+   "aciklama": "Beş rol: başlatıcı, etkileyici, karar verici, satın alıcı, kullanıcı.",
+   "sayfa": "s. 88",
+   "bolum": "b4",
+   "eleme": "Olayı sırayla canlandır: biri başlatır, biri etkiler, biri karar verir, biri alır, biri kullanır. Denetleyene sıra gelmiyor.",
+   "sabitSik": true,
+   "id": "k2-02"
+  },
+  {
+   "soru": "SERVQUAL modelinin boyutlarıyla ilgili aşağıdaki eşleştirmelerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Güvence / Hizmetin sürekli tutarlı ve doğru sunulması",
+    "Somut unsurlar / Çalışanların giyim tarzı ve genel görünümü",
+    "Empati / Kişisel ihtiyaçları anlamak ve özel ilgi göstermek",
+    "Güvenilirlik / Hizmetin tutarlılığı ve doğruluğu",
+    "Tepki verme / Talep ve şikâyetlere zamanında yanıt vermek"
+   ],
+   "dogru": 0,
+   "aciklama": "Tutarlı ve doğru sunum güvenilirliktir; güvence, bilgi ve nezakete dayanarak güven vermektir.",
+   "sayfa": "s. 86–87",
+   "bolum": "b4",
+   "eleme": "İki şıkta aynı açıklama var (tutarlı, doğru); yanlış olan o ikisinden biridir. Yarı yarıya bile tahmin edebilirsin.",
+   "sabitSik": true,
+   "id": "k2-03"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi kitapta algılamayı etkileyen faktörler arasında <u>yer almaz?</u>",
+   "secenekler": [
+    "Renk",
+    "Tat",
+    "Koku",
+    "Ses",
+    "Fiyat"
+   ],
+   "dogru": 4,
+   "aciklama": "Kitapta ihtiyaçlar dışında algılamayı etkileyen faktörler olarak renk, tat, dokunma, koku ve ses sayılır.",
+   "sayfa": "s. 90",
+   "bolum": "b4",
+   "eleme": "Listenin hepsi duyu organıyla ilgili; fiyat duyulmaz.",
+   "sabitSik": true,
+   "id": "k2-04"
+  },
+  {
+   "soru": "“Kişiye özgü bir ilgi, uyarılma ve motivasyon halidir.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Algılama",
+    "Öğrenme",
+    "Tutum",
+    "Güdü",
+    "İlgilenim"
+   ],
+   "dogru": 4,
+   "aciklama": "İlgilenimin kitaptaki tanımı. Aynı ürün için her bireyin ilgilenim düzeyi farklı olabilir.",
+   "sayfa": "s. 90",
+   "bolum": "b4",
+   "eleme": "\"Motivasyon\" sözcüğü güdüye çeker; güdü harekete geçiren etkendir, \"hal\" değildir. \"İlgi\" ile \"ilgilenim\" aynı kökten.",
+   "sabitSik": true,
+   "id": "k2-05"
+  },
+  {
+   "soru": "Kültür ve ilgili kavramlar açısından aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Değerler, hangi davranışların iyi hangilerinin kötü olduğunu belirtir.",
+    "Gelenekler, yaptırım gücü olan kurallar topluluğudur.",
+    "Kültür, toplumların ortak sahip olduğu davranışlardır.",
+    "Kültürel değerler, normlar aracılığıyla tüketici davranışını etkiler.",
+    "Gelenekler, bir toplumda sözel olmayan davranışlardır."
+   ],
+   "dogru": 1,
+   "aciklama": "Yaptırım gücü olan kurallar normlardır. Gelenekler sözel olmayan davranışlardır.",
+   "sayfa": "s. 91",
+   "bolum": "b4",
+   "eleme": "Gelenek iki şıkta, iki ayrı tanımla geçiyor; biri yanlış olmak zorunda.",
+   "sabitSik": true,
+   "id": "k2-06"
+  },
+  {
+   "soru": "",
+   "secenekler": [
+    "Yalnız I",
+    "I ve II",
+    "I ve III",
+    "II ve III",
+    "I, II ve III"
+   ],
+   "dogru": 2,
+   "aciklama": "II yanlış: sadık müşteriler her zaman memnuniyet duymayabilir; memnun müşteriler ise genellikle sadık olma eğilimindedir.",
+   "sayfa": "s. 95–96",
+   "onculler": [
+    "Müşteri memnuniyeti, müşteri sadakatinin öncülüdür.",
+    "Sadık müşteriler hizmet sürecinden her zaman memnundur.",
+    "Sadık müşteriler hizmeti başkalarına tavsiye etme eğilimindedir."
+   ],
+   "kok": "Müşteri sadakatine ilişkin doğru ifadelerin tamamı aşağıdakilerden hangisinde yer almaktadır?",
+   "bolum": "b4",
+   "eleme": "\"Her zaman\" gibi kesin sözlü öncülü önce sına. II düşünce geriye Yalnız I ile I ve III kalır.",
+   "sabitSik": true,
+   "id": "k2-07"
+  },
+  {
+   "soru": "Müşteri bağlılığını artırmada insan unsuruyla ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "İçsel pazarlama stratejileri yalnızca dış müşterilere yöneliktir.",
+    "Çalışanların bilgi, tutum ve profesyonelliği bağlılığı pekiştirir.",
+    "Etkili iletişim, empati ve müşteri ihtiyaçlarına duyarlılık bağlılığı güçlendirir.",
+    "İçsel pazarlama, hizmet işletmesinin marka imajını ve değerini artırır.",
+    "Çalışanların motivasyon ve tatmini hizmet kalitesini olumlu etkiler."
+   ],
+   "dogru": 0,
+   "aciklama": "İçsel pazarlama çalışanlara yöneliktir: onların motivasyonunu ve tatminini artırır.",
+   "sayfa": "s. 97",
+   "bolum": "b4",
+   "eleme": "\"İçsel\" ile \"dış müşteri\" aynı cümlede; \"yalnızca\" da kesinlik işareti.",
+   "sabitSik": true,
+   "id": "k2-08"
+  },
+  {
+   "soru": "Yöneticilerin bir hizmet sürecini doğru anlaması için değerlendirmesi önemli olan sorular arasında aşağıdakilerden hangisi <u>yer almaz?</u>",
+   "secenekler": [
+    "Kim tarafından yapılması gerekiyor?",
+    "Ne yapılması gerekiyor?",
+    "Rakipler bunu ne kadara yapıyor?",
+    "Müşteri buna nasıl tepki veriyor?",
+    "Nasıl yapılması gerekiyor?"
+   ],
+   "dogru": 2,
+   "aciklama": "Üç maddelik liste: ne yapılması gerekiyor; nasıl ve kim tarafından; müşteri nasıl tepki veriyor.",
+   "sayfa": "s. 107",
+   "bolum": "b5",
+   "eleme": "Ne, nasıl, kim ve müşteri tamam; maliyet ve rakip listede yok.",
+   "sabitSik": true,
+   "id": "k2-09"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi kendi kendine hizmetin (self-servis) müşteriye muhtemel katkılarından biri <u>değildir?</u>",
+   "secenekler": [
+    "Erişimi kolaylaştırması",
+    "Kontrol algısını artırması",
+    "Hizmetin hızını artırması",
+    "Para tasarrufu sağlaması",
+    "Yüz yüze etkileşimi artırması"
+   ],
+   "dogru": 4,
+   "aciklama": "Self-servisin müşteriye katkısı hız, kontrol algısı, para tasarrufu ve erişimdir. Yüz yüze etkileşimi sınırlaması zorluklar sütunundadır.",
+   "sayfa": "s. 116",
+   "bolum": "b5",
+   "eleme": "Makineyle hizmet alınca yüz yüze temas azalır; mantıkla bulunur. Yabancı şık \"zorluklar\" sütunundan ters çevrilip alınmış.",
+   "sabitSik": true,
+   "id": "k2-10"
+  },
+  {
+   "soru": "“Firmaların hizmetlerinin bir kısmını bir paket hâline getirerek bu hizmet grubuna tek bir fiyat belirlemesi anlamına gelir.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Hizmetlerin bir araya toplanması",
+    "Hizmet haritalama",
+    "Doğrudan hizmet",
+    "Değer katmayan adımların kaldırılması",
+    "Dinamik fiyatlama"
+   ],
+   "dogru": 0,
+   "aciklama": "Hizmetlerin bir araya toplanması (paket): önceden tanımlanmış bir müşteri bölümüne tek fiyatla sunulur.",
+   "sayfa": "s. 117",
+   "bolum": "b5",
+   "eleme": "\"Fiyat\" sözcüğü dinamik fiyatlamaya çeker; anahtar sözcük \"paket\".",
+   "sabitSik": true,
+   "id": "k2-11"
+  },
+  {
+   "soru": "Hizmet süreci tasarımında dikkate alınan unsurlarla ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Katılım düzeyi aynı hizmette kanaldan kanala değişebilir.",
+    "Hizmetler süreç tabanlı veya teknoloji tabanlı olabilir.",
+    "İnternet bankacılığı teknoloji tabanlı hizmete örnektir.",
+    "Farklılaşma arttıkça sürecin karmaşıklığı azalır.",
+    "Süreç tabanlı hizmetlerde insan ve etkileşim sayısı fazladır."
+   ],
+   "dogru": 3,
+   "aciklama": "Farklılaşma arttıkça faaliyet sayısı, dolayısıyla karmaşıklık artar.",
+   "sayfa": "s. 112–113",
+   "bolum": "b5",
+   "eleme": "Yön bildiren sözcüğe (artar, azalır) bak: her müşteriye göre uyarlamak işi basitleştirmez.",
+   "sabitSik": true,
+   "id": "k2-12"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi nesnelerin işlendiği somut hizmetlerden (sahiplik işleme) <u>değildir?</u>",
+   "secenekler": [
+    "Yük taşımacılığı",
+    "Yolcu taşımacılığı",
+    "Tamir ve bakım",
+    "Kuru temizleme",
+    "Peyzaj"
+   ],
+   "dogru": 1,
+   "aciklama": "Yolcu taşımacılığı kişi işlemedir; yük taşımacılığı sahiplik işlemedir.",
+   "sayfa": "s. 108",
+   "bolum": "b5",
+   "eleme": "Taşımacılık iki sınıfta da var: yük eşya, yolcu insan. Benzer iki şıktan biri cevaptır.",
+   "sabitSik": true,
+   "id": "k2-13"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi Grönroos'un hizmet süreci modelinde sistemin etkileşimli bölümündeki kaynaklardan biri <u>değildir?</u>",
+   "secenekler": [
+    "Fiziksel kaynaklar ve ekipmanlar",
+    "Arka ofis destek personeli",
+    "İrtibat kişileri",
+    "Sistemler ve operasyonel kaynaklar",
+    "Müşteriler"
+   ],
+   "dogru": 1,
+   "aciklama": "Etkileşimli bölüm dört parçadır: irtibat kişileri, müşteriler, sistemler ve operasyonel kaynaklar, fiziksel kaynaklar ve ekipman. Arka ofis görünürlük çizgisinin gerisindedir.",
+   "sayfa": "s. 111",
+   "bolum": "b5",
+   "eleme": "\"Arka\" görünmeyen taraftır. Bölüm sonu sorusu da bunu sormuş; final için güçlü aday.",
+   "sabitSik": true,
+   "id": "k2-14"
+  },
+  {
+   "soru": "",
+   "secenekler": [
+    "Yalnız II",
+    "I ve II",
+    "I ve III",
+    "II ve III",
+    "I, II ve III"
+   ],
+   "dogru": 3,
+   "aciklama": "I yanlış: sahiplik işlemede üretim ve tüketim genellikle eşanlı gerçekleşmez (arabanı bırakıp gidersin).",
+   "sayfa": "s. 109",
+   "onculler": [
+    "Sahiplik işlemede üretim ve tüketim genellikle eşanlı gerçekleşir.",
+    "Zihinsel uyaran işlemede güçlü etik standartlar veya dikkatli gözetim gereklidir.",
+    "Bilgi işlemede ağırlıklı olarak teknolojiden yararlanılır."
+   ],
+   "kok": "Hizmet süreci türlerine ilişkin doğru ifadelerin tamamı aşağıdakilerden hangisinde yer almaktadır?",
+   "bolum": "b5",
+   "eleme": "Öncülü örnekle sına: kuru temizlemede müşteri orada değil. I düşünce Yalnız II ile II ve III kalır.",
+   "sabitSik": true,
+   "id": "k2-15"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi Bitner'in fiziksel çevre için belirttiği unsurlardan <u>değildir?</u>",
+   "secenekler": [
+    "Eserler",
+    "Mekânsal düzen ve işlevsellik",
+    "İşaretler ve semboller",
+    "Ortam koşulları",
+    "Hizmetin fiyatı"
+   ],
+   "dogru": 4,
+   "aciklama": "Bitner üç unsur sayar: ortam koşulları; mekânsal düzen ve işlevsellik; işaretler, semboller ve eserler. Fiyat, fiziksel kanıtın altı temel unsurundandır.",
+   "sayfa": "s. 126",
+   "bolum": "b6",
+   "eleme": "Aynı sayfada iki liste var: Bitner'in üçlüsü çevreyle, altılı liste bütün kanıtla ilgili.",
+   "sabitSik": true,
+   "id": "k2-16"
+  },
+  {
+   "soru": "Hizmet markası ve paketli mal markası açısından aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Hizmetler paketleme ve etiketleme gibi somutluktan yoksundur.",
+    "Hizmet sunumunda performans değişkenliği vardır.",
+    "Hizmetlerde ürünün kendisi, paketli mallarda şirket ana markadır.",
+    "Soyutluk ve ortak üretim hizmet markası oluşturmayı zorlaştırır.",
+    "Hizmet markası oluşturmak ürün markası oluşturmaktan daha zordur."
+   ],
+   "dogru": 2,
+   "aciklama": "Tam tersi: paketli mallarda ürün, hizmetlerde şirketin kendisi ana markadır.",
+   "sayfa": "s. 131",
+   "bolum": "b6",
+   "eleme": "İki sütunlu karşılaştırmada önce yer değiştirme ara; vizenin 12. sorusu (mallar standart, hizmetler değişken) aynı oyundu.",
+   "sabitSik": true,
+   "id": "k2-17"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi şirket imajının bileşenlerinden <u>değildir?</u>",
+   "secenekler": [
+    "Toplumla bağ kurmak",
+    "Olanlar hakkında şeffaf bilgilendirme yapmak",
+    "İyi yönetilmek",
+    "Markanın sıradışı düşünmesi",
+    "Başarılı olmak"
+   ],
+   "dogru": 3,
+   "aciklama": "Sıradışı düşünmek marka imajının bileşenidir (güncel, yaratıcı, sıradışı, sıcak ve katılımcı). Şirket imajı: toplumla bağ, iyi yönetim, şeffaflık, başarı.",
+   "sayfa": "s. 131",
+   "bolum": "b6",
+   "eleme": "Marka imajı kişilik gibidir (yaratıcı, sıcak); şirket imajı kurum gibidir (yönetim, şeffaflık).",
+   "sabitSik": true,
+   "id": "k2-18"
+  },
+  {
+   "soru": "“Müşterilerin bir hizmet markasını değerlendirirken kullandıkları tüm marka çağrışımlarını kapsar.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Marka imajı",
+    "Hizmet ortamı",
+    "Marka kanıtları",
+    "Kurumsal imaj",
+    "Havalılık"
+   ],
+   "dogru": 2,
+   "aciklama": "Marka kanıtlarının tanımı; marka adı, fiyat/performans, ana hizmet, çalışan hizmeti, hizmet ortamı, duygular ve imaj uyumundan oluşur.",
+   "sayfa": "s. 133",
+   "bolum": "b6",
+   "eleme": "\"Tüm çağrışımlar\" en geniş kavramı ister; imaj ve ortam bunun parçalarıdır.",
+   "sabitSik": true,
+   "id": "k2-19"
+  },
+  {
+   "soru": "Fiziksel kanıtların temel unsurlarından hizmetin fiyatı ve marka ile ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Düşük fiyat genellikle üstün hizmet kalitesiyle ilişkilendirilir.",
+    "Fiyat, hizmetin kalitesine dair müşteriye ipucu sunar.",
+    "Güçlü marka parasal, sosyal ve güvenlik risklerini azaltır.",
+    "Güçlü marka müşterinin işletmeye güvenini artırır.",
+    "Marka hizmete somutluk katar."
+   ],
+   "dogru": 0,
+   "aciklama": "Yüksek fiyat üstün kaliteyle; düşük fiyat ortalama veya düşük kaliteyle ilişkilendirilir.",
+   "sayfa": "s. 127",
+   "bolum": "b6",
+   "eleme": "Tek sözcük değişmiş (yüksek → düşük); cümlenin geri kalanı kitaptan. Sıfatları tek tek oku.",
+   "sabitSik": true,
+   "id": "k2-20"
+  }
+ ]
+}

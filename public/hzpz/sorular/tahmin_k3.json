@@ -1,0 +1,359 @@
+{
+ "kaynak": "tahmin",
+ "deneme": "k3",
+ "ad": "Komisyon tarzı final 3",
+ "sorular": [
+  {
+   "soru": "Hizmet tüketiminin aşamalarına ilişkin aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Müşteri hizmeti karşılaşma aşamasında deneyimler ve tüketir.",
+    "İhtiyaç farkındalığı satın alma öncesi aşamadadır.",
+    "Satın alma kararı verme satın alma öncesi aşamadadır.",
+    "Arkadaşlara tavsiye etme niyeti karşılaşma sonrasında belirlenir.",
+    "Hizmet performansının değerlendirilmesi satın alma öncesi aşamadadır."
+   ],
+   "dogru": 4,
+   "aciklama": "Performansın değerlendirilmesi karşılaşma sonrası aşamadadır. Satın alma öncesinin dört adımı: ihtiyaç, bilgi arama, alternatifler, karar.",
+   "sayfa": "s. 14",
+   "bolum": "b1",
+   "eleme": "Henüz almadığın hizmetin performansını değerlendiremezsin. \"Alternatiflerin değerlendirilmesi\" ile karıştırma.",
+   "sabitSik": true,
+   "id": "k3-01"
+  },
+  {
+   "soru": "Tüketici davranışlarının incelenmesiyle ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Çevresel ve toplumsal etkiler dışsal faktörlerdendir.",
+    "Tüketicinin konumu ve duyguları içsel faktörlerdendir.",
+    "Tüketici davranışı dinamik bir bilim dalıdır.",
+    "Sosyoloji, psikoloji, antropoloji ve ekonomiden faydalanılır.",
+    "Tüketicinin ruh hali dışsal bir faktördür."
+   ],
+   "dogru": 4,
+   "aciklama": "İçsel faktörler tüketicinin ruh hali, konumu ve duygularıdır; dışsal faktörler çevresel ve toplumsal etkilerdir.",
+   "sayfa": "s. 88",
+   "bolum": "b4",
+   "eleme": "Ruh hali kişinin içindedir; \"dışsal\" ile yan yana duramaz. \"Konum\"un içsel sayılması tuhaf gelir ama kitabın sözüdür.",
+   "sabitSik": true,
+   "id": "k3-02"
+  },
+  {
+   "soru": "Geniş anlamda insan faktörünün hizmet teklifi üzerindeki etkisiyle ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Diğer müşteriler hizmetin nihai kalitesini etkileyebilir.",
+    "Personel yalnızca hizmetin tesliminde ön saflarda yer alır.",
+    "Bire bir hizmetlerde personel, hizmet teklifinin en önemli unsuru olabilir.",
+    "Hizmeti aynı anda tüketen diğer insanlar hizmetin imajına katkıda bulunur.",
+    "Müşteriler hizmet sürecinde ortak üretici rolü üstlenebilir."
+   ],
+   "dogru": 1,
+   "aciklama": "Personel yalnız ön safta değil, müşteriden uzak üretim aşamalarında da önemli katkı verir.",
+   "sayfa": "s. 85–86",
+   "bolum": "b4",
+   "eleme": "\"Yalnızca\" sözcüğü kitabın \"yalnızca … değil, aynı zamanda\" cümlesinden koparılmış.",
+   "sabitSik": true,
+   "id": "k3-03"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi hizmet işletmelerinde yalnızca personel kararı sayılmayıp pazarlama karması kararları arasında yer alan uygulamalardan <u>değildir?</u>",
+   "secenekler": [
+    "Personelin ödüllendirilmesi",
+    "Personelin motive edilmesi",
+    "Personelin işe alınması",
+    "Personelin emekliliğinin planlanması",
+    "Personelin eğitimi"
+   ],
+   "dogru": 3,
+   "aciklama": "Kitapta dört uygulama sayılır: işe alma, eğitim, motive etme, ödüllendirme.",
+   "sayfa": "s. 85",
+   "bolum": "b4",
+   "eleme": "Dördü çalışanın müşteriye davranışını etkiler; emeklilik hizmeti etkilemez.",
+   "sabitSik": true,
+   "id": "k3-04"
+  },
+  {
+   "soru": "“Bireylerin kişiliklerinin ahlaki boyutunu ifade eder; toplumun ahlaki değerlerini dikkate alarak kişinin davranışlarına sınır koyar.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Süperego",
+    "İd",
+    "Norm",
+    "Karakter",
+    "Ego"
+   ],
+   "dogru": 0,
+   "aciklama": "Freud'da süperego ahlaki boyut, id ilkel dürtüler, ego ikisini uzlaştıran hakemdir.",
+   "sayfa": "s. 91",
+   "bolum": "b4",
+   "eleme": "\"Kişiliklerinin\" sözcüğü normu eler (toplumun kuralı); \"ahlak\" id ve egoyu eler.",
+   "sabitSik": true,
+   "id": "k3-05"
+  },
+  {
+   "soru": "Öğrenme ve güdülenmeyle ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Öğrenme yaşantı sonucu oluşan kalıcı davranış değişikliğidir.",
+    "Güdüler açık ve örtük olarak ikiye ayrılır.",
+    "Karşılanmamış ihtiyaçlar bireyde gerilim yaratır.",
+    "Doyum sağlanmışsa gerilim azalır.",
+    "Refleksler ve içgüdüsel davranışlar öğrenilmiş davranış kabul edilir."
+   ],
+   "dogru": 4,
+   "aciklama": "Refleks ve içgüdüler yaşantı sonucu oluşmadığı için öğrenilmiş davranış sayılmaz.",
+   "sayfa": "s. 89–90",
+   "bolum": "b4",
+   "eleme": "Öğrenme \"yaşantı sonucu\" ise doğuştan gelen şey öğrenme olamaz; iki şık çelişiyor.",
+   "sabitSik": true,
+   "id": "k3-06"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi tüketici davranışını etkileyen sosyo-kültürel faktörlerden <u>değildir?</u>",
+   "secenekler": [
+    "Grup etkisi",
+    "Kişilik",
+    "Aile",
+    "Kültür",
+    "Sosyal sınıf"
+   ],
+   "dogru": 1,
+   "aciklama": "Tablo 1: kişilik psikolojik faktördür (öğrenme, güdülenme, algılama, tutum, kişilik).",
+   "sayfa": "s. 89",
+   "bolum": "b4",
+   "eleme": "Dördü başkalarıyla var olur; kişilik tek kişinin içindedir.",
+   "sabitSik": true,
+   "id": "k3-07"
+  },
+  {
+   "soru": "",
+   "secenekler": [
+    "Yalnız I",
+    "Yalnız II",
+    "I ve II",
+    "II ve III",
+    "I, II ve III"
+   ],
+   "dogru": 2,
+   "aciklama": "III'te iki liste karışmış: bağlılık iki bileşenlidir (tutumsal, davranışsal); üç boyut katılıma aittir.",
+   "sayfa": "s. 93–94, 96",
+   "onculler": [
+    "Müşteri katılımı kavramı ilk kez Nordic okulu tarafından geliştirilmiştir.",
+    "Müşteri katılımı bilişsel, duygusal ve davranışsal boyutlarla ele alınır.",
+    "Müşteri bağlılığı bilişsel, duygusal ve davranışsal olmak üzere üç bileşenden oluşur."
+   ],
+   "kok": "Müşteri katılımı ve bağlılığına ilişkin doğru ifadelerin tamamı aşağıdakilerden hangisinde yer almaktadır?",
+   "bolum": "b4",
+   "eleme": "II ile III aynı üçlüyü iki ayrı kavrama veriyor; biri yanlış. Vizenin 10. sorusunda da oyun sayıdaydı (iki → üç).",
+   "sabitSik": true,
+   "id": "k3-08"
+  },
+  {
+   "soru": "Tipik bir restoran hizmetinin süreciyle ilgili sıralamada aşağıdakilerden hangisi müşteri siparişini verdikten sonra gerçekleşen adımlardan <u>değildir?</u>",
+   "secenekler": [
+    "Garsonların yemeği servis etmesi",
+    "Müşterinin hesabı ödemesi",
+    "Müşterinin masasına yönlendirilmesi",
+    "Müşterinin restorandan ayrılması",
+    "Mutfak ekibinin siparişi hazırlaması"
+   ],
+   "dogru": 2,
+   "aciklama": "Kitaptaki sıra: rezervasyon, karşılama ve masaya yönlendirme, menü ve sipariş, hazırlama, servis, hesap ve ayrılış.",
+   "sayfa": "s. 112",
+   "bolum": "b5",
+   "eleme": "Sıra sorusunda olayı kendin yaşa: önce oturursun, sonra sipariş verirsin.",
+   "sabitSik": true,
+   "id": "k3-09"
+  },
+  {
+   "soru": "Hizmet süreci ve hizmetin sonucu açısından aşağıdakilerden hangisi süreç değil, sonuçtur?",
+   "secenekler": [
+    "Uçak yolculuğu",
+    "Üniversiteye devam etme",
+    "Yatırım danışmanına danışma",
+    "Üniversite diploması",
+    "Saç kesimi"
+   ],
+   "dogru": 3,
+   "aciklama": "\"Hizmetler süreçtir\" kutusu: diploma, varış, portföy stratejisi ve tamir edilen araba sonuçtur; diğerleri süreçtir.",
+   "sayfa": "s. 108",
+   "bolum": "b5",
+   "eleme": "Süreç yapılan iştir (fiil), sonuç elde kalandır (isim).",
+   "sabitSik": true,
+   "id": "k3-10"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi sürecin izlenmesi ve iyileştirilmesine yönelik araştırılacak alanlardan <u>değildir?</u>",
+   "secenekler": [
+    "Süreç faaliyetleri",
+    "Süreç tarafından oluşturulan ürünler",
+    "Süreci gerçekleştirmek için gerekli bilgiler",
+    "Rakiplerin pazar payı",
+    "Süreci gerçekleştirmek için gerekli personel ve ekipman"
+   ],
+   "dogru": 3,
+   "aciklama": "Beş maddelik liste: faaliyetler, gerekli bilgiler, oluşturulan ürünler, gerekli personel ve ekipman, nasıl yapılacağını belirleyen belgeler.",
+   "sayfa": "s. 114",
+   "bolum": "b5",
+   "eleme": "Dört şıkta \"süreç\" sözcüğü var, birinde yok.",
+   "sabitSik": true,
+   "id": "k3-11"
+  },
+  {
+   "soru": "Hizmet sürecinin yeniden tasarımındaki temel performans ölçütleriyle ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "İdeal olan, ölçütlere aynı anda ulaşılmasıdır.",
+    "Döngü süresinin artırılması hedeflenir.",
+    "Hizmet hatalarının sayısının azaltılması hedeflenir.",
+    "Verimliliğin artırılması hedeflenir.",
+    "Müşteri memnuniyetinin artırılması hedeflenir."
+   ],
+   "dogru": 1,
+   "aciklama": "Döngü süresi (başlangıçtan tamamlanmaya geçen süre) azaltılır. İdeal olan dört ölçüte aynı anda ulaşmaktır.",
+   "sayfa": "s. 116",
+   "bolum": "b5",
+   "eleme": "Geçen yılki finalde aynı liste soruldu (S12). Her ölçütün okuna bak: hata ve süre aşağı, verim ve memnuniyet yukarı.",
+   "sabitSik": true,
+   "id": "k3-12"
+  },
+  {
+   "soru": "“Müşterilerin gördüğü karşılama faaliyetleri ile arka plan faaliyetleri arasındaki ayrımı gösterir.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Somut gösterge",
+    "Destek süreci",
+    "Görünürlük çizgisi",
+    "Hizmet standardı",
+    "Hata noktası"
+   ],
+   "dogru": 2,
+   "aciklama": "Görünürlük çizgisi hizmet haritasının öğesidir; çizginin gerisini müşteri nadiren görür.",
+   "sayfa": "s. 110–111",
+   "bolum": "b5",
+   "eleme": "\"Ayrım\" bir çizgi ister; diğer şıklar çizginin bir tarafında duran öğelerdir.",
+   "sabitSik": true,
+   "id": "k3-13"
+  },
+  {
+   "soru": "Hizmet üretim sürecine katılım düzeyi ve örnek eşleştirmelerinden hangisinde yanlışlık bulunmaktadır?",
+   "secenekler": [
+    "Yüksek / Yoga sınıfı",
+    "Orta / Kuaförde saç kestirmek",
+    "Düşük / Otobüse binmek",
+    "Yüksek / Sağlık hizmetleri",
+    "Düşük / Evlilik danışmanlığı"
+   ],
+   "dogru": 4,
+   "aciklama": "Evlilik danışmanlığı yüksek katılımdır: müşteri hizmeti birlikte üretir.",
+   "sayfa": "s. 113",
+   "bolum": "b5",
+   "eleme": "Müşteri konuşmazsa hizmet olur mu? Olmuyorsa katılım yüksektir.",
+   "sabitSik": true,
+   "id": "k3-14"
+  },
+  {
+   "soru": "",
+   "secenekler": [
+    "Yalnız I",
+    "I ve II",
+    "I ve III",
+    "II ve III",
+    "I, II ve III"
+   ],
+   "dogru": 2,
+   "aciklama": "II yanlış: kitap açıkça bunun sürecin baştan kötü tasarlandığı anlamına gelmediğini söyler; koşullar değişmiştir.",
+   "sayfa": "s. 115",
+   "onculler": [
+    "Hizmetlerde verimliliği artırmak genellikle adımların hızlandırılmasını gerektirir.",
+    "Süreçlerin yeniden tasarlanması, baştan kötü tasarlandıkları anlamına gelir.",
+    "Yeniden tasarım ihtiyacı dış çevreden ya da içsel nedenlerden doğabilir."
+   ],
+   "kok": "Hizmet süreçlerinin yeniden tasarımına ilişkin doğru ifadelerin tamamı aşağıdakilerden hangisinde yer almaktadır?",
+   "bolum": "b5",
+   "eleme": "II'nin yerine \"zamanla güncelliğini yitirmek\" gelmeliydi. II'yi eleyince üç şık düşer.",
+   "sabitSik": true,
+   "id": "k3-15"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi fiziksel kanıt bileşenlerinden \"diğer somut unsurlar\" arasında <u>yer almaz?</u>",
+   "secenekler": [
+    "Üniformalar",
+    "Otopark",
+    "İnternet sayfaları",
+    "Faturalar",
+    "Kartvizitler"
+   ],
+   "dogru": 1,
+   "aciklama": "Otopark dış ortamdadır (dış tasarım, tabela, otopark, manzara, çevreleyen ortam).",
+   "sayfa": "s. 125",
+   "bolum": "b6",
+   "eleme": "Yer kaplayan, taşınamayan şey ortamdır.",
+   "sabitSik": true,
+   "id": "k3-16"
+  },
+  {
+   "soru": "Hizmet personelinin değerlendirilmesiyle ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Personelin yeterliliği, kişilik özelliklerinin sonucudur.",
+    "Görünüm, müşterinin gözünde ilk etkiyi oluşturur.",
+    "Personel görünüm, yeterlilik ve davranış bağlamında değerlendirilir.",
+    "Yeterlilik, alınan eğitim ve edinilen tecrübeyle oluşur.",
+    "Davranışlar, kişilik ve sosyal etkileşimin sonucudur."
+   ],
+   "dogru": 0,
+   "aciklama": "Yeterlilik eğitim ve tecrübeden; davranış kişilik ve sosyal etkileşimden gelir.",
+   "sayfa": "s. 130",
+   "bolum": "b6",
+   "eleme": "\"Yeterlilik\" iki şıkta iki ayrı kaynağa bağlanmış; cevap ikisinden biri.",
+   "sabitSik": true,
+   "id": "k3-17"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi hizmet markasının geliştirilmesinde önem taşıyan unsurlardan <u>değildir?</u>",
+   "secenekler": [
+    "Mağaza sayısı",
+    "Artırılmış gerçeklik",
+    "Duygular",
+    "Sosyal medya",
+    "Çalışanlar"
+   ],
+   "dogru": 0,
+   "aciklama": "Altı unsur: sosyal medya, artırılmış gerçeklik, havalılık, duygular, çalışanlar, marka kanıtları.",
+   "sayfa": "s. 132–133",
+   "bolum": "b6",
+   "eleme": "Başlıkları parmakla say: altı tane. Büyüklük ya da sayı bildiren bir unsur yok.",
+   "sabitSik": true,
+   "id": "k3-18"
+  },
+  {
+   "soru": "Fiziksel kanıtların farklı hizmetlerdeki yeriyle ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Poliçe, sigorta acentesi için diğer somut kanıtlardandır.",
+    "Üniformalar ve raporlar hastane için diğer somut kanıtlardandır.",
+    "Hastane, okul ve kreşte fiziksel kanıtlara büyük ölçüde ihtiyaç vardır.",
+    "Posta hizmetinde fiziksel kanıtlara büyük ölçüde ihtiyaç vardır.",
+    "Sigorta hizmetinde hizmet ortamı mevcut olmayabilir."
+   ],
+   "dogru": 3,
+   "aciklama": "Sigorta ve posta sınırlı fiziksel kanıt sunar; hastane, okul ve kreş büyük ölçüde ihtiyaç duyar.",
+   "sayfa": "s. 127",
+   "bolum": "b6",
+   "eleme": "Aynı kutudan geçen yılki finalde de soru çıktı (S18). Gittiğin yer önemliyse kanıt çoktur.",
+   "sabitSik": true,
+   "id": "k3-19"
+  },
+  {
+   "soru": "“Ana markanın ürün değil şirketin kendisi olduğu, hizmetlerin soyut doğası nedeniyle müşteriler için ‘güvenli bir liman’ olma özelliği sunan unsurdur.” Yukarıda anlatılan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Hizmet markası",
+    "Sanal hizmet ortamı",
+    "Marka kanıtları",
+    "Fiziki çevre",
+    "Hizmet fabrikası"
+   ],
+   "dogru": 0,
+   "aciklama": "Kitapta güçlü hizmet markası müşteri için güvenli bir limandır; hizmetlerde ana marka şirkettir.",
+   "sayfa": "s. 131",
+   "bolum": "b6",
+   "eleme": "\"Güvenli liman\" kitapta yalnız marka için kullanılır. Marka kanıtları çağrışımlardır, markanın kendisi değil.",
+   "sabitSik": true,
+   "id": "k3-20"
+  }
+ ]
+}

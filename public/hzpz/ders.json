@@ -111,11 +111,15 @@
   }
  ],
  "soruDosyalari": [
+  "cikmis_2026_guz_vize.json",
   "cikmis_2025_guz_vize.json",
   "cikmis_2025_guz_final.json",
   "gozden.json",
   "tahmin_t1.json",
   "tahmin_t2.json",
+  "tahmin_k1.json",
+  "tahmin_k2.json",
+  "tahmin_k3.json",
   "tahmin_f1.json",
   "tahmin_f2.json"
  ],

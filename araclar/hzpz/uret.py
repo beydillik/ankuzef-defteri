@@ -5,10 +5,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 from ortak import HATA, h, soru_kontrol, yaz
 from bolumler import BOLUMLER
 from cikmis import CIKMIS_2025_VIZE, CIKMIS_2025_FINAL
+from cikmis_2026 import CIKMIS_2026_VIZE
 from gozden import GOZDEN, ADET
 from tahmin import DENEMELER as DENEMELER_VIZE
 from tahmin_final import DENEMELER_FINAL
-DENEMELER = DENEMELER_VIZE + DENEMELER_FINAL
+from tahmin_komisyon import DENEMELER_KOMISYON
+DENEMELER = DENEMELER_VIZE + DENEMELER_KOMISYON + DENEMELER_FINAL
 
 # (id, no, başlık, sayfalar, hazır mı, sayfa aralığı)
 BOLUM_LISTE = [
@@ -24,6 +26,7 @@ HAZIR = {b[0]: b[4] for b in BOLUM_LISTE}
 VIZE = ["b1", "b2", "b3"]
 FINAL = ["b1", "b2", "b3", "b4", "b5", "b6"]
 VIZE_DAG = {"b1": 7, "b2": 7, "b3": 6}               # 2025-26 Güz Vize
+VIZE26_DAG = {"b1": 8, "b2": 7, "b3": 5}             # 2026-27 Güz Vize
 FINAL_DAG = {"b1": 1, "b4": 7, "b5": 7, "b6": 5}     # 2025-26 Güz Final
 
 soru_dosyalari = []
@@ -54,7 +57,7 @@ for bid, no, baslik, sayfalar, hazir, ar in BOLUM_LISTE:
     istatistik[bid] = dict(ozet=len(B["ozet"]), kart=len(B["kartlar"]), cift=len(B["ciftler"]), cift_ifade=sum(len(c["sorular"]) for c in B["ciftler"]), test=len(B["sorular"]))
 
 # ---- çıkmış ----
-for cik, kapsam, dag, ad in ((CIKMIS_2025_VIZE, VIZE, VIZE_DAG, "vize"), (CIKMIS_2025_FINAL, FINAL, FINAL_DAG, "final")):
+for cik, kapsam, dag, ad in ((CIKMIS_2026_VIZE, VIZE, VIZE26_DAG, "vize 2026"), (CIKMIS_2025_VIZE, VIZE, VIZE_DAG, "vize"), (CIKMIS_2025_FINAL, FINAL, FINAL_DAG, "final")):
     if [q["no"] for q in cik["sorular"]] != list(range(1, 21)):
         h(f"çıkmış {ad}: soru numaraları 1–20 değil")
     for q in cik["sorular"]:
@@ -66,7 +69,7 @@ for cik, kapsam, dag, ad in ((CIKMIS_2025_VIZE, VIZE, VIZE_DAG, "vize"), (CIKMIS
     gercek = {b: n for b in FINAL if (n := sum(1 for q in cik["sorular"] if q["bolum"] == b))}
     if gercek != dag:
         h(f"çıkmış {ad}: bölüm dağılımı {gercek}, ders.json'daki {dag}")
-soru_dosyalari += ["cikmis_2025_guz_vize.json", "cikmis_2025_guz_final.json"]
+soru_dosyalari += ["cikmis_2026_guz_vize.json", "cikmis_2025_guz_vize.json", "cikmis_2025_guz_final.json"]
 
 # ---- Gözden Geçirelim ----
 gg = []
@@ -83,7 +86,7 @@ soru_dosyalari.append("gozden.json")
 # ---- tahmin ----
 tahmin_dosyalar = []
 for did, ad, sorular in DENEMELER:
-    # id öneki kapsamı belirler: t* vize denemesi, f* final denemesi
+    # id öneki kapsamı belirler: t* vize denemesi, f* final denemesi, k* komisyon tarzı final denemesi
     kapsam, hedef = (VIZE, VIZE_DAG) if did.startswith("t") else (FINAL, FINAL_DAG)
     for i, q in enumerate(sorular):
         q["id"] = f"{did}-{i + 1:02d}"
@@ -127,6 +130,7 @@ yaz("ders.json", ders)
 for bid, B in BOLUMLER.items():
     if HAZIR.get(bid):
         yaz(f"bolumler/{bid}.json", B)
+yaz("sorular/cikmis_2026_guz_vize.json", CIKMIS_2026_VIZE)
 yaz("sorular/cikmis_2025_guz_vize.json", CIKMIS_2025_VIZE)
 yaz("sorular/cikmis_2025_guz_final.json", CIKMIS_2025_FINAL)
 yaz("sorular/gozden.json", {"kaynak": "gozden", "sorular": gg})
@@ -136,10 +140,10 @@ for ad, v in tahmin_dosyalar:
 print("Yazıldı.")
 for bid, s in istatistik.items():
     print(f"  {bid}: özet {s['ozet']} | kart {s['kart']} | çift {s['cift']} ({s['cift_ifade']} ifade) | konu testi {s['test']}")
-for cik in (CIKMIS_2025_VIZE, CIKMIS_2025_FINAL):
+for cik in (CIKMIS_2026_VIZE, CIKMIS_2025_VIZE, CIKMIS_2025_FINAL):
     qs = cik["sorular"]
     print(f"  {cik['sinav']}: {len(qs)} soru, dağılım", {b: n for b in FINAL if (n := sum(1 for q in qs if q['bolum'] == b))}, "| doğru şık konumu", [sum(1 for q in qs if q['dogru'] == i) for i in range(5)])
 print(f"  Gözden Geçirelim: {len(gg)} soru", {b: len(v) for b, v in GOZDEN.items()}, f"| boşluk doldurmadan çevrilen {sum(1 for q in gg if q.get('bosluk'))} | anahtardan farklı: {[q['id'] for q in gg if not q.get('bosluk') and 'ABCDE'[q['dogru']] != q['kitapCevap']]}")
-print(f"  tahmini deneme: vize {len(DENEMELER_VIZE)}, final {len(DENEMELER_FINAL)}")
+print(f"  tahmini deneme: vize {len(DENEMELER_VIZE)}, final {len(DENEMELER_FINAL)}, komisyon tarzı final {len(DENEMELER_KOMISYON)}")
 for did, ad, qs in DENEMELER:
     print(f"    {ad}: {len(qs)} soru, öncüllü {sum(1 for q in qs if q.get('onculler'))}")

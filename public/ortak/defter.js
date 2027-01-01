@@ -319,6 +319,7 @@
       <h3>${dogruMu ? "Doğru." : secilenAsil == null ? "Boş bıraktın." : "Yanlış."} Cevap ${HARF[sira.indexOf(q.dogru)]}) ${q.secenekler[q.dogru]}</h3>
       ${q.aciklama ? `<p>${q.aciklama}</p>` : ""}
       ${q.celdirici ? `<p><b>Çeldirici:</b> ${q.celdirici}</p>` : ""}
+      ${q.eleme ? `<p><b>Nasıl elersin:</b> ${q.eleme}</p>` : ""}
       ${q.cozum ? `<ol class="adimlar">${q.cozum.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}
       ${q.kitapNotu ? `<div class="not">${q.kitapNotu}</div>` : ""}
       ${bcDugme(q, dogruMu ? "ikincil" : "fosfor-d")}${bcTip(q)}

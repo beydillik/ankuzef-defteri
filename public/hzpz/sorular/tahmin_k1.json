@@ -1,0 +1,359 @@
+{
+ "kaynak": "tahmin",
+ "deneme": "k1",
+ "ad": "Komisyon tarzı final 1",
+ "sorular": [
+  {
+   "soru": "Hizmet sektöründeki zorluk ve buna karşılık gelen fırsat eşleştirmelerinden hangisinde yanlışlık bulunmaktadır?",
+   "secenekler": [
+    "Ayrılmazlık / Müşteri etkileşimine odaklanma",
+    "Sahipliğin olmaması / Uzun vadeli sözleşme yapılması",
+    "Soyutluk / Fiziksel kanıt ve markalama kullanımı",
+    "Dayanıksızlık / Etkili talep yönetimi",
+    "Değişkenlik / Standartlaştırılmış eğitim ve kalite kontrol"
+   ],
+   "dogru": 1,
+   "aciklama": "Tablo 3'te dört zorluk var: soyutluk, dayanıksızlık, değişkenlik, ayrılmazlık. Sahiplikle ilgili bir satır yok.",
+   "sayfa": "s. 13",
+   "bolum": "b1",
+   "eleme": "Dört temel özelliği say; listede olmayan \"zorluk\" yabancıdır. Vizenin 1. sorusu da tabloya uydurma satır ekleyerek kurulmuştu.",
+   "sabitSik": true,
+   "id": "k1-01"
+  },
+  {
+   "soru": "Aşağıdaki sosyal sınıf ve açıklama eşleştirmelerinden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "En üst sınıf / Sosyal elit tabaka, soylu aileler",
+    "Üstün altı / Yeni zengin olan kişiler",
+    "Altın altı / Düşük gelir sahipleri",
+    "Ortanın üstü / Profesyonel meslek sahipleri",
+    "Altın üstü / Beyaz yakalı çalışanlar"
+   ],
+   "dogru": 4,
+   "aciklama": "Warner'ın altılı şeması: altın üstü mavi yakalı işçilerdir; beyaz yakalılar ortanın altındadır.",
+   "sayfa": "s. 92",
+   "bolum": "b4",
+   "eleme": "Beyaz yaka ile mavi yaka komşu iki satır. Eşleştirmede önce komşu satırların yer değiştirip değiştirmediğine bak.",
+   "sabitSik": true,
+   "id": "k1-02"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi grup etkisinin tüketicinin satın alma kararlarındaki etkilerinden biri <u>değildir?</u>",
+   "secenekler": [
+    "Ürünün hangi fiyattan satılacağını belirlemesi",
+    "Ürün hakkındaki inançlarını ve bilgilerini yönlendirmesi",
+    "Ürün ve markalarla ilgili bilgi düzeyini şekillendirmesi",
+    "Ürünü deneme arzusunu etkilemesi",
+    "Ürünü nasıl kullanacağını belirlemesi"
+   ],
+   "dogru": 0,
+   "aciklama": "Dört maddelik liste: bilgi düzeyi, inanç ve bilgiler, deneme arzusu, nasıl kullanacağı. Fiyatı grup değil işletme belirler.",
+   "sayfa": "s. 92",
+   "bolum": "b4",
+   "eleme": "Dört madde tüketicinin zihniyle ya da kullanımıyla ilgili; fiyat işletmenin kararı.",
+   "sabitSik": true,
+   "id": "k1-03"
+  },
+  {
+   "soru": "“Neşeli ya da heyecanlı olmak gibi, kişiliğimizin doğuştan gelen ve bizi diğer insanlardan ayıran kısmıdır.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Mizaç",
+    "Karakter",
+    "İlgilenim",
+    "Tutum",
+    "Süperego"
+   ],
+   "dogru": 0,
+   "aciklama": "Kişiliğin doğuştan gelen kısmı mizaç, sonradan yaşantıyla oluşan kısmı karakterdir.",
+   "sayfa": "s. 91",
+   "bolum": "b4",
+   "eleme": "\"Doğuştan\" sözcüğü karakteri ve tutumu eler. İd de doğuştandır ama ilkel dürtülerdir; şıklarda yok.",
+   "sabitSik": true,
+   "id": "k1-04"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi tüketici davranışını etkileyen demografik faktörlerden <u>değildir?</u>",
+   "secenekler": [
+    "Gelir",
+    "Coğrafik yerleşim",
+    "Meslek",
+    "Sosyal sınıf",
+    "Eğitim"
+   ],
+   "dogru": 3,
+   "aciklama": "Tablo 1'in demografik sütunu: yaş, cinsiyet, eğitim, coğrafik yerleşim, meslek, gelir. Sosyal sınıf sosyo-kültürel sütundadır.",
+   "sayfa": "s. 89",
+   "bolum": "b4",
+   "eleme": "Sosyal sınıf gelir, meslek ve eğitimden oluştuğu için demografik sanılır. Yabancı şık aynı tablonun yan sütunundan alınmış (vizenin 2. ve 16. soruları gibi).",
+   "sabitSik": true,
+   "id": "k1-05"
+  },
+  {
+   "soru": "Hizmet baskın mantık (SDL) ile ilgili aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Müşteriyi değer yaratma sürecinin ayrılmaz parçası sayar.",
+    "Değer işletme tarafından yaratılır ve müşteriye dağıtılır.",
+    "Hizmeti mübadelenin temel unsuru olarak görür.",
+    "Çıktı odaklı değil, süreç odaklı bir yaklaşımı benimser.",
+    "Malları hizmet sunumunu kolaylaştıran araçlar olarak tanımlar."
+   ],
+   "dogru": 1,
+   "aciklama": "Bilgi kutusundaki üçüncü ilke: değer tek taraflı olarak işletmece yaratılıp dağıtılmaz; müşteri ve diğer aktörlerle etkileşimli yaratılır.",
+   "sayfa": "s. 94",
+   "bolum": "b4",
+   "eleme": "\"Ayrılmaz parça\" ile \"işletme yaratır, dağıtır\" birlikte doğru olamaz; çelişen iki şıktan biri cevaptır. Vizenin 17. sorusu aynı fikri sormuştu.",
+   "sabitSik": true,
+   "id": "k1-06"
+  },
+  {
+   "soru": "",
+   "secenekler": [
+    "Yalnız I",
+    "Yalnız II",
+    "I ve II",
+    "II ve III",
+    "I, II ve III"
+   ],
+   "dogru": 0,
+   "aciklama": "II ve III'ün açıklamaları yer değiştirmiş: duygusal boyut olumlu duygular, davranışsal boyut emek ve zamandır.",
+   "sayfa": "s. 94",
+   "onculler": [
+    "Bilişsel boyut, tüketicinin markayla ilgili düşünce seviyesidir.",
+    "Duygusal boyut, tüketicinin markaya emek ve zaman harcamasıdır.",
+    "Davranışsal boyut, tüketicinin markayla ilgili olumlu duygularıdır."
+   ],
+   "kok": "Müşteri katılımının boyutlarına ilişkin doğru ifadelerin tamamı aşağıdakilerden hangisinde yer almaktadır?",
+   "bolum": "b4",
+   "eleme": "II yanlışsa III de yanlıştır (açıklamalar karşılıklı değişmiş). II'yi içeren bütün şıklar birden düşer.",
+   "sabitSik": true,
+   "id": "k1-07"
+  },
+  {
+   "soru": "“Müşterinin bir markaya karşı geliştirdiği olumlu duygusal ve bilişsel bağları; markaya olan güveni, memnuniyeti ve markayı diğer seçeneklere tercih etme eğilimini içerir.” Yukarıda anlatılan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Davranışsal bağlılık",
+    "Tutumsal bağlılık",
+    "Müşteri memnuniyeti",
+    "Müşteri katılımı",
+    "İçsel pazarlama"
+   ],
+   "dogru": 1,
+   "aciklama": "Müşteri bağlılığının iki bileşeni: tutumsal (duygusal ve bilişsel bağ) ve davranışsal (tekrar satın alma, tavsiye).",
+   "sayfa": "s. 96–97",
+   "bolum": "b4",
+   "eleme": "Tanımda eylem (satın alma, tavsiye) yok; davranışsal düşer. \"Memnuniyet\" sözcüğü tanımın içinde geçiyor, adı olamaz.",
+   "sabitSik": true,
+   "id": "k1-08"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi bir hizmet haritasında yer alan öğelerden <u>değildir?</u>",
+   "secenekler": [
+    "Potansiyel hata noktaları",
+    "Müşterilerin bekleme süreleri",
+    "Görünürlük çizgisi",
+    "Rakiplerin fiyat listeleri",
+    "Müşterinin rolü"
+   ],
+   "dogru": 3,
+   "aciklama": "On öğelik listede müşteri karşılama faaliyetleri ve somut göstergeleri, müşterinin rolü, görünürlük çizgisi, arka plan faaliyetleri, iletişim kanalları, destek süreçleri, hata noktaları, bekleme süreleri, standart ve hedefler var.",
+   "sayfa": "s. 110–111",
+   "bolum": "b5",
+   "eleme": "Harita tek bir hizmetin iç işleyişini gösterir; rakip bilgisi dışarıya aittir.",
+   "sabitSik": true,
+   "id": "k1-09"
+  },
+  {
+   "soru": "Hizmet süreci türü ve örnek eşleştirmelerinden hangisinde yanlışlık bulunmaktadır?",
+   "secenekler": [
+    "Kişi işleme / Fizik tedavi",
+    "Bilgi işleme / Sigorta",
+    "Zihinsel uyaran işleme / Kablolu yayın",
+    "Sahiplik işleme / Depolama",
+    "Bilgi işleme / Yönetim danışmanlığı"
+   ],
+   "dogru": 4,
+   "aciklama": "Yönetim danışmanlığı zihinsel uyaran işlemedir (insanların işlenmesi, soyut). Bilgi işlemede yazılım danışmanlığı vardır.",
+   "sayfa": "s. 108",
+   "bolum": "b5",
+   "eleme": "İki danışmanlık iki ayrı sınıfta: yönetim → insan zihni, yazılım → veri.",
+   "sabitSik": true,
+   "id": "k1-10"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi hizmet sürecinin yeniden tasarımına yönelik faaliyet türlerinden <u>değildir?</u>",
+   "secenekler": [
+    "Hizmetleri bir araya toplamak",
+    "Hizmeti doğrudan müşteriye giderek sunmak",
+    "Kendi kendine hizmete geçmek",
+    "Hizmet fiyatının düşürülmesi",
+    "Değer katmayan adımların ortadan kaldırılması"
+   ],
+   "dogru": 3,
+   "aciklama": "Beş faaliyet: değer katmayan adımları kaldırmak, self-servis, doğrudan hizmet, hizmetleri bir araya toplamak, fiziksel yönleri yeniden tasarlamak.",
+   "sayfa": "s. 116",
+   "bolum": "b5",
+   "eleme": "Dört şık sürecin adımını değiştiriyor; fiyat süreç değil, fiyat kararıdır.",
+   "sabitSik": true,
+   "id": "k1-11"
+  },
+  {
+   "soru": "“Hizmetin oluşturulması ve sunulmasına yardımcı olmak ve belirli bir düzeyde kişiselleştirme sağlamak için müşterilerin bilgi, kişisel çaba veya fiziksel eşya gibi girdileri gereklidir.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Yüksek katılım düzeyi",
+    "Düşük katılım düzeyi",
+    "Orta katılım düzeyi",
+    "Sahiplik işleme",
+    "Kendi kendine hizmet"
+   ],
+   "dogru": 2,
+   "aciklama": "Düşük düzeyde yalnız fiziksel varlık, orta düzeyde girdi, yüksek düzeyde birlikte üretim gerekir.",
+   "sayfa": "s. 113",
+   "bolum": "b5",
+   "eleme": "\"Belirli bir düzeyde\" ve \"girdi\" ortayı gösterir; yükseğin anahtarı \"birlikte üretmek\"tir.",
+   "sabitSik": true,
+   "id": "k1-12"
+  },
+  {
+   "soru": "Hizmetin sunulduğu konumla ilgili aşağıdakilerden hangisi kitapta sayılan seçeneklerden <u>değildir?</u>",
+   "secenekler": [
+    "Tarafsız bir yer",
+    "Hizmet sağlayıcının bulunduğu yer",
+    "Rakip işletmenin bulunduğu yer",
+    "Sanal ortam",
+    "Müşterinin bulunduğu yer"
+   ],
+   "dogru": 2,
+   "aciklama": "Hizmet konumu dört seçenektir: sağlayıcının yeri, müşterinin yeri, tarafsız yer, sanal.",
+   "sayfa": "s. 112",
+   "bolum": "b5",
+   "eleme": "\"Tarafsız yer\" tuhaf durduğu için seçilir ama listede; tuhaf gelen şık çoğu zaman kitabın kendi sözüdür.",
+   "sabitSik": true,
+   "id": "k1-13"
+  },
+  {
+   "soru": "Hizmet süreçlerinin yeniden tasarlanması gerektiğini gösteren belirtiler açısından aşağıdakilerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Gereksiz prosedürlerle ilgili müşteri şikâyetlerinin artması",
+    "Kontrol faaliyetlerinin değer katan faaliyetlere oranla azalması",
+    "Veri tekrarı",
+    "İstisna uygulamalarının artması",
+    "Aşırı bilgi alışverişi"
+   ],
+   "dogru": 1,
+   "aciklama": "Belirti, kontrol faaliyetleri oranının değer katan faaliyetlere kıyasla yüksek olmasıdır. Şıkta yön ters çevrilmiş.",
+   "sayfa": "s. 115",
+   "bolum": "b5",
+   "eleme": "Belirtilerin hepsi \"fazla, aşırı, artan\" yönünde; tek \"azalan\" şık öne çıkıyor.",
+   "sabitSik": true,
+   "id": "k1-14"
+  },
+  {
+   "soru": "",
+   "secenekler": [
+    "Yalnız I",
+    "I ve II",
+    "II ve III",
+    "I ve III",
+    "I, II ve III"
+   ],
+   "dogru": 2,
+   "aciklama": "I'de iki kavram yer değiştirmiş: daha karmaşık olan hizmet haritalamadır, akış şeması basittir.",
+   "sayfa": "s. 109–110",
+   "onculler": [
+    "Akış şeması, hizmet haritalamanın daha karmaşık bir türüdür.",
+    "Hizmet haritası, arka planda nelerin gerçekleştiğini de gösterir.",
+    "Hizmet haritalama farklı departmanlara ortak bir bakış açısı ve dil sağlar."
+   ],
+   "kok": "Hizmet sürecinin belgelenmesine ilişkin doğru ifadelerin tamamı aşağıdakilerden hangisinde yer almaktadır?",
+   "bolum": "b5",
+   "eleme": "I'in yanlış olduğunu bilmen yeter: I'i içeren dört şık düşer.",
+   "sabitSik": true,
+   "id": "k1-15"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi fiziksel kanıt bileşenlerinden hizmet ortamının iç ortam unsurlarından <u>değildir?</u>",
+   "secenekler": [
+    "Broşürler",
+    "Hava kalitesi ve sıcaklığı",
+    "Ses, müzik, koku, aydınlatma",
+    "Düzen",
+    "Ekipman"
+   ],
+   "dogru": 0,
+   "aciklama": "Tablo 1: broşürler \"diğer somut unsurlar\" sütunundadır (kartvizit, fatura, üniforma, internet sayfası gibi).",
+   "sayfa": "s. 125",
+   "bolum": "b6",
+   "eleme": "Elde taşınabilen şey ortam değildir; kâğıt ve giysi \"diğer somut\"tur.",
+   "sabitSik": true,
+   "id": "k1-16"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi bir hizmet markasını havalı yapan özelliklerden <u>değildir?</u>",
+   "secenekler": [
+    "Alt kültürel değer taşıma",
+    "Statü taşıma",
+    "Ekonomiklik",
+    "Estetiklik",
+    "Asilik"
+   ],
+   "dogru": 2,
+   "aciklama": "Onluk liste: estetiklik, özgünlük, heyecan vericilik, sıradışılık, statü taşıma, ikoniklik, orijinallik, popülerlik, asilik, alt kültürel değer taşıma.",
+   "sayfa": "s. 132",
+   "bolum": "b6",
+   "eleme": "\"Asilik\" yadırgatır ama kitaptadır. Ucuzluk havalılıkla değil fiyatla ilgilidir.",
+   "sabitSik": true,
+   "id": "k1-17"
+  },
+  {
+   "soru": "Hizmet ortamı koşullarının etkileriyle ilgili aşağıdaki eşleştirmelerden hangisi <u>yanlıştır?</u>",
+   "secenekler": [
+    "Soğuk renkler / Memnuniyetle pozitif ilişkilidir",
+    "Sıcak renkler / Güncellik algısını artırır",
+    "Klasik müzik / Restoranda ortalama harcamayı artırır",
+    "Düşük sıcaklık / Bilişsel karar verme eğilimini artırır",
+    "Loş ışık / Daha az sağlıklı gıda seçimine yöneltir"
+   ],
+   "dogru": 3,
+   "aciklama": "Düşük sıcaklık duygusal karar ve hazcı seçenekleri, yüksek sıcaklık bilişsel karar ve fonksiyonel seçenekleri artırır.",
+   "sayfa": "s. 128–129",
+   "bolum": "b6",
+   "eleme": "Aynı yanlış ifade bölüm sonu sorusunda da kullanılmış. Üşüyünce duygulan, ısınınca hesapla.",
+   "sabitSik": true,
+   "id": "k1-18"
+  },
+  {
+   "soru": "“Hizmet işletmesinin müşterilerine gelecekte elde edecekleri tatminin sözünü veren; işletmenin söylediklerinin, başkalarının söylediklerinin ve hizmetin nasıl yerine getirildiğinin bileşimi olan unsurdur.” Yukarıda açıklanan kavram aşağıdakilerden hangisidir?",
+   "secenekler": [
+    "Kurumsal iletişim",
+    "Sosyal koşullar",
+    "Hizmet haritası",
+    "Hizmet ortamı",
+    "Güçlü marka"
+   ],
+   "dogru": 4,
+   "aciklama": "Kitapta güçlü marka böyle tanımlanır (Berry).",
+   "sayfa": "s. 131",
+   "bolum": "b6",
+   "eleme": "\"Söz vermek\" markayı gösterir. İletişim tanımın yalnız bir parçası (işletmenin söyledikleri).",
+   "sabitSik": true,
+   "id": "k1-19"
+  },
+  {
+   "soru": "Aşağıdakilerden hangisi kaçınma davranışı değil, yaklaşma davranışıdır?",
+   "secenekler": [
+    "İşletmede zaman geçirmek istememek",
+    "Ortamdan erken ayrılmak istemek",
+    "İşletmeye bir daha uğramak istememek",
+    "Gelecekte işletmenin müşterisi olmak istememek",
+    "Hizmet ortamını keşfetmek istemek"
+   ],
+   "dogru": 4,
+   "aciklama": "Yaklaşma: kalma, keşfetme, tekrar dönme isteği. Kaçınma: zaman geçirmek istememe ve müşterisi olmak istememe.",
+   "sayfa": "s. 127",
+   "bolum": "b6",
+   "eleme": "Dört şık uzaklaşıyor, biri yaklaşıyor. Kökte iki kavram varsa hangisinin sorulduğunun altını çiz.",
+   "sabitSik": true,
+   "id": "k1-20"
+  }
+ ]
+}
